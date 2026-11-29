@@ -215,7 +215,9 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="themes.js"></script>
 <script src="wordsource.js"></script>
+<script src="bank/manifest.js"></script>
 <script src="sounds.js"></script>
 <script>
 const MAX_TRIES = 6;
@@ -535,8 +537,9 @@ $('newWordBtn').addEventListener('click', newWord);
 $('helpBtn').addEventListener('click', () => $('howto').classList.toggle('open'));
 $('closeHow').addEventListener('click', () => $('howto').classList.remove('open'));
 $('hintBtn').addEventListener('click', () => {
-  const cat = WordSource.category(target, lang);
-  if (lang === 'en') toast(cat ? `💡 Theme: ${cat}` : '💡 Word from the lessons');
+  const hint = WordSource.hint(target, lang), cat = WordSource.category(target, lang);
+  if (hint) toast('💡 ' + hint);
+  else if (lang === 'en') toast(cat ? `💡 Theme: ${cat}` : '💡 Word from the lessons');
   else toast(cat ? `💡 Θέμα: ${cat}` : '💡 Λέξη από τα μαθήματα');
 });
 $('backSetupBtn').addEventListener('click', () => {
@@ -545,7 +548,7 @@ $('backSetupBtn').addEventListener('click', () => {
 
 $('startBtn').disabled = true;
 $('startBtn').textContent = T[lang].loading;
-WordSource.load(() => {
+WordSource.loadBank(() => {
   buildSetup();
   $('startBtn').disabled = false;
   $('startBtn').textContent = T[lang].start;

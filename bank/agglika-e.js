@@ -23,7 +23,22 @@ window.registerQuiz({
         { q: "Τι σημαίνει η αγγλική λέξη «free time»;", answers: ["ελεύθερος χρόνος", "δωρεάν εισιτήριο", "ανοιχτός χώρος", "σχολική ώρα"], correct: 0, d: "medium" },
         { q: "Πώς λέμε στα Αγγλικά το «μάθημα» (στο σχολείο);", answers: ["timetable", "subject", "homework", "playground"], correct: 1, d: "medium" },
         { q: "Τι σημαίνει η αγγλική φράση «to make friends»;", answers: ["κάνω λάθος", "βρίσκω χρήματα", "γράφω γράμμα", "κάνω φίλους"], correct: 3, d: "easy" },
-        { q: "Πώς λέμε στα Αγγλικά «η σημαία»;", answers: ["country", "city", "flag", "map"], correct: 2, d: "easy" }
+        { q: "Πώς λέμε στα Αγγλικά «η σημαία»;", answers: ["country", "city", "flag", "map"], correct: 2, d: "easy" },
+        { q: "Συμπλήρωσε: «I prefer table tennis ___ chess.»", answers: ["than", "to", "from", "of"], correct: 1, d: "medium" },
+        { q: "Ποια πρόταση για το σκάκι είναι σωστή;", answers: ["I enjoy play chess.", "I enjoys playing chess.", "I enjoy to playing chess.", "I enjoy playing chess."], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη «hate»;", answers: ["μισώ", "αγαπώ", "προτιμώ", "απολαμβάνω"], correct: 0, d: "easy" },
+        { q: "Πώς λέμε στα Αγγλικά τα «ακουστικά»;", answers: ["speakers", "microphone", "headphones", "screen"], correct: 2, d: "easy" },
+        { q: "Ποια λέξη ταιριάζει: «I ___ check my e-mails after school.» (= πάντα)", answers: ["never", "always", "sometimes", "often"], correct: 1, d: "easy" },
+        { q: "Ποια λέξη συχνότητας σημαίνει «ποτέ»;", answers: ["usually", "often", "never", "always"], correct: 2, d: "easy" },
+        { q: "Ποια πρόθεση χρησιμοποιούμε με ημέρα; «___ Monday»", answers: ["on", "in", "at", "to"], correct: 0, d: "medium" },
+        { q: "Ποια πρόθεση χρησιμοποιούμε με μήνα; «___ June»", answers: ["on", "at", "by", "in"], correct: 3, d: "medium" },
+        { q: "Ποια πρόθεση ταιριάζει: «___ Easter»;", answers: ["in", "at", "on", "by"], correct: 1, d: "hard" },
+        { q: "Πώς νιώθεις όταν σπάσεις το αγαπημένο παιχνίδι ενός φίλου;", answers: ["happy", "bored", "excited", "sorry"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη «bored»;", answers: ["χαρούμενος", "βαριεστημένος", "κουρασμένος", "θυμωμένος"], correct: 1, d: "easy" },
+        { q: "Ποια είναι η σωστή ερώτηση στον Ενεστώτα;", answers: ["Does she likes maths?", "Do she like maths?", "Does she like maths?", "She does like maths?"], correct: 2, d: "hard" }
+      ],
+      words: [
+        "computer|υπολογιστής", "headphones|ακουστικά", "microphone|μικρόφωνο", "modem|συσκευή σύνδεσης στο Διαδίκτυο", "email|ηλεκτρονικό μήνυμα", "chess|σκάκι", "club|όμιλος, λέσχη", "flag|σημαία", "subject|σχολικό μάθημα", "maths|μαθηματικά", "history|ιστορία (μάθημα)", "geography|γεωγραφία", "always|πάντα", "never|ποτέ", "sometimes|μερικές φορές", "bored|βαριεστημένος", "excited|ενθουσιασμένος", "sorry|λυπημένος, μετανιωμένος", "custom|έθιμο"
       ]
     },
     {
@@ -45,7 +60,20 @@ window.registerQuiz({
         { q: "Τι σημαίνει η αγγλική λέξη «town»;", answers: ["χωριό", "πόλη", "δρόμος", "γέφυρα"], correct: 1, d: "easy" },
         { q: "Πώς λέμε στα Αγγλικά το «δημαρχείο»;", answers: ["town hall", "sports centre", "hotel", "playground"], correct: 0, d: "hard" },
         { q: "Τι σημαίνει η αγγλική φράση «by bus»;", answers: ["με τα πόδια", "με ταξί", "με πλοίο", "με λεωφορείο"], correct: 3, d: "medium" },
-        { q: "Πώς λέμε στα Αγγλικά το «νοσοκομείο»;", answers: ["theatre", "hospital", "library", "market"], correct: 1, d: "medium" }
+        { q: "Πώς λέμε στα Αγγλικά το «νοσοκομείο»;", answers: ["theatre", "hospital", "library", "market"], correct: 1, d: "medium" },
+        { q: "Συμπλήρωσε την οδηγία: «Take the first ___ on the right.»", answers: ["turning", "corner", "bridge", "traffic"], correct: 0, d: "medium" },
+        { q: "Ποια φράση εκφράζει γνώμη;", answers: ["Go straight on.", "In my opinion…", "How can I get to…?", "Turn left."], correct: 1, d: "easy" },
+        { q: "Ποια φράση κάνει πρόταση (suggestion);", answers: ["I don't think it is.", "It seems to me it is.", "How about the bus?", "In my opinion it is."], correct: 2, d: "medium" },
+        { q: "Ποια πρόταση για το λεωφορείο είναι σωστή;", answers: ["How abouts taking the bus?", "How about take the bus?", "How about to take the bus?", "How about taking the bus?"], correct: 3, d: "hard" },
+        { q: "Τι σημαίνει η φράση «Let's go by bike!»;", answers: ["Πάμε με ποδήλατο!", "Πάμε με τα πόδια!", "Πάμε με λεωφορείο!", "Πάμε με αυτοκίνητο!"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη «grocer»;", answers: ["φούρναρης", "μπακάλης", "ταχυδρόμος", "ψαράς"], correct: 1, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά τον «εργάτη σε εργοστάσιο»;", answers: ["shop assistant", "bus driver", "factory worker", "office worker"], correct: 2, d: "medium" },
+        { q: "Ποιο μέσο μεταφοράς κινείται κάτω από τη γη στο Λονδίνο;", answers: ["the ferry", "the taxi", "the tram", "the Tube"], correct: 3, d: "medium" },
+        { q: "Συμπλήρωσε: «Why don't you ___ the metro?»", answers: ["take", "taking", "to take", "takes"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει η φράση «on your right»;", answers: ["στα αριστερά σου", "στα δεξιά σου", "μπροστά σου", "πίσω σου"], correct: 1, d: "easy" }
+      ],
+      words: [
+        "museum|μουσείο", "library|βιβλιοθήκη", "bakery|φούρνος", "pharmacy|φαρμακείο", "station|σταθμός", "corner|γωνία", "street|δρόμος", "bridge|γέφυρα", "map|χάρτης", "traffic|κίνηση των αυτοκινήτων", "grocer|μπακάλης", "factory|εργοστάσιο", "metro|υπόγειος σιδηρόδρομος", "taxi|ταξί", "bicycle|ποδήλατο", "opinion|γνώμη", "guidebook|τουριστικός οδηγός"
       ]
     },
     {
@@ -67,7 +95,20 @@ window.registerQuiz({
         { q: "Πώς λέμε στα Αγγλικά «η ανακύκλωση»;", answers: ["recycling", "rubbish", "litter", "garbage"], correct: 0, d: "medium" },
         { q: "Τι σημαίνει η αγγλική λέξη «litter»;", answers: ["λουλούδι", "ποτάμι", "ζώο", "σκουπίδια"], correct: 3, d: "medium" },
         { q: "Πώς λέμε στα Αγγλικά «οι γιορτές / διακοπές»;", answers: ["holidays", "lessons", "subjects", "tickets"], correct: 0, d: "easy" },
-        { q: "Τι σημαίνει η αγγλική λέξη «environment»;", answers: ["εξοπλισμός", "περιβάλλον", "γεγονός", "πείραμα"], correct: 1, d: "hard" }
+        { q: "Τι σημαίνει η αγγλική λέξη «environment»;", answers: ["εξοπλισμός", "περιβάλλον", "γεγονός", "πείραμα"], correct: 1, d: "hard" },
+        { q: "Συμπλήρωσε τη μονάδα μέτρησης: «1 ___ of vanilla»", answers: ["cup", "slice", "tablespoon", "bottle"], correct: 2, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά το «αλεύρι»;", answers: ["sugar", "flour", "butter", "flower"], correct: 1, d: "easy" },
+        { q: "Συμπλήρωσε: «The cake ___ delicious!»", answers: ["tastes", "taste", "tasting", "is taste"], correct: 0, d: "medium" },
+        { q: "Ποιο επίθετο ταιριάζει με το ρήμα «smell»;", answers: ["salty", "tired", "soft", "nice"], correct: 3, d: "hard" },
+        { q: "Τι σημαίνει η αγγλική λέξη «turkey» στο χριστουγεννιάτικο τραπέζι;", answers: ["γαλοπούλα", "κοτόπουλο", "χήνα", "πάπια"], correct: 0, d: "easy" },
+        { q: "Ποια πρόταση δείχνει σχέδιο για το μέλλον;", answers: ["I played football.", "I'm going to plant a tree.", "I plant a tree yesterday.", "I have planted trees."], correct: 1, d: "medium" },
+        { q: "Ποια πρόταση για το νερό είναι σωστή;", answers: ["We must to save water.", "We musts save water.", "We must save water.", "We must saving water."], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει η φράση «You shouldn't throw litter.»;", answers: ["Πρέπει να πετάς σκουπίδια.", "Μπορείς να πετάς σκουπίδια.", "Θέλεις να πετάς σκουπίδια.", "Δεν πρέπει να πετάς σκουπίδια."], correct: 3, d: "medium" },
+        { q: "Πώς λέμε στα Αγγλικά τη «ρύπανση»;", answers: ["pollution", "solution", "position", "population"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη «glass» στην ανακύκλωση;", answers: ["χαρτί", "πλαστικό", "γυαλί", "αλουμίνιο"], correct: 2, d: "easy" }
+      ],
+      words: [
+        "flour|αλεύρι", "sugar|ζάχαρη", "butter|βούτυρο", "eggs|αυγά", "vanilla|βανίλια", "dough|ζύμη", "sesame|σουσάμι", "recipe|συνταγή", "turkey|γαλοπούλα", "candle|κερί", "presents|δώρα", "pancakes|τηγανίτες", "delicious|νοστιμότατος", "pollution|ρύπανση", "glass|γυαλί", "plastic|πλαστικό", "poster|αφίσα", "planet|πλανήτης", "campaign|εκστρατεία ενημέρωσης"
       ]
     },
     {
@@ -89,7 +130,21 @@ window.registerQuiz({
         { q: "Τι σημαίνει η αγγλική φράση «past simple»;", answers: ["αόριστος (απλό παρελθόν)", "ενεστώτας", "μέλλοντας", "προστακτική"], correct: 0, d: "medium" },
         { q: "Πώς λέμε στα Αγγλικά «το κρέας»;", answers: ["meat", "milk", "bread", "fish"], correct: 0, d: "easy" },
         { q: "Τι σημαίνει η αγγλική λέξη «healthy»;", answers: ["άρρωστος", "υγιεινός / υγιής", "κουρασμένος", "πεινασμένος"], correct: 1, d: "medium" },
-        { q: "Ποιος είναι ο σωστός τύπος παρελθόντος του «live»;", answers: ["lived", "lifed", "living", "livd"], correct: 0, d: "medium" }
+        { q: "Ποιος είναι ο σωστός τύπος παρελθόντος του «live»;", answers: ["lived", "lifed", "living", "livd"], correct: 0, d: "medium" },
+        { q: "Πού γεννήθηκε ο William Shakespeare;", answers: ["London, England", "Oxford, England", "Stratford-upon-Avon", "Cambridge, England"], correct: 2, d: "medium" },
+        { q: "Πώς λεγόταν το θέατρο του Shakespeare στο Λονδίνο;", answers: ["The Globe", "The Star", "The Rose", "The Crown"], correct: 0, d: "medium" },
+        { q: "Ποιο από αυτά είναι έργο του Shakespeare;", answers: ["The Iliad", "Romeo and Juliet", "The Odyssey", "Alexander the Great"], correct: 1, d: "easy" },
+        { q: "Ποιος έγραψε την «Ιλιάδα» και την «Οδύσσεια»;", answers: ["Aristophanes", "Shakespeare", "Alexander", "Homer"], correct: 3, d: "easy" },
+        { q: "Στο θέατρο της Επιδαύρου, ποιοι έπαιζαν τους γυναικείους ρόλους;", answers: ["γυναίκες με μάσκες", "μικρά παιδιά", "άντρες με μάσκες", "οι ίδιοι οι θεατές"], correct: 2, d: "hard" },
+        { q: "Πότε χτίστηκε το θέατρο Globe του Shakespeare;", answers: ["1599", "1564", "1616", "1912"], correct: 0, d: "medium" },
+        { q: "Ποιος είναι ο σωστός τύπος παρελθόντος του «act»;", answers: ["acted", "actted", "act", "actid"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη «play» όταν μιλάμε για θέατρο;", answers: ["παιχνίδι στην αυλή", "θεατρικό έργο", "σκηνή θεάτρου", "εισιτήριο θεάτρου"], correct: 1, d: "medium" },
+        { q: "Πώς λέμε στα Αγγλικά τον «θεατρικό συγγραφέα»;", answers: ["painter", "poet", "singer", "playwright"], correct: 3, d: "hard" },
+        { q: "Πού γεννήθηκε ο Μέγας Αλέξανδρος;", answers: ["Athens", "Sparta", "Pella", "Thebes"], correct: 2, d: "medium" },
+        { q: "Ποια λέξη ταιριάζει σε ένα υγιεινό σνακ για το σχολείο;", answers: ["a bar of chocolate", "a banana", "a bag of crisps", "a fizzy drink"], correct: 1, d: "easy" }
+      ],
+      words: [
+        "theatre|θέατρο", "actor|ηθοποιός", "actress|ηθοποιός (γυναίκα)", "playwright|θεατρικός συγγραφέας", "comedy|κωμωδία", "tragedy|τραγωδία", "mask|μάσκα", "stage|σκηνή θεάτρου", "audience|κοινό, θεατές", "seats|θέσεις καθήμενων", "ancient|αρχαίος", "stone|πέτρα", "king|βασιλιάς", "emperor|αυτοκράτορας", "born|γεννήθηκε", "banana|μπανάνα", "healthy|υγιεινός"
       ]
     },
     {
@@ -111,7 +166,21 @@ window.registerQuiz({
         { q: "Πώς λέμε στα Αγγλικά «το τραγούδι»;", answers: ["poem", "song", "story", "play"], correct: 1, d: "easy" },
         { q: "Τι σημαίνει η αγγλική λέξη «famous»;", answers: ["φτωχός", "διάσημος", "νέος", "ψηλός"], correct: 1, d: "medium" },
         { q: "Πώς λέμε στα Αγγλικά «η περιπέτεια / εμπειρία»;", answers: ["experience", "exercise", "example", "expensive"], correct: 0, d: "hard" },
-        { q: "Τι σημαίνει η αγγλική φράση «once upon a time»;", answers: ["μια φορά κι έναν καιρό", "καλή τύχη", "και ζήσανε αυτοί καλά", "από εδώ και πέρα"], correct: 0, d: "medium" }
+        { q: "Τι σημαίνει η αγγλική φράση «once upon a time»;", answers: ["μια φορά κι έναν καιρό", "καλή τύχη", "και ζήσανε αυτοί καλά", "από εδώ και πέρα"], correct: 0, d: "medium" },
+        { q: "Ποια πρόταση είναι σωστή στον Past Continuous;", answers: ["I were sleeping.", "I was sleep.", "I am sleeping yesterday.", "I was sleeping."], correct: 3, d: "medium" },
+        { q: "Συμπλήρωσε: «Kate was cleaning when the telephone ___.»", answers: ["rings", "rang", "ringing", "was ring"], correct: 1, d: "hard" },
+        { q: "Ποια πρόταση είναι σωστή στον Present Perfect;", answers: ["He has went to Peru.", "He has go to Peru.", "He has gone to Peru.", "He have gone to Peru."], correct: 2, d: "medium" },
+        { q: "Συμπλήρωσε: «They have never ___ to the theatre.»", answers: ["been", "was", "be", "being"], correct: 0, d: "medium" },
+        { q: "Συμπλήρωσε: «Have you ___ been to Dubai?»", answers: ["yet", "never", "ago", "ever"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη «poachers»;", answers: ["δασοφύλακες", "λαθροκυνηγοί", "ζωολόγοι", "δημοσιογράφοι"], correct: 1, d: "hard" },
+        { q: "Τι σημαίνει η αγγλική λέξη «zoo»;", answers: ["ζωολογικός κήπος", "πυκνό δάσος", "μεγάλο αγρόκτημα", "εθνικό πάρκο"], correct: 0, d: "easy" },
+        { q: "Πού ζουν οι ορεινοί γορίλες που προστάτεψε η Dian Fossey;", answers: ["στην Ασία", "στην Αμερική", "στην Αφρική", "στην Ευρώπη"], correct: 2, d: "medium" },
+        { q: "Συμπλήρωσε: «I have ___ done the washing up.» (= ήδη)", answers: ["already", "ever", "yet", "ago"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει η αγγλική λέξη «reporter»;", answers: ["αναγνώστης", "δημοσιογράφος", "εκδότης", "φωτογράφος"], correct: 1, d: "easy" },
+        { q: "Ποιο είναι το παρελθόν του «steal»;", answers: ["stealed", "stolen", "steal", "stole"], correct: 3, d: "medium" }
+      ],
+      words: [
+        "gorilla|γορίλας", "forest|δάσος", "zoo|ζωολογικός κήπος", "baby|μωρό", "ranger|δασοφύλακας", "poachers|λαθροκυνηγοί", "magazine|περιοδικό", "reporter|δημοσιογράφος", "article|άρθρο", "newspaper|εφημερίδα", "news|ειδήσεις", "competition|διαγωνισμός", "skyscraper|ουρανοξύστης", "telephone|τηλέφωνο", "moon|φεγγάρι", "fairy|νεράιδα", "prince|πρίγκιπας", "princess|πριγκίπισσα", "Easter|Πάσχα"
       ]
     },
     {
@@ -134,6 +203,49 @@ window.registerQuiz({
         { q: "Πώς λέμε στα Αγγλικά «το φθινόπωρο»;", answers: ["winter", "summer", "autumn", "spring"], correct: 2, d: "easy" },
         { q: "Τι σημαίνει η αγγλική λέξη «beach»;", answers: ["βουνό", "παραλία", "δάσος", "λίμνη"], correct: 1, d: "easy" },
         { q: "Ποιος είναι ο σωστός τύπος παρελθόντος του «do»;", answers: ["doed", "done", "did", "dided"], correct: 2, d: "hard" }
+      ]
+    },
+    {
+      id: "e-n1", name: "Unit 6: Good, better, best!",
+      questions: [
+        { q: "Ποιος είναι ο συγκριτικός βαθμός του «cheap»;", answers: ["cheapest", "more cheap", "cheaper", "cheapper"], correct: 2, d: "easy" },
+        { q: "Συμπλήρωσε: «Reading books is ___ than playing video games.»", answers: ["interestinger", "more interesting", "most interesting", "the interesting"], correct: 1, d: "medium" },
+        { q: "Ποιος είναι ο υπερθετικός βαθμός του «bad»;", answers: ["the worst", "the baddest", "the worse", "the most bad"], correct: 0, d: "hard" },
+        { q: "Ποιος είναι ο συγκριτικός βαθμός του «bad»;", answers: ["badder", "more bad", "worst", "worse"], correct: 3, d: "medium" },
+        { q: "Συμπλήρωσε: «Sophie is ___ pupil in the class.»", answers: ["better", "the best", "the good", "the better"], correct: 1, d: "medium" },
+        { q: "Ποιο είναι το αντίθετο του «long» για ένα ποτάμι;", answers: ["short", "low", "small", "thin"], correct: 0, d: "easy" },
+        { q: "Ποιος είναι ο ωκεανός με το μεγαλύτερο βάθος;", answers: ["The Atlantic", "The Pacific", "The Indian", "The Arctic"], correct: 1, d: "hard" },
+        { q: "Ποιο είναι το ψηλότερο βουνό της Ελλάδας;", answers: ["Mt. Taygetos", "Mt. Parnassos", "Mt. Olympus", "Mt. Pelion"], correct: 2, d: "easy" },
+        { q: "Ποιο είναι το ψηλότερο βουνό του κόσμου;", answers: ["Mont Blanc", "Mt. Olympus", "Mt. Aconcagua", "Mt. Everest"], correct: 3, d: "easy" },
+        { q: "Ποια είναι η μικρότερη χώρα του κόσμου;", answers: ["The Vatican", "Andorra", "Malta", "Luxembourg"], correct: 0, d: "medium" },
+        { q: "Ποιο είναι το πιο γρήγορο ζώο στον κόσμο;", answers: ["the puma", "the gazelle", "the horse", "the cheetah"], correct: 3, d: "easy" },
+        { q: "Ποιος είναι ο υπερθετικός βαθμός του «big»;", answers: ["the bigest", "the most big", "the biggest", "the bigger"], correct: 2, d: "medium" },
+        { q: "Ποια πρόταση για τη Λίνα είναι σωστή;", answers: ["Lina is my better friend.", "Lina is my best friend.", "Lina is my most good friend.", "Lina is my goodest friend."], correct: 1, d: "hard" },
+        { q: "Τι σημαίνει «It's a lot safer where you live.»;", answers: ["Είναι πολύ ασφαλέστερα εκεί που μένεις.", "Είναι πολύ πιο βαρετά εκεί που μένεις.", "Είναι πολύ πιο ακριβά εκεί που μένεις.", "Είναι πολύ πιο ήσυχα εκεί που μένεις."], correct: 0, d: "medium" },
+        { q: "Πώς λέμε στα Αγγλικά την «ύπαιθρο, εξοχή»;", answers: ["city", "suburb", "village square", "countryside"], correct: 3, d: "medium" }
+      ],
+      words: [
+        "present|δώρο", "price|τιμή", "cheap|φτηνός", "expensive|ακριβός", "exciting|συναρπαστικός", "modern|σύγχρονος", "fast|γρήγορος", "record|ρεκόρ", "tallest|ο πιο ψηλός", "longest|ο μακρύτερος", "palace|παλάτι", "snake|φίδι", "river|ποτάμι", "mountain|βουνό", "ocean|ωκεανός", "lake|λίμνη", "planet|πλανήτης", "laptop|φορητός υπολογιστής", "advertisement|διαφήμιση", "slogan|σύνθημα διαφήμισης", "countryside|ύπαιθρος, εξοχή", "farm|αγρόκτημα", "quiz|κουίζ γνώσεων"
+      ]
+    },
+    {
+      id: "e-n2", name: "Unit 10: Summer is here!",
+      questions: [
+        { q: "Πώς λέμε στα Αγγλικά τους «επιβάτες» ενός αεροπλάνου;", answers: ["pilots", "passengers", "tourists", "visitors"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη «baggage»;", answers: ["αποσκευές", "εισιτήρια", "διαβατήρια", "αφίσες"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη «flight»;", answers: ["αεροδρόμιο", "διάδρομος", "πτήση", "πιλότος"], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει «I'm not crazy about aubergines.»;", answers: ["Λατρεύω τις μελιτζάνες.", "Δεν έχω φάει μελιτζάνες.", "Μαγειρεύω συχνά μελιτζάνες.", "Δεν μου αρέσουν πολύ."], correct: 3, d: "hard" },
+        { q: "Τι σημαίνει η φράση «a traditional dish»;", answers: ["ένα σπασμένο πιάτο", "ένα τοπικό φαγητό", "ένα ακριβό εστιατόριο", "ένα γρήγορο σνακ"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει «My head is spinning.»;", answers: ["Ζαλίζομαι λίγο.", "Πονάει το χέρι μου.", "Πεινάω πολύ.", "Νυστάζω πολύ."], correct: 0, d: "medium" },
+        { q: "Ποια φράση δείχνει θέση σε εικόνα: «στη μέση»;", answers: ["at the top", "on the left", "at the bottom", "in the middle"], correct: 3, d: "medium" },
+        { q: "Συμπλήρωσε: «Tomorrow we ___ to Bermuda.»", answers: ["flew", "are flying", "fly", "have flown"], correct: 1, d: "hard" },
+        { q: "Συμπλήρωσε: «The Titanic ___ in 1912.»", answers: ["sinks", "has sunk", "sank", "is sinking"], correct: 2, d: "medium" },
+        { q: "Συμπλήρωσε: «I ___ my key yesterday.»", answers: ["lost", "losed", "have lost", "lose"], correct: 0, d: "medium" },
+        { q: "Ποιος είναι ο πιο διάσημος Άγγλος ήρωας με τους «Merry Men»;", answers: ["King Arthur", "Peter Pan", "Robin Hood", "Sherlock Holmes"], correct: 2, d: "easy" },
+        { q: "Πού θα δεις «sculptures» και «temple»;", answers: ["σε ένα αεροδρόμιο", "σε ένα εστιατόριο", "σε ένα σούπερ μάρκετ", "σε αρχαιολογικό χώρο"], correct: 3, d: "medium" }
+      ],
+      words: [
+        "airport|αεροδρόμιο", "flight|πτήση", "passenger|επιβάτης", "baggage|αποσκευές", "runway|διάδρομος απογείωσης", "announcement|ανακοίνωση", "tourist|τουρίστας", "museum|μουσείο", "painting|πίνακας ζωγραφικής", "sculpture|γλυπτό", "temple|ναός", "goddess|θεά", "frieze|ζωφόρος", "marbles|μάρμαρα", "restaurant|εστιατόριο", "menu|κατάλογος φαγητών", "diary|ημερολόγιο", "legend|θρύλος", "myth|μύθος", "helicopter|ελικόπτερο", "beach|παραλία", "holidays|διακοπές"
       ]
     }
   ]

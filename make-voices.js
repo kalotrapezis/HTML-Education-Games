@@ -90,12 +90,12 @@ function bank() {
   return pairs([...out, 'Α', 'Β', 'Γ', 'Δ']);  // + γράμματα απαντήσεων του Παντογνώστη (milioner.html LETTERS)
 }
 
-// mp3 24 kbps mono (μισό μέγεθος, αρκεί για ομιλία) και έλεγχος διάρκειας:
+// mp3 16 kbps mono, 16 kHz (μικρό, αρκεί για ομιλία· δοκιμάστηκε στο αυτί) και έλεγχος διάρκειας:
 // κάποιες φορές το μοντέλο δεν σταματάει και βγάζει λεπτά ήχου για μία λέξη
 const TMP = path.join(os.tmpdir(), 'make-voices-' + process.pid);
 function shrink(mp3, input, n) {
   const f = `${TMP}-${n}.mp3`;
-  fs.writeFileSync(f, execFileSync('ffmpeg', ['-v', 'error', '-i', 'pipe:0', '-ac', '1', '-b:a', '24k', '-f', 'mp3', 'pipe:1'], { input: mp3, maxBuffer: 1 << 28 }));
+  fs.writeFileSync(f, execFileSync('ffmpeg', ['-v', 'error', '-i', 'pipe:0', '-ac', '1', '-ar', '16000', '-b:a', '16k', '-f', 'mp3', 'pipe:1'], { input: mp3, maxBuffer: 1 << 28 }));
   const secs = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]);
   const out = fs.readFileSync(f); fs.unlinkSync(f);
   return secs <= 2 + input.length * 0.12 ? out : null;
@@ -109,8 +109,8 @@ async function tts(input, key, n) {
         method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
         body: JSON.stringify({ model: MODEL, input: body, voice_id: VOICE, response_format: 'mp3' }),
       });
-    } catch (e) {  // δίκτυο: ξαναδοκιμάζει
-      if (tryNo >= 5) throw e;
+    } catch (e) {  // δίκτυο: ξαναδοκιμάζει· αν το ίδιο κείμενο κόβει πάντα τη σύνδεση (π.χ. www… ☆), μένει χωρίς ήχο αντί να σταματήσουν όλα
+      if (tryNo >= 5) return null;
       await new Promise(ok => setTimeout(ok, 3000 * tryNo)); continue;
     }
     if (r.ok) {

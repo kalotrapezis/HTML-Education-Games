@@ -33,7 +33,10 @@ window.QUIZ_MANIFEST = {
     { id: "thriskeftika", name: "Θρησκευτικά",                 icon: "⛪" },
     { id: "koinoniki",    name: "Κοινωνική & Πολιτική Αγωγή",  icon: "🏛️" },
     { id: "eikastika",    name: "Εικαστικά",                   icon: "🎨" },
-    { id: "agglika",      name: "Αγγλικά",                     icon: "🔤" }
+    { id: "agglika",      name: "Αγγλικά",                     icon: "🔤" },
+    { id: "meleti",       name: "Μελέτη Περιβάλλοντος",        icon: "🌱" },
+    { id: "pliroforiki",  name: "Πληροφορική",                 icon: "💻" },
+    { id: "giortes",      name: "Γιορτές & Επέτειοι",          icon: "🎉" }
   ],
 
   /* Τα αρχεία που φορτώνονται. Πρόσθεσε εδώ νέα αρχεία. */
@@ -75,6 +78,22 @@ window.QUIZ_MANIFEST = {
     "eikastika-g.js",
     "eikastika-d.js",
     "eikastika-e.js",
-    "eikastika-st.js"
+    "eikastika-st.js",
+    "meleti-a.js",
+    "pliroforiki-g.js",
+    "giortes-a.js",
+    "giortes-b.js",
+    "pliroforiki-b.js",
+    "pliroforiki-a.js",
+    "giortes-g.js",
+    "giortes-d.js",
+    "giortes-e.js",
+    "giortes-st.js",
+    "meleti-b.js",
+    "meleti-g.js",
+    "meleti-d.js",
+    "pliroforiki-st.js",
+    "pliroforiki-d.js",
+    "pliroforiki-e.js"
   ]
 };
