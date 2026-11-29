@@ -23,7 +23,23 @@ window.registerQuiz({
         { q: "Πώς λέμε στα Αγγλικά μια \"προσφορά/ευκαιρία\" (καλή τιμή);", answers: ["price", "bargain", "change", "bill"], correct: 1, d: "medium" },
         { q: "Τι σημαίνει η αγγλική λέξη \"change\" στο μαγαζί;", answers: ["αλλαγή ρούχου", "απόδειξη", "ρέστα", "λογαριασμός"], correct: 2, d: "medium" },
         { q: "Πώς λέμε στα Αγγλικά το \"μανίκι\" ενός ρούχου;", answers: ["collar", "pocket", "button", "sleeve"], correct: 3, d: "hard" },
-        { q: "Τι σημαίνει η αγγλική λέξη \"customer\";", answers: ["πελάτης", "πωλητής", "ταμίας", "διευθυντής"], correct: 0, d: "easy" }
+        { q: "Τι σημαίνει η αγγλική λέξη \"customer\";", answers: ["πελάτης", "πωλητής", "ταμίας", "διευθυντής"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"earthquake\";", answers: ["πλημμύρα", "σεισμός", "τυφώνας", "ξηρασία"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"coast\";", answers: ["ακτή", "κορυφή", "κοιλάδα", "λίμνη"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική φράση \"natural disaster\";", answers: ["φυσικός πόρος", "φυσικό τοπίο", "φυσική καταστροφή", "φυσική ομορφιά"], correct: 2, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά τον \"χαλκό\";", answers: ["silver", "copper", "iron", "gold"], correct: 1, d: "hard" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"outgoing\" για έναν άνθρωπο;", answers: ["κοινωνικός", "ντροπαλός", "τεμπέλης", "αυστηρός"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"receipt\";", answers: ["συνταγή", "κατάλογος", "τιμή", "απόδειξη"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"bakery\";", answers: ["χασάπικο", "φούρνος", "μανάβικο", "ψαράδικο"], correct: 1, d: "easy" },
+        { q: "Σε ποιο δοχείο πουλιέται συνήθως η μαρμελάδα;", answers: ["a jar", "a can", "a box", "a bar"], correct: 0, d: "medium" },
+        { q: "Ποια φράση είναι σωστή για τη σοκολάτα;", answers: ["a jar of chocolate", "a carton of chocolate", "a bar of chocolate", "a bottle of chocolate"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"baggy\" για ένα ρούχο;", answers: ["στενός", "φαρδύς", "κοντός", "μακρύς"], correct: 1, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά το \"πολυκατάστημα\";", answers: ["gift shop", "corner shop", "bakery shop", "department store"], correct: 3, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"denim\";", answers: ["μετάξι", "μαλλί", "τζιν ύφασμα", "δέρμα"], correct: 2, d: "medium" },
+        { q: "Πώς λέμε στα Αγγλικά το \"δέρμα\" από το οποίο φτιάχνουμε τσάντες;", answers: ["cotton", "leather", "silk", "wool"], correct: 1, d: "medium" }
+      ],
+      words: [
+        "earthquake|σεισμός", "coast|ακτή, παραλία", "copper|χαλκός", "receipt|απόδειξη αγοράς", "bakery|φούρνος, αρτοποιείο", "leather|δέρμα (υλικό για τσάντες)", "cotton|βαμβάκι", "silk|μετάξι", "denim|τζιν ύφασμα", "budget|προϋπολογισμός", "dessert|επιδόρπιο", "jar|βάζο", "river|ποτάμι", "landmark|αξιοθέατο, ορόσημο", "temperature|θερμοκρασία", "sweater|πουλόβερ"
       ]
     },
     {
@@ -45,7 +61,24 @@ window.registerQuiz({
         { q: "Τι σημαίνει η αγγλική λέξη \"gravity\";", answers: ["ταχύτητα", "ώθηση", "ανύψωση", "βαρύτητα"], correct: 3, d: "hard" },
         { q: "Τι σημαίνει η αγγλική φράση \"fasten your seatbelts\";", answers: ["δέστε τις ζώνες σας", "ανοίξτε τα παράθυρα", "σηκωθείτε όρθιοι", "κλείστε τα φώτα"], correct: 0, d: "medium" },
         { q: "Πώς λέμε στα Αγγλικά τον \"κινητήρα\";", answers: ["brake", "engine", "lift", "drag"], correct: 1, d: "medium" },
-        { q: "Τι σημαίνει το αγγλικό επίθετο \"delightful\";", answers: ["απαίσιος", "βαρετός", "υπέροχος", "επικίνδυνος"], correct: 2, d: "medium" }
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"delightful\";", answers: ["απαίσιος", "βαρετός", "υπέροχος", "επικίνδυνος"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"brave\";", answers: ["γενναίος", "δειλός", "τεμπέλης", "θυμωμένος"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"cunning\";", answers: ["αφελής", "πονηρός", "ευγενικός", "ήσυχος"], correct: 1, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά τη \"μάγισσα\";", answers: ["fairy", "giant", "princess", "witch"], correct: 3, d: "easy" },
+        { q: "Πώς λέμε στα Αγγλικά τον \"δράκο\";", answers: ["dragon", "knight", "wizard", "giant"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"knight\";", answers: ["βασιλιάς", "μάγος", "ιππότης", "πρίγκιπας"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"naughty\" για ένα παιδί;", answers: ["ήρεμος", "λυπημένος", "έξυπνος", "άτακτος"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"huge\";", answers: ["μικροσκοπικός", "τεράστιος", "αδύνατος", "γρήγορος"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"talkative\";", answers: ["φλύαρος", "σιωπηλός", "ντροπαλός", "θυμωμένος"], correct: 0, d: "medium" },
+        { q: "Ποιος κυβερνά το αεροπλάνο και μιλά στους επιβάτες;", answers: ["the passenger", "the engineer", "the captain", "the mechanic"], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"passenger\";", answers: ["πιλότος", "επιβάτης", "αεροσυνοδός", "μηχανικός"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"cargo\" σε ένα αεροπλάνο;", answers: ["καύσιμο", "διάδρομος", "πτήση", "φορτίο"], correct: 3, d: "hard" },
+        { q: "Τι σημαίνει το αγγλικό ρήμα \"invent\";", answers: ["εφευρίσκω", "επισκευάζω", "πετάω", "προσγειώνομαι"], correct: 0, d: "medium" },
+        { q: "Πώς λέμε στα Αγγλικά \"προσγειώνομαι\";", answers: ["take off", "land", "fly", "drag"], correct: 1, d: "medium" },
+        { q: "Τι παθαίνει το κερί όταν πλησιάζει τον ήλιο; Το ρήμα \"melt\" σημαίνει:", answers: ["παγώνω", "καίγομαι", "λιώνω", "σπάω"], correct: 2, d: "medium" }
+      ],
+      words: [
+        "dragon|δράκος", "witch|μάγισσα", "knight|ιππότης", "fairy|νεράιδα", "princess|πριγκίπισσα", "cave|σπηλιά", "brave|γενναίος", "cunning|πονηρός", "huge|τεράστιος", "tiny|μικροσκοπικός", "captain|κυβερνήτης αεροσκάφους", "passenger|επιβάτης", "cargo|φορτίο", "accident|ατύχημα", "flight|πτήση", "speed|ταχύτητα", "melt|λιώνω"
       ]
     },
     {
@@ -67,7 +100,24 @@ window.registerQuiz({
         { q: "Τι σημαίνει το αγγλικό επίθετο \"patient\" (για χαρακτήρα);", answers: ["νευρικός", "υπομονετικός", "ντροπαλός", "δυνατός"], correct: 1, d: "medium" },
         { q: "Πώς λέμε στα Αγγλικά τον \"ελεγκτή εναέριας κυκλοφορίας\";", answers: ["pilot", "engineer", "air traffic controller", "flight attendant"], correct: 2, d: "hard" },
         { q: "Τι σημαίνει το αγγλικό επίθετο \"cheerful\";", answers: ["λυπημένος", "θυμωμένος", "κουρασμένος", "χαρούμενος"], correct: 3, d: "medium" },
-        { q: "Πώς λέμε στα Αγγλικά την \"παλιά συνήθεια\" που είχαμε στο παρελθόν;", answers: ["past habit", "future plan", "new hobby", "daily routine"], correct: 0, d: "medium" }
+        { q: "Πώς λέμε στα Αγγλικά την \"παλιά συνήθεια\" που είχαμε στο παρελθόν;", answers: ["past habit", "future plan", "new hobby", "daily routine"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"beard\";", answers: ["γένια", "μουστάκι", "φρύδια", "μαλλιά"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"braids\";", answers: ["μπούκλες", "κοτσίδες", "φράντζα", "φαβορίτες"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική φράση \"double-decker bus\";", answers: ["σχολικό λεωφορείο", "τουριστικό λεωφορείο", "ηλεκτρικό λεωφορείο", "διώροφο λεωφορείο"], correct: 3, d: "medium" },
+        { q: "Πώς λέμε στα Αγγλικά το \"μετρό\" του Λονδίνου;", answers: ["the underground", "the tram", "the van", "the coach"], correct: 0, d: "medium" },
+        { q: "Θέλεις να πεις σε κάποιον να συνεχίσει ευθεία. Τι λες;", answers: ["Turn left.", "Turn right.", "Go straight.", "Go back."], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"opposite\" όταν δίνουμε οδηγίες;", answers: ["απέναντι", "δίπλα", "πίσω", "ανάμεσα"], correct: 0, d: "medium" },
+        { q: "Πώς λέμε στα Αγγλικά \"ανάμεσα\";", answers: ["behind", "between", "opposite", "near"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει το αγγλικό επάγγελμα \"lifeguard\";", answers: ["πυροσβέστης", "αστυνομικός", "ναυαγοσώστης", "νοσοκόμος"], correct: 2, d: "easy" },
+        { q: "Ποιος επισκευάζει τα αυτοκίνητα;", answers: ["a car dealer", "a car mechanic", "a car driver", "a car designer"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει το αγγλικό επάγγελμα \"hairdresser\";", answers: ["ράφτης", "χασάπης", "κομμωτής", "φαρμακοποιός"], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"creative\";", answers: ["αγχωμένος", "υπεύθυνος", "υπάκουος", "δημιουργικός"], correct: 3, d: "medium" },
+        { q: "Πώς λέμε στα Αγγλικά \"υπεύθυνος\";", answers: ["responsible", "stressful", "artistic", "talented"], correct: 0, d: "medium" },
+        { q: "Μια δουλειά είναι \"stressful\". Τι σημαίνει αυτό;", answers: ["βαρετή", "αγχωτική", "εύκολη", "κουραστική"], correct: 1, d: "hard" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"skill\";", answers: ["μισθός", "βάρδια", "δεξιότητα", "στολή"], correct: 2, d: "hard" }
+      ],
+      words: [
+        "beard|γένια", "braids|κοτσίδες", "skirt|φούστα", "van|μικρό φορτηγό", "underground|το μετρό του Λονδίνου", "lifeguard|ναυαγοσώστης", "hairdresser|κομμωτής", "career|επαγγελματική πορεία", "skill|δεξιότητα", "scissors|ψαλίδι", "creative|δημιουργικός", "safety|ασφάλεια", "volunteer|εθελοντής", "tool|εργαλείο", "banker|τραπεζίτης", "shy|ντροπαλός", "shift|βάρδια στη δουλειά"
       ]
     },
     {
@@ -89,7 +139,23 @@ window.registerQuiz({
         { q: "Τι σημαίνει η αγγλική φράση \"to lose a game\";", answers: ["κερδίζω αγώνα", "χάνω αγώνα", "παίζω αγώνα", "ακυρώνω αγώνα"], correct: 1, d: "easy" },
         { q: "Στον Παρακείμενο, ποια λέξη χρησιμοποιούμε για χρονικό σημείο έναρξης;", answers: ["for", "ago", "since", "during"], correct: 2, d: "hard" },
         { q: "Στον Παρακείμενο, ποια λέξη χρησιμοποιούμε για διάρκεια;", answers: ["for", "since", "ago", "at"], correct: 0, d: "hard" },
-        { q: "Τι σημαίνει το αγγλικό επίθετο \"famous\";", answers: ["άγνωστος", "δυνατός", "γρήγορος", "διάσημος"], correct: 3, d: "easy" }
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"famous\";", answers: ["άγνωστος", "δυνατός", "γρήγορος", "διάσημος"], correct: 3, d: "easy" },
+        { q: "Τι σημαίνει το στυλ κολύμβησης \"backstroke\";", answers: ["πρόσθιο", "ύπτιο", "πεταλούδα", "ελεύθερο"], correct: 1, d: "hard" },
+        { q: "Τι κερδίζει ο πρώτος σε έναν αγώνα;", answers: ["the silver medal", "the bronze medal", "the last prize", "the gold medal"], correct: 3, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"goggles\";", answers: ["σκουφάκι κολύμβησης", "γυαλιά κολύμβησης", "μαγιό κολύμβησης", "πετσέτα θαλάσσης"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"achievement\";", answers: ["αποτυχία", "προπόνηση", "επίτευγμα", "συνήθεια"], correct: 2, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά τον \"διαγωνισμό\";", answers: ["competition", "audience", "production", "destination"], correct: 0, d: "medium" },
+        { q: "Σε ένα θέατρο, τι σημαίνει η λέξη \"audience\";", answers: ["οι ηθοποιοί", "η σκηνή", "τα εισιτήρια", "το κοινό"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"destination\";", answers: ["αφετηρία", "προορισμός", "διαδρομή", "εισιτήριο"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"witness\";", answers: ["δικαστής", "κλέφτης", "μάρτυρας", "δημοσιογράφος"], correct: 2, d: "hard" },
+        { q: "Τι σημαίνει το αγγλικό ρήμα \"earn\";", answers: ["ξοδεύω χρήματα", "κερδίζω χρήματα", "δανείζω χρήματα", "χάνω χρήματα"], correct: 1, d: "hard" },
+        { q: "Τι είδους παράσταση είναι μια \"comedy\";", answers: ["κωμωδία", "τραγωδία", "ντοκιμαντέρ", "συναυλία"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"imagination\";", answers: ["μνήμη", "υπομονή", "ευτυχία", "φαντασία"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"nickname\";", answers: ["παρατσούκλι", "επώνυμο", "υπογραφή", "διεύθυνση"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"event\";", answers: ["προπόνηση", "νίκη", "εκδήλωση", "εισιτήριο"], correct: 2, d: "easy" }
+      ],
+      words: [
+        "backstroke|ύπτιο στυλ κολύμβησης", "breaststroke|πρόσθιο στυλ κολύμβησης", "butterfly|πεταλούδα (έντομο και στυλ κολύμβησης)", "goggles|γυαλιά για το νερό", "medal|μετάλλιο", "competition|διαγωνισμός", "audience|οι θεατές μιας παράστασης", "destination|προορισμός", "witness|μάρτυρας", "comedy|κωμωδία", "imagination|φαντασία", "nickname|παρατσούκλι", "achievement|επίτευγμα", "drama|θεατρικό έργο", "success|επιτυχία", "contest|αγώνας, διαγωνισμός"
       ]
     },
     {
@@ -111,7 +177,23 @@ window.registerQuiz({
         { q: "Τι σημαίνει η αγγλική λέξη \"pollution\";", answers: ["ανακύκλωση", "ρύπανση/μόλυνση", "προστασία", "καθαριότητα"], correct: 1, d: "medium" },
         { q: "Πώς λέμε στα Αγγλικά την \"ανακύκλωση\";", answers: ["pollution", "rubbish", "recycling", "rubbish bin"], correct: 2, d: "easy" },
         { q: "Τι σημαίνει η αγγλική λέξη \"pocket money\";", answers: ["μισθός", "δάνειο", "λογαριασμός", "χαρτζιλίκι"], correct: 3, d: "medium" },
-        { q: "Τι σημαίνει το αγγλικό επίθετο \"wealthy\";", answers: ["πλούσιος", "φτωχός", "γενναιόδωρος", "τσιγκούνης"], correct: 0, d: "hard" }
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"wealthy\";", answers: ["πλούσιος", "φτωχός", "γενναιόδωρος", "τσιγκούνης"], correct: 0, d: "hard" },
+        { q: "Ποιο μουσικό όργανο είναι το \"violin\";", answers: ["κιθάρα", "βιολί", "τύμπανο", "φλάουτο"], correct: 1, d: "easy" },
+        { q: "Πώς λέμε στα Αγγλικά το \"τύμπανο\";", answers: ["drum", "trumpet", "oboe", "guitar"], correct: 0, d: "easy" },
+        { q: "Τι είναι τα \"lyrics\" ενός τραγουδιού;", answers: ["οι νότες", "ο ρυθμός", "η μελωδία", "οι στίχοι"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"composer\";", answers: ["τραγουδιστής", "μαέστρος", "συνθέτης", "χορευτής"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει το αγγλικό ρήμα \"owe\";", answers: ["κερδίζω", "χρωστάω", "ξοδεύω", "αποταμιεύω"], correct: 1, d: "hard" },
+        { q: "Στο εστιατόριο ζητάς το \"bill\". Τι ζητάς;", answers: ["τον λογαριασμό", "τον κατάλογο", "το πορτοφόλι", "τα ρέστα"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική φράση \"acid rain\";", answers: ["ισχυρή βροχή", "ξαφνική βροχή", "παγωμένη βροχή", "όξινη βροχή"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"habitat\" για ένα ζώο;", answers: ["τροφή", "κοπάδι", "βιότοπος", "φωλιά"], correct: 2, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά τα \"σκουπίδια\";", answers: ["fuel", "rubbish", "recycling", "shore"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"starfish\";", answers: ["αστερίας", "μέδουσα", "χταπόδι", "καβούρι"], correct: 0, d: "medium" },
+        { q: "Οι θαλάσσιες χελώνες \"lay eggs\" στην άμμο. Τι κάνουν;", answers: ["τρώνε αυγά", "ψάχνουν αυγά", "γεννάνε αυγά", "σπάνε αυγά"], correct: 2, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά \"προστατεύω\" το περιβάλλον;", answers: ["destroy", "pollute", "disturb", "protect"], correct: 3, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"poison\";", answers: ["δηλητήριο", "φάρμακο", "καύσιμο", "λίπασμα"], correct: 0, d: "medium" }
+      ],
+      words: [
+        "violin|βιολί", "drum|τύμπανο", "trumpet|τρομπέτα", "guitar|κιθάρα", "lyrics|τα λόγια ενός τραγουδιού", "composer|συνθέτης", "melody|μελωδία", "bill|λογαριασμός", "owe|χρωστάω", "habitat|ο φυσικός χώρος όπου ζει ένα ζώο", "rubbish|σκουπίδια", "starfish|αστερίας", "poison|δηλητήριο", "ocean|ωκεανός", "chimney|καμινάδα", "fuel|καύσιμο", "protect|προστατεύω"
       ]
     },
     {
@@ -133,7 +215,43 @@ window.registerQuiz({
         { q: "Ποια είναι η σωστή 2ου τύπου υποθετική (Type 2);", answers: ["If I was rich, I will travel.", "If I am rich, I would travel.", "If I were rich, I would travel.", "If I were rich, I will travel."], correct: 2, d: "hard" },
         { q: "Ποια είναι η σωστή μορφή του \"used to\" για παλιά συνήθεια;", answers: ["I used to played football.", "I use to play football.", "I used to playing football.", "I used to play football."], correct: 3, d: "hard" },
         { q: "Ποιο modal verb χρησιμοποιούμε για να δώσουμε συμβουλή;", answers: ["should", "can", "may", "will"], correct: 0, d: "medium" },
-        { q: "Ποια είναι η σωστή πρόταση στην Παθητική Φωνή (Present Passive);", answers: ["The film watches by many people.", "The film is watched by many people.", "The film is watch by many people.", "The film are watched by many people."], correct: 1, d: "hard" }
+        { q: "Ποια είναι η σωστή πρόταση στην Παθητική Φωνή (Present Passive);", answers: ["The film watches by many people.", "The film is watched by many people.", "The film is watch by many people.", "The film are watched by many people."], correct: 1, d: "hard" },
+        { q: "Συμπλήρωσε: \"She ___ English every day.\" (study)", answers: ["studys", "studyes", "studies", "study"], correct: 2, d: "medium" },
+        { q: "Ποια πρόταση έχει το \"always\" στη σωστή θέση;", answers: ["My brother is always early.", "My brother always is early.", "Always my brother is early.", "My brother is early always."], correct: 0, d: "hard" },
+        { q: "Ποια είναι η σωστή μορφή -ing του ρήματος \"stop\";", answers: ["stoping", "stopping", "stopeing", "stopping's"], correct: 1, d: "easy" },
+        { q: "Συμπλήρωσε: \"How ___ milk do you need?\"", answers: ["many", "few", "lot", "much"], correct: 3, d: "medium" },
+        { q: "Ποιο είναι το επίρρημα του επιθέτου \"happy\";", answers: ["happyly", "happily", "happly", "happyer"], correct: 1, d: "medium" },
+        { q: "Ποιο είναι το επίρρημα του επιθέτου \"good\";", answers: ["goodly", "better", "well", "best"], correct: 2, d: "medium" },
+        { q: "Συμπλήρωσε: \"I was watching TV ___ the telephone rang.\"", answers: ["while", "since", "when", "for"], correct: 2, d: "hard" },
+        { q: "\"There is no bread left.\" Αποφασίζεις εκείνη τη στιγμή να πάρεις. Τι λες;", answers: ["I go and buy some.", "I went to buy some.", "I have buy some.", "I'll go and buy some."], correct: 3, d: "hard" },
+        { q: "Συμπλήρωσε: \"They were hungry. They ___ for five hours.\"", answers: ["have not ate", "had not eaten", "did not eaten", "were not eat"], correct: 1, d: "hard" },
+        { q: "Ποια είναι η τρίτη μορφή (past participle) του \"write\";", answers: ["wrote", "writed", "writen", "written"], correct: 3, d: "easy" },
+        { q: "Συμπλήρωσε: \"They lose their habitat ___ tourism.\"", answers: ["because", "so", "because of", "as a result"], correct: 2, d: "hard" }
+      ],
+      words: [
+        "adverb|λέξη που απαντά στο «πώς;»", "adjective|επίθετο", "noun|ουσιαστικό", "verb|ρήμα", "question|ερώτηση", "sentence|πρόταση", "plural|πληθυντικός", "singular|ενικός", "comparative|συγκριτικός βαθμός", "superlative|υπερθετικός βαθμός", "passive|παθητική φωνή", "future|μέλλοντας"
+      ]
+    },
+    {
+      id: "st-n1", name: "Unit 10: Time for fun",
+      questions: [
+        { q: "Τι σημαίνει η αγγλική λέξη \"spy\";", answers: ["ηθοποιός", "κατάσκοπος", "σκηνοθέτης", "κριτικός"], correct: 1, d: "easy" },
+        { q: "Ποιος γράφει την κριτική για μια νέα ταινία;", answers: ["the viewer", "the actor", "the critic", "the spy"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"plot\" σε μια ταινία;", answers: ["ο τίτλος", "ο ήρωας", "το τέλος", "η πλοκή"], correct: 3, d: "hard" },
+        { q: "Σε μια κριτική ταινίας, τι μας λέει το \"setting\";", answers: ["πού και πότε γίνεται", "ποιος πρωταγωνιστεί", "πόσο κοστίζει", "ποιος τη σκηνοθετεί"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει η πινακίδα \"Tickets are sold out\";", answers: ["Τα εισιτήρια είναι φθηνά", "Τα εισιτήρια εξαντλήθηκαν", "Τα εισιτήρια είναι δωρεάν", "Τα εισιτήρια είναι ακριβά"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει η πινακίδα \"Smoking is forbidden\";", answers: ["Το κάπνισμα επιτρέπεται", "Το κάπνισμα βλάπτει", "Το κάπνισμα απαγορεύεται", "Το κάπνισμα σταμάτησε"], correct: 2, d: "medium" },
+        { q: "Τι είναι ένα \"bestseller\";", answers: ["πολύ πουλημένο βιβλίο", "πολύ ακριβό βιβλίο", "πολύ παλιό βιβλίο", "πολύ μικρό βιβλίο"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει το αγγλικό επίθετο \"scruffy\";", answers: ["κομψός", "ψηλός", "αδύνατος", "ατημέλητος"], correct: 3, d: "hard" },
+        { q: "Πώς λέμε στα Αγγλικά ότι ένα δωμάτιο είναι \"ακατάστατο\";", answers: ["bored", "messy", "crooked", "moving"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική φράση \"switch on\" την τηλεόραση;", answers: ["ανάβω", "σβήνω", "αλλάζω", "χαλάω"], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"novel\";", answers: ["ποίημα", "εφημερίδα", "μυθιστόρημα", "περιοδικό"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει η αγγλική λέξη \"award\";", answers: ["εισιτήριο", "βραβείο", "ρόλος", "σενάριο"], correct: 1, d: "easy" },
+        { q: "Πώς λέμε στα Αγγλικά το \"σενάριο\" μιας ταινίας;", answers: ["screenplay", "genre", "title", "review"], correct: 0, d: "hard" },
+        { q: "Ποιος παίζει έναν ρόλο σε μια ταινία;", answers: ["the critic", "the viewer", "the creator", "the actor"], correct: 3, d: "easy" }
+      ],
+      words: [
+        "spy|κατάσκοπος", "critic|κριτικός", "plot|πλοκή", "actor|ηθοποιός", "award|βραβείο", "novel|μυθιστόρημα", "viewer|θεατής", "mission|αποστολή", "screenplay|σενάριο ταινίας", "title|τίτλος", "drawing|ζωγραφιά, σχέδιο", "messy|ακατάστατος", "scruffy|ατημέλητος", "bestseller|πολύ πουλημένο βιβλίο", "genre|είδος ταινίας ή βιβλίου", "character|ήρωας μιας ιστορίας"
       ]
     }
   ]

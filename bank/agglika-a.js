@@ -24,7 +24,26 @@ window.registerQuiz({
         { q: "Πώς ρωτάμε «Πόσο χρονών είσαι;» στα Αγγλικά;", answers: ["How old are you?", "What's your name?", "How are you?", "What is this?"], correct: 0, d: "hard" },
         { q: "Αν κάποιος σε ρωτήσει «How are you?» τι απαντάς;", answers: ["I'm fine, thank you", "My name's Nick", "I'm six", "Hello"], correct: 0, d: "medium" },
         { q: "Ποια λέξη ΔΕΝ είναι χαιρετισμός στα Αγγλικά;", answers: ["Please", "Hello", "Hi", "Goodbye"], correct: 0, d: "hard" },
-        { q: "Πώς λέμε «Χαρούμενος/η» στα Αγγλικά;", answers: ["Happy", "Sad", "Angry", "Scared"], correct: 0, d: "hard" }
+        { q: "Πώς λέμε «Χαρούμενος/η» στα Αγγλικά;", answers: ["Happy", "Sad", "Angry", "Scared"], correct: 0, d: "hard" },
+        { q: "Πώς λέμε «καληνύχτα» στα Αγγλικά;", answers: ["Good morning", "Goodbye", "Good night", "Good evening"], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει «Sorry» στα Ελληνικά;", answers: ["Συγγνώμη", "Ευχαριστώ", "Παρακαλώ", "Αντίο"], correct: 0, d: "easy" },
+        { q: "Πώς λέμε «ναι» στα Αγγλικά;", answers: ["No", "Hi", "Bye", "Yes"], correct: 3, d: "easy" },
+        { q: "Ποια αγγλική λέξη σημαίνει «όχι»;", answers: ["Yes", "No", "Hi", "Please"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει «Good afternoon»;", answers: ["Καληνύχτα", "Καλησπέρα", "Καλημέρα", "Αντίο"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει «Nice to meet you»;", answers: ["Συγγνώμη", "Τα λέμε", "Ευχαριστώ", "Χάρηκα"], correct: 3, d: "hard" },
+        { q: "Ο δάσκαλος λέει «Stand up». Τι κάνεις;", answers: ["Σηκώνομαι", "Κάθομαι", "Ακούω", "Ζωγραφίζω"], correct: 0, d: "medium" },
+        { q: "Ο δάσκαλος λέει «Sit down». Τι κάνεις;", answers: ["Σηκώνομαι", "Τρέχω", "Κάθομαι", "Τραγουδάω"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει «Listen»;", answers: ["Κοίτα", "Κάτσε", "Γράψε", "Άκου"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει «Look»;", answers: ["Άκου", "Πήδα", "Κοίτα", "Μέτρα"], correct: 2, d: "medium" },
+        { q: "Κάποιος σου λέει «Thank you». Τι απαντάς;", answers: ["Good night", "You're welcome", "I'm fine", "Sorry"], correct: 1, d: "hard" },
+        { q: "Πώς λέμε «Είμαι έξι χρονών»;", answers: ["I'm six", "I'm fine", "I'm Nick", "I'm happy"], correct: 0, d: "hard" },
+        { q: "Πώς νιώθει κάποιος που είναι «sad»;", answers: ["Λυπημένος", "Χαρούμενος", "Θυμωμένος", "Κουρασμένος"], correct: 0, d: "medium" },
+        { q: "Πώς λέμε «Τα λέμε!» στα Αγγλικά;", answers: ["Thank you!", "See you!", "Sorry!", "Hello!"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει «Good evening»;", answers: ["Καλημέρα", "Καληνύχτα", "Καλό βράδυ", "Χάρηκα"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει «Open your book»;", answers: ["Κλείσε το βιβλίο", "Πάρε το βιβλίο", "Δείξε το βιβλίο", "Άνοιξε το βιβλίο"], correct: 3, d: "hard" }
+      ],
+      words: [
+        "hello|γεια σου", "goodbye|αντίο", "please|παρακαλώ", "sorry|συγγνώμη", "yes|ναι", "evening|βράδυ", "morning|πρωί", "night|νύχτα", "happy|χαρούμενος", "sad|λυπημένος", "name|όνομα", "listen|άκου", "look|κοίτα", "thanks|ευχαριστώ"
       ]
     },
     {
@@ -46,7 +65,26 @@ window.registerQuiz({
         { q: "Πώς λέμε «How many…?» στα Ελληνικά;", answers: ["Πόσα…;", "Τι είναι…;", "Πού είναι…;", "Ποιο…;"], correct: 0, d: "hard" },
         { q: "Τι αριθμός είναι το «Three»;", answers: ["3", "2", "4", "5"], correct: 0, d: "easy" },
         { q: "Πώς λέμε τον αριθμό «9» στα Αγγλικά;", answers: ["Nine", "Ten", "Eight", "Seven"], correct: 0, d: "medium" },
-        { q: "Ποιος αριθμός έρχεται πριν από το «Ten»;", answers: ["Nine", "Eight", "Seven", "Six"], correct: 0, d: "hard" }
+        { q: "Ποιος αριθμός έρχεται πριν από το «Ten»;", answers: ["Nine", "Eight", "Seven", "Six"], correct: 0, d: "hard" },
+        { q: "Ένα και ένα κάνουν;", answers: ["One", "Three", "Two", "Four"], correct: 2, d: "easy" },
+        { q: "Πόσο κάνει «two + three»;", answers: ["Four", "Six", "Seven", "Five"], correct: 3, d: "easy" },
+        { q: "Πόσο κάνει «four + four»;", answers: ["Seven", "Eight", "Nine", "Six"], correct: 1, d: "medium" },
+        { q: "Πόσο κάνει «five + five»;", answers: ["Ten", "Nine", "Eight", "Seven"], correct: 0, d: "medium" },
+        { q: "Δέκα πλην ένα κάνουν;", answers: ["Eight", "Ten", "Nine", "Seven"], correct: 2, d: "medium" },
+        { q: "Πόσο κάνει «six + one»;", answers: ["Seven", "Six", "Eight", "Five"], correct: 0, d: "medium" },
+        { q: "Ποιος αριθμός λείπει: one, two, ..., four;", answers: ["Five", "Six", "Ten", "Three"], correct: 3, d: "easy" },
+        { q: "Ποιος αριθμός λείπει: six, ..., eight;", answers: ["Five", "Seven", "Nine", "Four"], correct: 1, d: "medium" },
+        { q: "Τι αριθμός είναι το «Ten»;", answers: ["1", "10", "9", "7"], correct: 1, d: "easy" },
+        { q: "Πόσα πόδια έχει ένας σκύλος;", answers: ["Two", "Six", "Three", "Four"], correct: 3, d: "easy" },
+        { q: "Πόσα μάτια έχουμε;", answers: ["Two", "One", "Three", "Four"], correct: 0, d: "easy" },
+        { q: "Πόσο κάνει «three + three»;", answers: ["Five", "Seven", "Six", "Nine"], correct: 2, d: "medium" },
+        { q: "Πόσο κάνει «nine − five»;", answers: ["Three", "Five", "Two", "Four"], correct: 3, d: "hard" },
+        { q: "Ποιος αριθμός έρχεται μετά το «Seven»;", answers: ["Six", "Nine", "Eight", "Five"], correct: 2, d: "medium" },
+        { q: "Ποια σειρά είναι σωστή;", answers: ["two, one, three", "one, two, three", "one, three, two", "three, two, one"], correct: 1, d: "hard" },
+        { q: "Πόσα δάχτυλα έχει ένα χέρι;", answers: ["Five", "Four", "Six", "Ten"], correct: 0, d: "easy" }
+      ],
+      words: [
+        "one|ένα", "two|δύο", "three|τρία", "four|τέσσερα", "five|πέντε", "six|έξι", "seven|επτά", "eight|οκτώ", "nine|εννέα", "ten|δέκα", "number|αριθμός", "many|πολλά"
       ]
     },
     {
@@ -68,7 +106,26 @@ window.registerQuiz({
         { q: "Ποιο χρώμα ΔΕΝ ανήκει στο ουράνιο τόξο (rainbow);", answers: ["Pink", "Red", "Orange", "Yellow"], correct: 0, d: "hard" },
         { q: "Τι χρώμα είναι το «Brown»;", answers: ["Καφέ", "Γκρι", "Μαύρο", "Λευκό"], correct: 0, d: "medium" },
         { q: "Τι χρώμα έχει ο ουρανός (sky) τις ηλιόλουστες μέρες;", answers: ["Blue", "Grey", "White", "Yellow"], correct: 0, d: "easy" },
-        { q: "Πώς λέμε «Είναι κόκκινο;» στα Αγγλικά;", answers: ["Is it red?", "What colour is it?", "It's red.", "Red, please."], correct: 0, d: "medium" }
+        { q: "Πώς λέμε «Είναι κόκκινο;» στα Αγγλικά;", answers: ["Is it red?", "What colour is it?", "It's red.", "Red, please."], correct: 0, d: "medium" },
+        { q: "Πώς λέμε «μαύρο» στα Αγγλικά;", answers: ["Black", "White", "Brown", "Blue"], correct: 0, d: "easy" },
+        { q: "Πώς λέμε «άσπρο» στα Αγγλικά;", answers: ["Black", "White", "Pink", "Grey"], correct: 1, d: "easy" },
+        { q: "Τι χρώμα είναι το «Grey»;", answers: ["Καφέ", "Μαύρο", "Γκρι", "Μωβ"], correct: 2, d: "medium" },
+        { q: "Τι χρώμα έχει το χιόνι;", answers: ["Blue", "Yellow", "Grey", "White"], correct: 3, d: "easy" },
+        { q: "Τι χρώμα έχει η ντομάτα;", answers: ["Green", "Purple", "Red", "Brown"], correct: 2, d: "easy" },
+        { q: "Τι χρώμα έχει ο ήλιος;", answers: ["Green", "Black", "Purple", "Yellow"], correct: 3, d: "easy" },
+        { q: "Τι χρώμα έχει η σοκολάτα;", answers: ["Pink", "Brown", "Orange", "White"], correct: 1, d: "medium" },
+        { q: "Τι χρώμα έχει το πορτοκάλι;", answers: ["Orange", "Purple", "Pink", "Blue"], correct: 0, d: "medium" },
+        { q: "Τι χρώμα έχει το γρασίδι;", answers: ["Red", "White", "Green", "Pink"], correct: 2, d: "easy" },
+        { q: "Αν ανακατέψουμε «Black» και «White»;", answers: ["Grey", "Brown", "Pink", "Blue"], correct: 0, d: "hard" },
+        { q: "Αν ανακατέψουμε «Red» και «White»;", answers: ["Orange", "Purple", "Grey", "Pink"], correct: 3, d: "hard" },
+        { q: "Πώς λέμε «Είναι πράσινο»;", answers: ["Is it green?", "It's green", "Green, please", "I like green"], correct: 1, d: "hard" },
+        { q: "Τι σημαίνει «I like blue»;", answers: ["Είναι μπλε", "Μου αρέσει το μπλε", "Έχω μπλε", "Θέλω μπλε"], correct: 1, d: "medium" },
+        { q: "Τι χρώμα έχει η νύχτα;", answers: ["Yellow", "Orange", "Green", "Black"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει «colour»;", answers: ["Χρώμα", "Αριθμός", "Ζώο", "Παιχνίδι"], correct: 0, d: "medium" },
+        { q: "Τι χρώμα είναι το «Red»;", answers: ["Ροζ", "Μωβ", "Κόκκινο", "Καφέ"], correct: 2, d: "easy" }
+      ],
+      words: [
+        "red|κόκκινο", "blue|μπλε", "yellow|κίτρινο", "green|πράσινο", "orange|πορτοκαλί", "purple|μωβ", "pink|ροζ", "brown|καφέ", "black|μαύρο", "white|άσπρο", "grey|γκρι", "colour|χρώμα", "rainbow|ουράνιο τόξο"
       ]
     },
     {
@@ -91,7 +148,26 @@ window.registerQuiz({
         { q: "Τι ζώο είναι το «giraffe»;", answers: ["Καμηλοπάρδαλη", "Ελέφαντας", "Ζέβρα", "Πίθηκος"], correct: 0, d: "hard" },
         { q: "Πώς λέμε «αγελάδα» στα Αγγλικά;", answers: ["Cow", "Pig", "Sheep", "Horse"], correct: 0, d: "medium" },
         { q: "Τι ζώο είναι το «duck»;", answers: ["Πάπια", "Κότα", "Κόκορας", "Χήνα"], correct: 0, d: "medium" },
-        { q: "Πώς λέμε «I like dogs» στα Ελληνικά;", answers: ["Μου αρέσουν οι σκύλοι", "Έχω σκύλους", "Θέλω έναν σκύλο", "Δεν μου αρέσουν οι σκύλοι"], correct: 0, d: "hard" }
+        { q: "Πώς λέμε «I like dogs» στα Ελληνικά;", answers: ["Μου αρέσουν οι σκύλοι", "Έχω σκύλους", "Θέλω έναν σκύλο", "Δεν μου αρέσουν οι σκύλοι"], correct: 0, d: "hard" },
+        { q: "Πώς λέμε «άλογο» στα Αγγλικά;", answers: ["Cow", "Sheep", "Pig", "Horse"], correct: 3, d: "easy" },
+        { q: "Τι ζώο είναι το «pig»;", answers: ["Πρόβατο", "Αγελάδα", "Γουρούνι", "Άλογο"], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει «sheep»;", answers: ["Γουρούνι", "Πρόβατο", "Κατσίκα", "Αγελάδα"], correct: 1, d: "medium" },
+        { q: "Πώς λέμε «βάτραχος» στα Αγγλικά;", answers: ["Frog", "Fish", "Duck", "Snake"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει «mouse»;", answers: ["Ποντίκι", "Γάτα", "Κουνέλι", "Χελώνα"], correct: 0, d: "easy" },
+        { q: "Πώς λέμε «αρκούδα» στα Αγγλικά;", answers: ["Lion", "Bear", "Tiger", "Monkey"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει «snake»;", answers: ["Βάτραχος", "Ψάρι", "Φίδι", "Χελώνα"], correct: 2, d: "medium" },
+        { q: "Ποιο ζώο λέει «Woof»;", answers: ["Cat", "Cow", "Duck", "Dog"], correct: 3, d: "easy" },
+        { q: "Ποιο ζώο λέει «Meow»;", answers: ["Dog", "Sheep", "Cat", "Pig"], correct: 2, d: "easy" },
+        { q: "Ποιο ζώο λέει «Moo»;", answers: ["Horse", "Duck", "Frog", "Cow"], correct: 3, d: "medium" },
+        { q: "Ποιο ζώο ζει στο νερό;", answers: ["Horse", "Fish", "Lion", "Rabbit"], correct: 1, d: "easy" },
+        { q: "Ποιο ζώο πετάει;", answers: ["Bird", "Fish", "Turtle", "Pig"], correct: 0, d: "easy" },
+        { q: "Ποιο ζώο έχει πολύ μακρύ λαιμό;", answers: ["Hippo", "Zebra", "Giraffe", "Bear"], correct: 2, d: "hard" },
+        { q: "Ποιο πουλί της φάρμας είναι το «hen»;", answers: ["Κότα", "Πάπια", "Χήνα", "Πουλί"], correct: 0, d: "hard" },
+        { q: "Πώς λέμε «κροκόδειλος»;", answers: ["Elephant", "Giraffe", "Hippo", "Crocodile"], correct: 3, d: "hard" },
+        { q: "Ποιο ζώο τρώει μπανάνες;", answers: ["Fish", "Monkey", "Cow", "Snake"], correct: 1, d: "medium" }
+      ],
+      words: [
+        "dog|σκύλος", "cat|γάτα", "fish|ψάρι", "rabbit|κουνέλι", "parrot|παπαγάλος", "turtle|χελώνα", "lion|λιοντάρι", "elephant|ελέφαντας", "monkey|πίθηκος", "zebra|ζέβρα", "horse|άλογο", "sheep|πρόβατο", "frog|βάτραχος", "mouse|ποντίκι", "bear|αρκούδα", "snake|φίδι", "duck|πάπια", "giraffe|καμηλοπάρδαλη"
       ]
     },
     {
@@ -114,7 +190,26 @@ window.registerQuiz({
         { q: "Πώς λέμε «κοιλιά» στα Αγγλικά;", answers: ["Tummy", "Head", "Legs", "Arms"], correct: 0, d: "hard" },
         { q: "Τι σημαίνει «feet» στα Ελληνικά;", answers: ["Πατούσες", "Χέρια", "Δάχτυλα", "Αστράγαλος"], correct: 0, d: "hard" },
         { q: "Σε ποιο μέρος του προσώπου βλέπουμε με; (στα Αγγλικά)", answers: ["Eyes", "Ears", "Nose", "Mouth"], correct: 0, d: "medium" },
-        { q: "Με ποιο μέρος του προσώπου μυρίζουμε; (στα Αγγλικά)", answers: ["Nose", "Mouth", "Eyes", "Ears"], correct: 0, d: "hard" }
+        { q: "Με ποιο μέρος του προσώπου μυρίζουμε; (στα Αγγλικά)", answers: ["Nose", "Mouth", "Eyes", "Ears"], correct: 0, d: "hard" },
+        { q: "Πώς λέμε «μωρό» στα Αγγλικά;", answers: ["Sister", "Baby", "Brother", "Family"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει «hair»;", answers: ["Χέρια", "Δόντια", "Αυτιά", "Μαλλιά"], correct: 3, d: "easy" },
+        { q: "Πώς λέμε «δόντια» στα Αγγλικά;", answers: ["Teeth", "Toes", "Hair", "Feet"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει «fingers»;", answers: ["Πατούσες", "Γόνατα", "Δάχτυλα", "Ώμοι"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει «arms»;", answers: ["Πόδια", "Μάτια", "Αυτιά", "Χέρια"], correct: 3, d: "medium" },
+        { q: "Πώς λέμε «πρόσωπο» στα Αγγλικά;", answers: ["Head", "Nose", "Face", "Hair"], correct: 2, d: "hard" },
+        { q: "Τι σημαίνει «This is my mum»;", answers: ["Αγαπώ τη μαμά μου", "Αυτή είναι η μαμά μου", "Πού είναι η μαμά μου;", "Η μαμά μου είναι εδώ"], correct: 1, d: "hard" },
+        { q: "Πώς ρωτάμε «Ποιος είναι αυτός;»;", answers: ["Who's this?", "What's this?", "How are you?", "How old are you?"], correct: 0, d: "hard" },
+        { q: "Με τι ακούμε;", answers: ["Ears", "Eyes", "Nose", "Hands"], correct: 0, d: "easy" },
+        { q: "Με τι τρώμε;", answers: ["Ears", "Mouth", "Nose", "Eyes"], correct: 1, d: "easy" },
+        { q: "Με τι περπατάμε;", answers: ["Hands", "Ears", "Legs", "Hair"], correct: 2, d: "easy" },
+        { q: "Ο μπαμπάς της μαμάς είναι ο…", answers: ["Brother", "Dad", "Baby", "Grandpa"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει «Mum and Dad»;", answers: ["Γιαγιά και παππούς", "Αδερφός και αδερφή", "Μαμά και μπαμπάς", "Μωρό και μαμά"], correct: 2, d: "medium" },
+        { q: "Πώς λέμε «σώμα» στα Αγγλικά;", answers: ["Face", "Family", "Head", "Body"], correct: 3, d: "hard" },
+        { q: "Τι σημαίνει «I have two eyes»;", answers: ["Βλέπω δύο μάτια", "Έχω δύο μάτια", "Έχω δύο αυτιά", "Έχω δέκα δάχτυλα"], correct: 1, d: "medium" },
+        { q: "Η μαμά του μπαμπά είναι η…", answers: ["Grandma", "Sister", "Mum", "Baby"], correct: 0, d: "medium" }
+      ],
+      words: [
+        "mum|μαμά", "dad|μπαμπάς", "sister|αδερφή", "brother|αδερφός", "grandma|γιαγιά", "grandpa|παππούς", "baby|μωρό", "family|οικογένεια", "head|κεφάλι", "nose|μύτη", "mouth|στόμα", "eyes|μάτια", "ears|αυτιά", "hair|μαλλιά", "teeth|δόντια", "hands|χέρια", "legs|πόδια", "fingers|δάχτυλα"
       ]
     }
   ]

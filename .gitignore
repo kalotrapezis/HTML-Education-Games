@@ -25,3 +25,8 @@ Thumbs.db
 # Built offline bundle (python3 build-offline.py)
 Διαδραστικά.html
 dist/
+tools/bank/txt/
+tools/bank/gen/
+tools/bank/done/
+tools/bank/work/
+tools/bank/gen-texts/

@@ -23,6 +23,7 @@
   .opt { background: rgba(255,255,255,.08); border: 3px solid transparent; border-radius: 14px; padding: 10px; cursor: pointer; text-align: center; }
   .opt:hover { border-color: rgba(255,179,71,.5); }
   .opt.on { border-color: #ffb347; background: rgba(255,179,71,.2); }
+  .opt select { margin-top: 4px; max-width: 100%; font: inherit; font-size: 13px; }
   .opt .e { font-size: 32px; display: block; } .opt .t { font-weight: bold; } .opt .d { font-size: 12px; opacity: .75; }
   .go { padding: 16px 50px; font-size: 26px; font-weight: bold; border: 0; border-radius: 14px; background: #ff9500; color: #fff; box-shadow: 0 5px 0 #c46c00; cursor: pointer; font-family: inherit; }
   .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #c46c00; }
@@ -144,6 +145,8 @@
     <div class="opt" data-v="words"><span class="e">📝</span><span class="t">Λέξεις</span><br><span class="d">όλες</span></div>
     <div class="opt" data-v="phrases"><span class="e">💬</span><span class="t">Φράσεις</span><br><span class="d">με κενό ανάμεσα</span></div>
     <div class="opt" data-v="prog"><span class="e">📈</span><span class="t">Από γράμμα σε φράση</span><br><span class="d">γράμμα → δύο γράμματα → λέξη → φράση· 5 επίπεδα το καθένα, όλο και πιο γρήγορα</span></div>
+    <div class="opt" data-v="bank"><span class="e">📚</span><span class="t">Λέξεις μαθημάτων</span><br><select id="bankPack"><option value="">φορτώνει…</option></select></div>
+    <div class="opt" data-v="texts"><span class="e">📖</span><span class="t">Κείμενα μαθημάτων</span><br><span class="d">για τυφλό σύστημα, Γ΄–ΣΤ΄</span><br><select id="textPack"></select></div>
   </div></div>
   <div class="box"><h2>Παίκτες</h2><div class="opts" data-k="players">
     <div class="opt on" data-v="1"><span class="e">🧒</span><span class="t">Ένας</span><br><span class="d">στον αγώνα: με τον υπολογιστή</span></div>
@@ -179,6 +182,10 @@
 <div id="arena"></div>
 
 <script src="lexilogio.js"></script>
+<script src="keimena.js"></script>
+<script src="themes.js"></script>
+<script src="wordsource.js"></script>
+<script src="bank/manifest.js"></script>
 <script src="sounds.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -251,10 +258,41 @@ function makeList(n, what = cfg.what) {  // ίδια λίστα για τους 
     if (k === 'pairs') { out.push({ t: pick(PAIRS) }); continue; }
     if (k === 'syl') { const w = pick(PIC_WORDS); out.push({ t: pick(w.syl) }); continue; }
     if (k === 'phrases') { out.push({ t: pick(PHRASES) }); continue; }
+    if (k === 'texts') { out.push(...textChunks()); if (out.length >= n) break; i = out.length - 1; continue; }
+    if (k === 'bank') { const ws = bankWords(); out.push({ t: ws.length ? pick(ws) : pick(PIC_WORDS).w }); continue; }
     const pool = PIC_WORDS.filter(w => k === 'short' ? w.w.length <= 5 : w.w.length <= 9);
     const w = pick(pool); out.push({ t: w.w, em: w.em });
   }
   return out;
+}
+
+// λέξεις των κεφαλαίων της τράπεζας για την επιλογή «Λέξεις μαθημάτων» (όχι τα Αγγλικά: το πληκτρολόγιο είναι ελληνικό)
+WordSource.loadBank(() => {
+  const M = QUIZ_MANIFEST, order = g => M.grades.findIndex(x => x.id === g);
+  const opts = QUIZ_BANK.filter(e => e.subject !== 'agglika' && e.chapters.some(c => (c.words || []).length))
+    .sort((a, b) => order(a.grade) - order(b.grade))
+    .map(e => { const g = M.grades.find(x => x.id === e.grade), s = M.subjects.find(x => x.id === e.subject) || { icon: '📖', name: e.subject };
+      return `<option value="${e.grade}|${e.subject}">${g ? g.name : e.grade} · ${s.icon} ${s.name}</option>`; });
+  const themes = (window.THEME_PACKS || []).map(([icon, name], i) => `<option value="theme|${i}">${icon} ${name}</option>`);
+  $('bankPack').innerHTML = `<optgroup label="Από τα βιβλία">${opts.join('')}</optgroup><optgroup label="Γιορτές & θέματα">${themes.join('')}</optgroup>`;
+});
+// κείμενα θεωρίας (keimena.js) για εξάσκηση στο τυφλό σύστημα: ένα κείμενο, κομμένο σε κομμάτια ως 30 χαρακτήρες με τη σειρά
+{ const T = window.TYPING_TEXTS || {}, M = window.QUIZ_MANIFEST || { grades: [], subjects: [] };
+  $('textPack').innerHTML = Object.entries(T).flatMap(([g, subs]) => Object.keys(subs).map(s => {
+    const gn = (M.grades.find(x => x.id === g) || { name: g }).name, sb = M.subjects.find(x => x.id === s) || { icon: '📖', name: s };
+    return `<option value="${g}|${s}">${gn} · ${sb.icon} ${sb.name}</option>`; })).join('') || '<option value="">(δεν υπάρχουν ακόμα)</option>'; }
+function textChunks() {
+  const [g, s] = $('textPack').value.split('|'), list = ((window.TYPING_TEXTS || {})[g] || {})[s];
+  if (!list) return [{ t: pick(PHRASES) }];
+  const out = []; let cur = '';
+  for (const w of pick(list).split(' ')) { if (cur && (cur + ' ' + w).length > 30) { out.push({ t: cur }); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+  if (cur) out.push({ t: cur });
+  return out;
+}
+function bankWords() {
+  const [g, s] = $('bankPack').value.split('|'), e = QUIZ_BANK.find(x => x.grade === g && x.subject === s);
+  if (g === 'theme') return THEME_PACKS[s][2].split(',').map(w => w.trim()).filter(w => [...plain(w)].every(c => c === ' ' || UP.includes(c)));
+  return e ? e.chapters.flatMap(c => (c.words || []).map(w => w.split('|')[0])).filter(w => [...plain(w)].every(c => UP.includes(c))) : [];
 }
 
 let lanes = [], running = false, raf = 0, last = 0;

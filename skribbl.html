@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Λέξεις για Skribbl</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; color: #fff; min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #6a3fa0, #2b1a55 60%, #140b2e); }
+  .back { position: absolute; top: 10px; left: 10px; z-index: 20; }
+  .back a { color: #fff; text-decoration: none; background: rgba(0,0,0,.35); padding: 8px 14px; border-radius: 8px; }
+  h1 { font-size: 38px; text-align: center; padding: 14px 0 2px; text-shadow: 0 4px 0 #8a3ab9, 0 8px 20px rgba(0,0,0,.5); }
+  .sub { text-align: center; opacity: .85; margin-bottom: 10px; padding: 0 60px; }
+  .sub a { color: #ffd23f; }
+  .wrap { display: grid; grid-template-columns: 1fr minmax(320px, 520px); gap: 14px; padding: 8px 14px 20px; align-items: start; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .box { background: rgba(0,0,0,.32); border-radius: 16px; padding: 12px 14px; }
+  .box h2 { color: #ffd23f; font-size: 17px; margin: 10px 0 6px; }
+  .box h2:first-child { margin-top: 0; }
+  .packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+  .packs label { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.08);
+    cursor: pointer; border: 2px solid transparent; font-size: 17px; }
+  .packs label:has(input:checked) { border-color: #ffd23f; background: rgba(255,210,63,.18); }
+  .packs input { width: 18px; height: 18px; }
+  .packs small { opacity: .65; margin-left: auto; }
+  textarea { width: 100%; height: 300px; resize: vertical; font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 10px;
+    border: 2px solid rgba(255,255,255,.3); background: rgba(0,0,0,.35); color: #fff; color-scheme: dark; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .btn { padding: 9px 14px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; font: inherit; font-size: 16px; }
+  .btn:hover { background: rgba(255,255,255,.26); }
+  .btn.main { background: linear-gradient(#ffd23f, #e0a100); color: #3b2a00; font-weight: bold; }
+  .hint { font-size: 14px; opacity: .75; margin-top: 6px; }
+  #count { font-weight: bold; color: #ffd23f; }
+  .check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="back"><a href="index.html">← Αρχική</a></div>
+<h1>✏️ Λέξεις για Skribbl</h1>
+<div class="sub">Διάλεξε θέματα, αντέγραψε τις λέξεις και επικόλλησέ τες στο «Custom words» του <a href="https://skribbl.io" target="_blank" rel="noopener noreferrer">skribbl.io</a> (ιδιωτικό δωμάτιο).</div>
+
+<div class="wrap">
+  <div class="box">
+    <h2>Θέματα</h2>
+    <div class="packs" id="packs"></div>
+    <div class="row">
+      <button class="btn" id="all">Όλα</button>
+      <button class="btn" id="none">Κανένα</button>
+    </div>
+  </div>
+  <div class="box">
+    <h2>Λέξεις (<span id="count">0</span>)</h2>
+    <textarea id="out" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="btn main" id="copy">📋 Αντιγραφή</button>
+      <button class="btn" id="dl">⬇ Λήψη .txt</button>
+      <select id="case" class="btn" title="Γράμματα"><option value="lower">μικρά, με τόνους</option><option value="asis">όπως γράφονται</option><option value="upper">ΚΕΦΑΛΑΙΑ</option></select>
+    </div>
+    <div class="hint">Με «μικρά, με τόνους» τα παιδιά γράφουν τη λέξη όπως τη μαθαίνουν. Το Skribbl θέλει τουλάχιστον 10 λέξεις, χωρισμένες με κόμμα, έως 32 χαρακτήρες η καθεμία. Μπορείς να σβήσεις ή να προσθέσεις λέξεις στο κουτί πριν την αντιγραφή.</div>
+  </div>
+</div>
+
+<script src="themes.js"></script>
+<script>
+const PACKS = window.THEME_PACKS;
+
+const packsEl = document.getElementById('packs'), out = document.getElementById('out');
+const words = s => s.split(',').map(w => w.trim()).filter(Boolean);
+PACKS.forEach(([icon, name, list], i) => {
+  const l = document.createElement('label');
+  l.innerHTML = `<input type="checkbox" value="${i}"> ${icon} ${name} <small>${words(list).length}</small>`;
+  packsEl.append(l);
+});
+console.assert(PACKS.every(p => words(p[2]).every(w => w.length <= 32) && words(p[2]).length >= 10), 'skribbl limits');
+console.assert(words(PACKS.find(p => p[1] === 'Νομοί Ελλάδας')[2]).length === 51, '51 νομοί');
+
+function update() {
+  const mode = document.getElementById('case').value;
+  const picked = [...packsEl.querySelectorAll('input:checked')].flatMap(c => words(PACKS[c.value][2]));
+  const list = [...new Set(picked)].map(w => mode === 'lower' ? w.toLocaleLowerCase('el') : mode === 'upper' ? w.toLocaleUpperCase('el').normalize('NFD').replace(/[́]/g, '').normalize('NFC') : w);
+  out.value = list.join(', ');
+  document.getElementById('count').textContent = list.length;
+}
+packsEl.addEventListener('change', update);
+document.getElementById('case').addEventListener('change', update);
+out.addEventListener('input', () => document.getElementById('count').textContent = words(out.value).length);
+document.getElementById('all').onclick = () => { packsEl.querySelectorAll('input').forEach(c => c.checked = true); update(); };
+document.getElementById('none').onclick = () => { packsEl.querySelectorAll('input').forEach(c => c.checked = false); update(); };
+document.getElementById('copy').onclick = async e => {
+  out.select();
+  try { await navigator.clipboard.writeText(out.value); } catch { document.execCommand('copy'); }
+  e.target.textContent = '✔ Αντιγράφηκε'; setTimeout(() => e.target.textContent = '📋 Αντιγραφή', 1500);
+};
+document.getElementById('dl').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out.value], { type: 'text/plain;charset=utf-8' }));
+  a.download = 'skribbl-lexeis.txt'; a.click(); URL.revokeObjectURL(a.href);
+};
+packsEl.querySelector('input').checked = true; update();
+</script>
+</body>
+</html>

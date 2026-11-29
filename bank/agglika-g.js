@@ -24,7 +24,20 @@ window.registerQuiz({
         { q: "Πώς λέμε «ανακύκλωση» στα αγγλικά;", answers: ["recycle", "litter", "waste", "forest"], correct: 0, d: "medium" },
         { q: "Τι σημαίνει η λέξη «honey»;", answers: ["μέλι", "καρύδι", "κεράσι", "βατόμουρο"], correct: 0, d: "hard" },
         { q: "Τι σημαίνει η λέξη «lettuce»;", answers: ["μαρούλι", "μπρόκολο", "καρότο", "ντομάτα"], correct: 0, d: "hard" },
-        { q: "Τι σημαίνει η λέξη «wax»;", answers: ["κερί/μελισσόκερο", "φτερό", "χορτάρι", "χαρτί"], correct: 0, d: "hard" }
+        { q: "Τι σημαίνει η λέξη «wax»;", answers: ["κερί/μελισσόκερο", "φτερό", "χορτάρι", "χαρτί"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει η λέξη «tummy»;", answers: ["αυτί", "στόμα", "κοιλιά", "μάτι"], correct: 2, d: "easy" },
+        { q: "Πώς λέμε «αυτί» στα αγγλικά;", answers: ["eye", "mouth", "ear", "tooth"], correct: 2, d: "easy" },
+        { q: "Πού μαγειρεύουμε;", answers: ["in the bedroom", "in the bathroom", "in the garden", "in the kitchen"], correct: 3, d: "easy" },
+        { q: "Τι σημαίνει η λέξη «treasure»;", answers: ["θησαυρός", "χάρτης", "νησί", "καράβι"], correct: 0, d: "medium" },
+        { q: "Πού κοιμόμαστε;", answers: ["in the kitchen", "in the bedroom", "in the cellar", "in the bathroom"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει η λέξη «puzzle»;", answers: ["φύλλο", "μήνυμα", "γρίφος", "κλειδί"], correct: 2, d: "medium" },
+        { q: "Σε ποια χώρα ζουν τα κοάλα και τα καγκουρό;", answers: ["China", "Crete", "Australia", "England"], correct: 2, d: "medium" },
+        { q: "Σε ποια χώρα ζουν τα πάντα;", answers: ["China", "Australia", "Crete", "Greece"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει η λέξη «island»;", answers: ["λίμνη", "θάλασσα", "νησί", "δάσος"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει η φράση «Nice to meet you»;", answers: ["Καλή αντάμωση.", "Χαίρω πολύ.", "Καλή όρεξη.", "Καλή τύχη."], correct: 1, d: "hard" }
+      ],
+      words: [
+        "tummy|κοιλιά", "mouth|στόμα", "ear|αυτί", "tooth|δόντι", "eye|μάτι", "treasure|θησαυρός", "island|νησί", "kitchen|κουζίνα", "bedroom|υπνοδωμάτιο", "bathroom|μπάνιο", "crocodile|κροκόδειλος", "pirate|πειρατής", "dragon|δράκος", "ship|πλοίο"
       ]
     },
     {
@@ -70,7 +83,15 @@ window.registerQuiz({
         { q: "Πώς λέμε «Μπορούμε να ξεφύγουμε»;", answers: ["We can escape.", "We cans escape.", "We are can escape.", "We do can escape."], correct: 0, d: "medium" },
         { q: "Τι σημαίνει «He can't open the door»;", answers: ["Δεν μπορεί να ανοίξει την πόρτα.", "Δεν ανοίγει την πόρτα.", "Ανοίγει την πόρτα.", "Μπορεί να ανοίξει την πόρτα."], correct: 0, d: "hard" },
         { q: "Ποιος μπορεί να πετάξει σύμφωνα με το βιβλίο;", answers: ["The eagle", "The mole", "The duck", "The weasel"], correct: 0, d: "hard" },
-        { q: "Συμπλήρωσε: «Only birds ___ get away from here.»", answers: ["can", "cans", "is", "are"], correct: 0, d: "hard" }
+        { q: "Συμπλήρωσε: «Only birds ___ get away from here.»", answers: ["can", "cans", "is", "are"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει η λέξη «wings»;", answers: ["πόδια", "χέρια", "φτερά", "νύχια"], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει η λέξη «prison»;", answers: ["παλάτι", "λαβύρινθος", "φυλακή", "πύργος"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «maze»;", answers: ["παράθυρο", "φυλακή", "λαβύρινθος", "ταύρος"], correct: 2, d: "hard" },
+        { q: "Τι θα κάνει ο ήλιος στο κερί;", answers: ["will stick it", "will make it", "will fly it", "will melt it"], correct: 3, d: "hard" },
+        { q: "Τι σημαίνει η λέξη «guards»;", answers: ["ράφτες", "φρουροί", "πειρατές", "βασιλιάδες"], correct: 1, d: "medium" }
+      ],
+      words: [
+        "wings|φτερούγες", "prison|φυλακή", "palace|παλάτι", "maze|λαβύρινθος", "guards|φρουροί", "king|βασιλιάς", "bull|ταύρος", "monster|τέρας", "feathers|φτερά", "wax|κερί", "sun|ήλιος", "sea|θάλασσα"
       ]
     },
     {
@@ -93,7 +114,14 @@ window.registerQuiz({
         { q: "Πώς λέμε «Παίζουμε μαζί κάθε απόγευμα»;", answers: ["We play together every afternoon.", "We plays together every afternoon.", "We are play together every afternoon.", "We playing together every afternoon."], correct: 0, d: "hard" },
         { q: "Συμπλήρωσε: «Grandfather usually ___ to music.» (ακούει)", answers: ["listens", "listen", "listening", "is listen"], correct: 0, d: "medium" },
         { q: "Ποια ερώτηση είναι σωστή;", answers: ["What does the ant do in summer?", "What do the ant in summer?", "What is the ant do in summer?", "What the ant does in summer?"], correct: 0, d: "hard" },
-        { q: "Ποια πρόταση είναι σωστή;", answers: ["Koalas live in Australia.", "Koalas lives in Australia.", "Koalas is live in Australia.", "Koalas are live in Australia."], correct: 0, d: "medium" }
+        { q: "Ποια πρόταση είναι σωστή;", answers: ["Koalas live in Australia.", "Koalas lives in Australia.", "Koalas is live in Australia.", "Koalas are live in Australia."], correct: 0, d: "medium" },
+        { q: "Συμπλήρωσε: «He ___ watching TV.» (δεν του αρέσει)", answers: ["don't like", "doesn't like", "not likes", "isn't like"], correct: 1, d: "medium" },
+        { q: "Πώς λέμε «Του αρέσει να πετάει χαρταετούς»;", answers: ["He like flying kites.", "He likes fly kites.", "He is like flying kites.", "He likes flying kites."], correct: 3, d: "hard" },
+        { q: "Απάντησε: «Does he ride his bike there?»", answers: ["No, he does.", "Yes, he rides.", "Yes, he does.", "Yes, he do."], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει «hide and seek»;", answers: ["κουτσό", "τυφλόμυγα", "κρυφτό", "κυνηγητό"], correct: 2, d: "easy" }
+      ],
+      words: [
+        "slide|τσουλήθρα", "swing|κούνια", "playground|παιδική χαρά", "park|πάρκο", "bike|ποδήλατο", "basketball|μπάσκετ", "music|μουσική", "flowers|λουλούδια", "family|οικογένεια", "grandmother|γιαγιά", "sister|αδελφή", "dancing|χορός"
       ]
     },
     {
@@ -140,6 +168,137 @@ window.registerQuiz({
         { q: "Ποια ερώτηση είναι σωστή;", answers: ["Are there any trees in the garden?", "Is there any trees in the garden?", "There are any trees in the garden?", "Do there any trees in the garden?"], correct: 0, d: "hard" },
         { q: "Τι σημαίνει «There aren't any kangaroos here»;", answers: ["Δεν υπάρχουν καγκουρό εδώ.", "Υπάρχουν πολλά καγκουρό εδώ.", "Υπάρχει ένα καγκουρό εδώ.", "Δεν υπάρχει κανένα ζώο εδώ."], correct: 0, d: "hard" },
         { q: "Ποια πρόταση ΔΕΝ είναι σωστή;", answers: ["This are my socks.", "This is my sock.", "These are my socks.", "Those socks are mine."], correct: 0, d: "hard" }
+      ]
+    },
+    {
+      id: "g-n1", name: "Pre-Unit: Welcome to the Magic Letterland",
+      questions: [
+        { q: "Στο τραγούδι της αλφαβήτας: «A is for ___».", answers: ["apple", "ant", "arm", "bag"], correct: 0, d: "easy" },
+        { q: "Ποια λέξη αρχίζει από το γράμμα Q;", answers: ["cheese", "key", "kite", "queen"], correct: 3, d: "easy" },
+        { q: "Τι σημαίνει η λέξη «umbrella»;", answers: ["παράθυρο", "ομπρέλα", "βάζο", "κουβέρτα"], correct: 1, d: "easy" },
+        { q: "Ποια λέξη δίνει το γράμμα X στο αλφάβητο του βιβλίου;", answers: ["box", "fox", "zoo", "six"], correct: 0, d: "medium" },
+        { q: "Ποια λέξη έχει τον ήχο «sh»;", answers: ["chips", "seal", "shell", "sea"], correct: 2, d: "medium" },
+        { q: "Πώς λέμε «βάζο» στα αγγλικά;", answers: ["jar", "box", "vase", "violet"], correct: 2, d: "medium" },
+        { q: "Σε ποια λέξη ακούγεται το «ch» όπως στο «chips»;", answers: ["shoe", "cheese", "ship", "teeth"], correct: 1, d: "hard" },
+        { q: "Τι σημαίνει η λέξη «igloo»;", answers: ["ελέφαντας", "χταπόδι", "ζέβρα", "ιγκλού"], correct: 3, d: "easy" },
+        { q: "Ποια λέξη έχει τον ίδιο ήχο «ee» με το «teeth»;", answers: ["bed", "red", "egg", "cheese"], correct: 3, d: "hard" },
+        { q: "Πώς λέμε «χταπόδι» στα αγγλικά;", answers: ["orange", "penguin", "octopus", "rabbit"], correct: 2, d: "medium" }
+      ],
+      words: [
+        "apple|μήλο", "bear|αρκούδα", "octopus|χταπόδι", "elephant|ελέφαντας", "garden|κήπος", "kite|χαρταετός", "lizard|σαύρα", "monkey|μαϊμού", "penguin|πιγκουίνος", "queen|βασίλισσα", "rabbit|κουνέλι", "window|παράθυρο", "yoghurt|γιαούρτι", "zebra|ζέβρα", "umbrella|ομπρέλα"
+      ]
+    },
+    {
+      id: "g-n2", name: "Unit 3: The ant and the cricket (εποχές, καιρός, αριθμοί)",
+      questions: [
+        { q: "Πώς λέμε «φθινόπωρο» στα αγγλικά;", answers: ["spring", "summer", "winter", "autumn"], correct: 3, d: "easy" },
+        { q: "Ποια εποχή είναι «cold»;", answers: ["summer", "spring", "June", "winter"], correct: 3, d: "easy" },
+        { q: "Τι σημαίνει «It's snowing»;", answers: ["Χιονίζει.", "Βρέχει.", "Κάνει ζέστη.", "Έχει ήλιο."], correct: 0, d: "easy" },
+        { q: "Τι σημαίνει «It's raining»;", answers: ["Χιονίζει.", "Φυσάει.", "Βρέχει.", "Κάνει κρύο."], correct: 2, d: "easy" },
+        { q: "Ποιοι μήνες είναι καλοκαίρι;", answers: ["May and April", "March and May", "October and June", "June and July"], correct: 3, d: "medium" },
+        { q: "Πόσο κάνει «8 − 4»;", answers: ["three", "five", "four", "six"], correct: 2, d: "easy" },
+        { q: "Βρες το άθροισμα «3 + 4».", answers: ["six", "eight", "seven", "five"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει «I'm hungry»;", answers: ["Είμαι κουρασμένος.", "Διψάω.", "Πεινάω.", "Κρυώνω."], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «lazy»;", answers: ["δυνατός", "χαρούμενος", "πεινασμένος", "τεμπέλης"], correct: 3, d: "medium" },
+        { q: "Κρυώνεις. Τι θα πεις;", answers: ["I must eat pears.", "I must go to sleep.", "I must save food.", "I must put on my jacket."], correct: 3, d: "hard" },
+        { q: "Τι σημαίνει «Save for a rainy day»;", answers: ["Μείνε σπίτι όταν βρέχει.", "Μάζεψε για τις δύσκολες μέρες.", "Πάρε την ομπρέλα σου.", "Παίξε όταν βρέχει."], correct: 1, d: "hard" },
+        { q: "Ποια εποχή είναι «warm»;", answers: ["winter", "spring", "autumn", "July"], correct: 1, d: "medium" }
+      ],
+      words: [
+        "summer|καλοκαίρι", "winter|χειμώνας", "autumn|φθινόπωρο", "spring|άνοιξη", "potato|πατάτα", "pear|αχλάδι", "jacket|σακάκι, μπουφάν", "hungry|πεινασμένος", "lazy|τεμπέλης", "snowing|χιονίζει", "raining|βρέχει", "food|φαγητό", "cold|κρύος", "hot|ζεστός"
+      ]
+    },
+    {
+      id: "g-n3", name: "Unit 4: The weasel and the mole (φαγητά, μέρες)",
+      questions: [
+        { q: "Τι σημαίνει η λέξη «cellar»;", answers: ["κουζίνα", "τοίχος", "τρύπα", "κελάρι"], correct: 3, d: "medium" },
+        { q: "Πώς λέμε «ψωμί» στα αγγλικά;", answers: ["cheese", "bread", "ham", "honey"], correct: 1, d: "easy" },
+        { q: "Ποια μέρα έρχεται μετά τη «Monday»;", answers: ["Tuesday", "Sunday", "Thursday", "Friday"], correct: 0, d: "easy" },
+        { q: "Ποια μέρα έρχεται μετά τη «Wednesday»;", answers: ["Tuesday", "Thursday", "Friday", "Saturday"], correct: 1, d: "medium" },
+        { q: "Ποιο είναι «the right kind of food»;", answers: ["sweets", "vegetables", "lollipops", "chocolate"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει η λέξη «cherries»;", answers: ["δαμάσκηνα", "κεράσια", "καρύδια", "μούρα"], correct: 1, d: "medium" },
+        { q: "Ποιο είναι το αντίθετο του «fat»;", answers: ["tall", "big", "small", "thin"], correct: 3, d: "medium" },
+        { q: "Ποιο είναι το αντίθετο του «empty»;", answers: ["small", "tall", "full", "big"], correct: 2, d: "medium" },
+        { q: "Ποια μέρα είναι η τελευταία της εβδομάδας στο βιβλίο;", answers: ["Saturday", "Friday", "Sunday", "Monday"], correct: 2, d: "hard" },
+        { q: "Πώς λέμε «δαμάσκηνα» στα αγγλικά;", answers: ["pears", "nuts", "berries", "plums"], correct: 3, d: "hard" },
+        { q: "Τι κάνει ο τυφλοπόντικας στο «Cole is drinking»;", answers: ["Πίνει.", "Τρώει.", "Τρέχει.", "Κοιμάται."], correct: 0, d: "easy" }
+      ],
+      words: [
+        "cellar|κελάρι", "bread|ψωμί", "cheese|τυρί", "salami|σαλάμι", "chocolate|σοκολάτα", "cookies|μπισκότα", "sweets|γλυκά, καραμέλες", "vegetables|λαχανικά", "fruit|φρούτα", "cherries|κεράσια", "plums|δαμάσκηνα", "berries|μούρα", "nuts|ξηροί καρποί", "Monday|Δευτέρα", "Friday|Παρασκευή", "Sunday|Κυριακή"
+      ]
+    },
+    {
+      id: "g-n4", name: "Unit 5: The animal school (σχολικά, ώρα)",
+      questions: [
+        { q: "Τι σημαίνει η λέξη «rubber»;", answers: ["μολύβι", "γόμα", "τετράδιο", "κασετίνα"], correct: 1, d: "easy" },
+        { q: "Πώς λέμε «τετράδιο» στα αγγλικά;", answers: ["pencil", "board", "notebook", "schoolbag"], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει η λέξη «pencilcase»;", answers: ["σχολική τσάντα", "πίνακας", "κασετίνα", "βιβλίο"], correct: 2, d: "medium" },
+        { q: "Τι ώρα είναι «half past eleven»;", answers: ["11:00", "11:30", "12:30", "10:30"], correct: 1, d: "medium" },
+        { q: "Πώς λέμε «Είναι δέκα η ώρα»;", answers: ["It's ten o'clock.", "It's ten past.", "It's half ten.", "It's ten time."], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «owl»;", answers: ["αετός", "λαγός", "πάπια", "κουκουβάγια"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «hare»;", answers: ["λαγός", "σκίουρος", "τυφλοπόντικας", "νυφίτσα"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει «Everybody is unique»;", answers: ["Όλοι είναι ίδιοι.", "Όλοι είναι μοναδικοί.", "Όλοι είναι δυνατοί.", "Όλοι είναι φίλοι."], correct: 1, d: "hard" },
+        { q: "Πώς λέμε «Μου αρέσει το τρέξιμο»;", answers: ["I like run.", "I like running.", "I likes running.", "I am like running."], correct: 1, d: "medium" },
+        { q: "Ποια λέξη ταιριάζει με τα πουλιά;", answers: ["swimming", "climbing", "flying", "running"], correct: 2, d: "easy" },
+        { q: "Ένας φίλος σου είναι λυπημένος. Τι θα πεις;", answers: ["Don't be lazy.", "Stop it!", "I'm so excited!", "Don't be sad."], correct: 3, d: "easy" }
+      ],
+      words: [
+        "school|σχολείο", "schoolbag|σχολική τσάντα", "pencil|μολύβι", "rubber|γόμα", "notebook|τετράδιο", "pencilcase|κασετίνα", "board|πίνακας", "owl|κουκουβάγια", "hare|λαγός", "eagle|αετός", "squirrel|σκίουρος", "swimming|κολύμπι", "climbing|σκαρφάλωμα", "unique|μοναδικός", "friend|φίλος"
+      ]
+    },
+    {
+      id: "g-n5", name: "Unit 6: The emperor's new clothes (ρούχα, χρώματα)",
+      questions: [
+        { q: "Τι σημαίνει η λέξη «emperor»;", answers: ["ράφτης", "φρουρός", "αυτοκράτορας", "πειρατής"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «tailor»;", answers: ["ράφτης", "βασιλιάς", "μάγος", "φρουρός"], correct: 0, d: "medium" },
+        { q: "Πώς λέμε «πουκάμισο» στα αγγλικά;", answers: ["suit", "shirt", "sock", "shoe"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει η λέξη «suit»;", answers: ["καπέλο", "κοστούμι", "φόρεμα", "παπούτσι"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει «It's too short»;", answers: ["Είναι πολύ μακρύ.", "Είναι πολύ κοντό.", "Είναι πολύ σκούρο.", "Είναι πολύ φωτεινό."], correct: 1, d: "medium" },
+        { q: "Ποιο είναι το αντίθετο του «long»;", answers: ["dark", "short", "bright", "tall"], correct: 1, d: "easy" },
+        { q: "Πώς λέμε «μωβ» στα αγγλικά;", answers: ["pink", "purple", "brown", "orange"], correct: 1, d: "easy" },
+        { q: "Ποιο είναι το αντίθετο του «clever»;", answers: ["strong", "happy", "fool", "tall"], correct: 2, d: "hard" },
+        { q: "Τι σημαίνει «I have nothing to wear»;", answers: ["Δεν έχω τίποτα να φάω.", "Δεν έχω τίποτα να πω.", "Δεν έχω τίποτα να φορέσω.", "Δεν έχω τίποτα να κάνω."], correct: 2, d: "hard" },
+        { q: "Συμπλήρωσε: «Put ___ your shoes.» (Φόρεσε)", answers: ["on", "in", "at", "up"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «festival»;", answers: ["παλάτι", "κήπος", "αγορά", "γιορτή"], correct: 3, d: "easy" }
+      ],
+      words: [
+        "clothes|ρούχα", "shirt|πουκάμισο", "suit|κοστούμι", "trousers|παντελόνι", "shoes|παπούτσια", "emperor|αυτοκράτορας", "tailor|ράφτης", "festival|γιορτή", "purple|μωβ", "orange|πορτοκαλί", "black|μαύρο", "brown|καφέ", "pink|ροζ", "dark|σκούρος", "bright|φωτεινός", "chair|καρέκλα"
+      ]
+    },
+    {
+      id: "g-n6", name: "Unit 9: Planet Recyclon (ανακύκλωση)",
+      questions: [
+        { q: "Τι σημαίνει «Don't litter!»;", answers: ["Μην κόβεις δέντρα!", "Μη σπαταλάς νερό!", "Μην πετάς σκουπίδια!", "Μην αργείς!"], correct: 2, d: "easy" },
+        { q: "Πώς λέμε «Μη σπαταλάς νερό!»;", answers: ["Don't litter!", "Don't waste water!", "Save the forest!", "Plant a tree!"], correct: 1, d: "medium" },
+        { q: "Ποια πρόταση βοηθά τον πλανήτη;", answers: ["Cut down trees!", "Waste water!", "Plant a tree!", "Litter!"], correct: 2, d: "easy" },
+        { q: "Τι σημαίνει η λέξη «glass»;", answers: ["χαρτί", "γυαλί", "κουτάκι", "πλαστικό"], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «forest»;", answers: ["ποτάμι", "δάσος", "πλανήτης", "λιβάδι"], correct: 1, d: "easy" },
+        { q: "Τι σημαίνει «The animals are thirsty»;", answers: ["Τα ζώα πεινάνε.", "Τα ζώα διψάνε.", "Τα ζώα κρυώνουν.", "Τα ζώα κοιμούνται."], correct: 1, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «river»;", answers: ["δάσος", "λίμνη", "θάλασσα", "ποτάμι"], correct: 3, d: "medium" },
+        { q: "Τι σημαίνει «Keep the planet clean»;", answers: ["Φύτεψε δέντρα στον πλανήτη.", "Αγάπα τον πλανήτη μας.", "Ταξίδεψε σε άλλο πλανήτη.", "Κράτα τον πλανήτη καθαρό."], correct: 3, d: "hard" },
+        { q: "Τι χρειάζεσαι για να μαζέψεις σκουπίδια για ανακύκλωση;", answers: ["paper bags", "pizza boxes", "plastic cans", "empty bottles"], correct: 0, d: "hard" },
+        { q: "Τι σημαίνει η λέξη «dirty»;", answers: ["καθαρός", "άδειος", "πράσινος", "βρόμικος"], correct: 3, d: "easy" }
+      ],
+      words: [
+        "recycle|ανακυκλώνω", "planet|πλανήτης", "forest|δάσος", "litter|σκουπίδια", "water|νερό", "paper|χαρτί", "glass|γυαλί", "can|κουτάκι αναψυκτικού", "plastic|πλαστικό", "bottle|μπουκάλι", "river|ποτάμι", "deer|ελάφι", "thirsty|διψασμένος", "picnic|πικνίκ", "green|πράσινος"
+      ]
+    },
+    {
+      id: "g-n7", name: "Unit 10: The magic island (αντίθετα, ευγένεια)",
+      questions: [
+        { q: "Βρες τη λέξη με αντίθετη σημασία από το «old».", answers: ["new", "tall", "fast", "thin"], correct: 0, d: "easy" },
+        { q: "Ποιο είναι το αντίθετο του «strong»;", answers: ["slow", "weak", "short", "fat"], correct: 1, d: "easy" },
+        { q: "Ποιο είναι το αντίθετο του «fast»;", answers: ["slow", "weak", "old", "thin"], correct: 0, d: "easy" },
+        { q: "Ποιο είναι το αντίθετο του «polite»;", answers: ["impolite", "unique", "unkind", "lazy"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει «Stop calling names!»;", answers: ["Σταμάτα να φωνάζεις!", "Σταμάτα να τρέχεις!", "Σταμάτα να τρως!", "Σταμάτα να κοροϊδεύεις!"], correct: 3, d: "hard" },
+        { q: "Θέλεις να μπεις σε έναν κήπο. Τι ρωτάς ευγενικά;", answers: ["May I come in?", "Can you fly?", "Where is it?", "What's this?"], correct: 0, d: "medium" },
+        { q: "Ποια είναι η «magic word» στον μαγικό κήπο;", answers: ["gold", "money", "love", "magic"], correct: 2, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «kind»;", answers: ["καλός, ευγενικός", "δυνατός, γρήγορος", "ψηλός, αδύνατος", "αργός, τεμπέλης"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει η λέξη «gold»;", answers: ["χρήματα", "χρυσός", "ασήμι", "πέτρα"], correct: 1, d: "easy" },
+        { q: "Ποια φράση είναι ευγενική;", answers: ["You're so lazy!", "He's so slow!", "Be kind, be nice!", "You're so fat!"], correct: 2, d: "hard" }
+      ],
+      words: [
+        "island|νησί", "kind|ευγενικός", "polite|ευγενικός, με τρόπους", "weak|αδύναμος", "strong|δυνατός", "slow|αργός", "fast|γρήγορος", "short|κοντός", "tall|ψηλός", "thin|αδύνατος", "money|χρήματα", "gold|χρυσός", "love|αγάπη", "garden|κήπος"
       ]
     }
   ]

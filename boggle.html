@@ -181,7 +181,9 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="themes.js"></script>
 <script src="wordsource.js"></script>
+<script src="bank/manifest.js"></script>
 <script src="sounds.js"></script>
 <script>
 const GREEK = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';
@@ -590,7 +592,7 @@ $('backSetupBtn').addEventListener('click', () => {
 $('startBtn').disabled = true;
 $('startBtn').textContent = T[lang].loading;
 wireGrid();
-WordSource.load(() => {
+WordSource.loadBank(() => {
   buildSetup();
   $('startBtn').disabled = false;
   $('startBtn').textContent = T[lang].start;

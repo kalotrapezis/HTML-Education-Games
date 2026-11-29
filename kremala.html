@@ -99,6 +99,7 @@
   canvas.gallows { background: rgba(255,255,255,0.05); border-radius: 8px; }
 
   .word-area { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 300px; }
+  .hint-tag { font-size: 18px; opacity: .9; min-height: 1.2em; }
   .category-tag {
     align-self: flex-start; background: rgba(255,179,71,0.2); color: #ffb347;
     padding: 4px 12px; border-radius: 12px; font-size: 13px; font-weight: bold;
@@ -255,6 +256,7 @@
     <canvas class="gallows" id="gallows" width="240" height="280"></canvas>
     <div class="word-area">
       <div class="category-tag" id="categoryTag">Κατηγορία</div>
+      <div class="hint-tag" id="hintTag"></div>
       <div class="word" id="wordDisplay"></div>
       <div class="wrong-letters" id="wrongLetters"></div>
       <div class="keyboard" id="keyboard"></div>
@@ -271,7 +273,9 @@
 </div>
 
 <!-- (το result εμφανίζεται inline στο game) -->
-
+<script src="themes.js"></script>
+<script src="wordsource.js"></script>
+<script src="bank/manifest.js"></script>
 <script>
 const LEVELS = {
   easy: {
@@ -476,6 +480,8 @@ function renderAll() {
   document.getElementById('losses').textContent = state.losses;
   document.getElementById('mistakes').textContent = state.wrong.length;
   document.getElementById('categoryTag').textContent = state.current.category;
+  const hint = window.WordSource && WordSource.hint(state.current.word);
+  document.getElementById('hintTag').textContent = hint ? '💡 ' + hint : '';
 
   // word display
   const wd = document.getElementById('wordDisplay');
@@ -749,7 +755,25 @@ document.getElementById('clearLb').onclick = () => {
   }
 };
 
+// γιορτές & θέματα του Skribbl (themes.js): μόνο ελληνικά γράμματα και κενά
+LEVELS.themes = { title: '🎉 Γιορτές & θέματα', desc: 'Χριστούγεννα, Πάσχα, επέτειοι, χώρες, νομοί, αξιοθέατα…', categories: Object.fromEntries(
+  (window.THEME_PACKS || []).map(([icon, name, list]) => [`${icon} ${name}`,
+    [...new Set(list.split(',').map(w => WordSource.normalize(w.trim())).filter(w => /^[Α-Ω ]{3,24}$/.test(w)))]])) };
 buildLevelCards();
+// λέξεις με υπόδειξη από τα βιβλία (τράπεζα): ένα επίπεδο ανά τάξη, κατηγορίες = μαθήματα
+WordSource.loadBank(() => {
+  const M = window.QUIZ_MANIFEST;
+  M.grades.forEach(g => {
+    const categories = {};
+    QUIZ_BANK.filter(e => e.grade === g.id && e.subject !== 'agglika').forEach(e => {
+      const s = M.subjects.find(x => x.id === e.subject) || { icon: '📖', name: e.subject };
+      const words = e.chapters.flatMap(c => (c.words || []).map(w => WordSource.normalize(w.split('|')[0])));
+      if (words.length) categories[`${s.icon} ${s.name}`] = [...new Set(words)];
+    });
+    if (Object.keys(categories).length) LEVELS['bank-' + g.id] = { title: `📖 ${g.name}`, desc: 'Λέξεις από τα βιβλία, με υπόδειξη', categories };
+  });
+  buildLevelCards();
+});
 goToStep(1);
 renderLb();
 drawGallows();

@@ -369,6 +369,7 @@
   var loaded = false, loading = false, waiters = [];
 
   var PACKS = []; // {id, grade, gradeName, subject, subjectName, icon, words:[]}
+  var HINTS = {}, HINTS_EN = {}; // λέξη (ΚΕΦΑΛΑΙΑ) -> υπόδειξη, από τα words της τράπεζας
 
   function buildPacks() {
     PACKS = [];
@@ -399,6 +400,41 @@
         words: words,
         wordsEn: toEn(words)
       });
+    });
+
+    /* λέξεις των κεφαλαίων της τράπεζας ("λέξη|υπόδειξη"), ένα πακέτο ανά μάθημα+τάξη (μόνο αν φορτώθηκε, βλ. loadBank) */
+    var M = window.QUIZ_MANIFEST || { grades: [], subjects: [] };
+    window.QUIZ_BANK.forEach(function (e) {
+      var en = e.subject === 'agglika', set = {}, setEn = {};
+      e.chapters.forEach(function (c) {
+        (c.words || []).forEach(function (w) {
+          var i = w.indexOf('|'), word = w.slice(0, i), hint = w.slice(i + 1);
+          if (en) {  // αγγλική λέξη | ελληνική σημασία
+            var we = cleanEn(word); if (we) { setEn[we] = true; HINTS_EN[we] = hint; }
+            var gr = clean(hint); if (gr) { set[gr] = true; HINTS[gr] = word; }
+          } else { var cw = clean(word); if (cw) { set[cw] = true; HINTS[cw] = hint; } }
+        });
+      });
+      var words = Object.keys(set);
+      if (words.length + Object.keys(setEn).length < 3) return;
+      var g = M.grades.filter(function (x) { return x.id === e.grade; })[0] || { name: e.grade };
+      var s = M.subjects.filter(function (x) { return x.id === e.subject; })[0] || { name: e.subject, icon: '📖' };
+      PACKS.push({
+        id: 'bank-' + e.subject + '-' + e.grade, grade: e.grade,
+        gradeName: g.name, gradeNameEn: GRADE_EN[g.name] || g.name,
+        subject: s.name, subjectName: s.name, subjectNameEn: SUBJ_EN[s.name] || s.name,
+        icon: s.icon, words: words, wordsEn: en ? Object.keys(setEn) : toEn(words)
+      });
+    });
+
+    /* γιορτές & θέματα του Skribbl (themes.js, αν φορτώθηκε): μόνο οι μονολεκτικές περνούν το clean() */
+    (window.THEME_PACKS || []).forEach(function (t, i) {
+      var set = {};
+      t[2].split(',').forEach(function (w) { var c = clean(w); if (c) set[c] = true; });
+      var words = Object.keys(set);
+      if (words.length < 3) return;
+      PACKS.push({ id: 'theme-' + i, grade: null, gradeName: 'Γιορτές & θέματα', gradeNameEn: 'Holidays & themes',
+        subject: t[1], subjectName: t[1], subjectNameEn: SUBJ_EN[t[1]] || t[1], icon: t[0], words: words, wordsEn: toEn(words) });
     });
 
     /* θεματικά πακέτα */
@@ -434,6 +470,23 @@
       if (!CAT_INDEX) buildCatIndex();
       if (lang === 'en') return CAT_INDEX_EN[String(word || '').toUpperCase()] || null;
       return CAT_INDEX[normalize(word)] || null;
+    },
+
+    /* υπόδειξη για λέξη της τράπεζας (ή null) */
+    hint: function (word, lang) {
+      return lang === 'en' ? HINTS_EN[String(word || '').toUpperCase()] || null : HINTS[normalize(word)] || null;
+    },
+
+    /* φορτώνει τα αρχεία της τράπεζας (χρειάζεται bank/manifest.js στη σελίδα) και ξαναχτίζει τα πακέτα */
+    loadBank: function (cb) {
+      var files = (window.QUIZ_MANIFEST && window.QUIZ_MANIFEST.files) || [], left = files.length;
+      var done = function () { buildPacks(); loaded = true; cb && cb(); };
+      if (!left || window.QUIZ_BANK.length) return done();
+      files.forEach(function (fn) {
+        var s = document.createElement('script'); s.src = 'bank/' + fn;
+        s.onload = s.onerror = function () { if (--left === 0) done(); };
+        document.body.appendChild(s);
+      });
     },
 
     load: function (cb) {
