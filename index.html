@@ -86,6 +86,7 @@
     padding: 26px 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.3);
     transition: transform 0.15s, box-shadow 0.15s;
   }
+  a.catcard { text-decoration: none; display: block; }
   .catcard:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.4); border-color: #ffb347; }
   .catcard .emoji { font-size: 48px; }
   .catcard .name { font-size: 22px; font-weight: bold; color: #ffb347; margin-top: 10px; }
@@ -128,7 +129,10 @@
 <body>
 <h1>🎮 Διαδραστικά Παιχνίδια</h1>
 <div class="subtitle">Διάλεξε κατηγορία</div>
-<div class="catnav" id="catnav"></div>
+<div class="catnav" id="catnav">
+  <!-- εκτός κατηγοριών: ανοίγει κατευθείαν· οι κατηγορίες μπαίνουν πριν από αυτό -->
+  <a class="catcard" href="klirotida.html"><div class="emoji">🎱</div><div class="name">Κληρωτίδα</div><div class="count">Τυχαιοποίηση ομάδων</div></a>
+</div>
 <button class="back off" id="back">⬅ Πίσω στις κατηγορίες</button>
 
 <h2 class="category">📚 Για το μάθημα</h2>
@@ -842,7 +846,7 @@ cats.forEach((c, i) => {
   b.className = 'catcard';
   b.innerHTML = `<div class="emoji">${emoji}</div><div class="name">${'ΑΒΓΔΕΖΗΘ'[i]}. ${label}</div><div class="count">${c.grid.children.length} ${c.grid.children.length === 1 ? 'κάρτα' : 'κάρτες'}</div>`;
   b.onclick = () => { location.hash = c.slug; };
-  nav.append(b);
+  nav.insertBefore(b, nav.querySelector('a.catcard'));
 });
 back.onclick = () => { location.hash = ''; };
 const fromHash = () => show(cats.find(c => c.slug === location.hash.replace(/^#/, '')) || null);
