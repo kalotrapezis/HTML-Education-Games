@@ -13059,6 +13059,7 @@ function renderFinish(les) {
 
 function renderAct() {
   runId++;
+  toQuestion = null;
   const les = book()[chapterIdx].lessons[lessonIdx];
   $('lessonTitle').textContent = `${teacher ? '🔑 ' : ''}${les.icon} ${lessonIdx + 1}. ${les.title}`;
   $('bookLinks').innerHTML = bookLinksHTML();
@@ -13232,6 +13233,7 @@ const RENDER = {};
 // ---- Διάβασμα με χρόνο: 20΄΄ για να διαβαστεί η σελίδα, μετά μία ερώτηση πάνω σε αυτά
 // που διάβασαν. Λάθος απάντηση → γυρνάμε στη θεωρία και ξαναμετράει ο χρόνος.
 const READ_SECS = 20;
+let toQuestion = null; // «Επόμενο» μετά το τέλος χρόνου: πάει στην ερώτηση, όχι στην επόμενη σελίδα
 const plainText = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
 const shortText = t => t.length > 150 ? t.slice(0, 149).replace(/\s\S*$/, '') + '…' : t;
 
@@ -13253,7 +13255,12 @@ function readingGate(act, area) {
   (function tick() {
     if (my !== runId) return;
     if (left > 0) { say(`⏳ Διάβασε με την ησυχία σου… <b>${left}″</b>`); left--; return setTimeout(tick, 1000); }
-    readingQuestion(area, mine, extra, my);
+    // τέλος χρόνου: το «Επόμενο» ανοίγει και πηγαίνει στην ερώτηση
+    say('⌛ Τέλος χρόνου! Πάτα <b>Επόμενο</b> για την ερώτηση.');
+    const nb = $('nextBtn');
+    nb.disabled = false;
+    nb.classList.add('pulse');
+    toQuestion = () => { nb.disabled = true; nb.classList.remove('pulse'); readingQuestion(area, mine, extra, my); };
   })();
 }
 
@@ -17424,6 +17431,7 @@ $('teachExit').onclick = () => { setTeacher(false); renderAct(); };
 $('teachExit2').onclick = () => setTeacher(false);
 $('prevBtn').onclick = () => { if (actIdx > 0) { actIdx--; renderAct(); } };
 $('nextBtn').onclick = () => {
+  if (toQuestion) { const f = toQuestion; toQuestion = null; return f(); }
   const les = book()[chapterIdx].lessons[lessonIdx];
   if (actIdx < les.acts.length) { if (!done.has(key(chapterIdx, lessonIdx, actIdx))) return; actIdx++; renderAct(); } // μετά την τελευταία: οθόνη «Τέλος μαθήματος»
   else { runId++; renderHome(); showScreen('homeScreen'); }
