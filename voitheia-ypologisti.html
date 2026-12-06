@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Βοήθεια: αντιγραφή, εικόνες, νέο αρχείο</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; color: #fff; min-height: 100vh; padding: 60px 16px 40px;
+    background: linear-gradient(135deg, #1e3c72, #2a5298 50%, #6b2a8a); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .back { position: absolute; top: 12px; left: 12px; }
+  .back a { color: #fff; text-decoration: none; background: rgba(0,0,0,.35); padding: 8px 14px; border-radius: 8px; }
+  h1 { font-size: 38px; text-align: center; }
+  .sub { opacity: .85; text-align: center; max-width: 760px; font-size: 18px; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  nav a { color: #1e3c72; background: #ffb347; text-decoration: none; font-weight: bold; font-size: 18px; padding: 8px 16px; border-radius: 12px; box-shadow: 0 4px 0 #c47f1c; }
+  section { width: 100%; max-width: 1000px; background: rgba(0,0,0,.35); border-radius: 18px; padding: 18px 22px; scroll-margin-top: 12px; }
+  h2 { color: #ffb347; font-size: 28px; margin-bottom: 12px; }
+  h3 { color: #ffd23f; font-size: 20px; margin: 8px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .col { background: rgba(255,255,255,.08); border-radius: 14px; padding: 14px 16px; }
+  ol, ul { margin-left: 24px; line-height: 1.7; font-size: 18px; }
+  li { margin: 4px 0; }
+  kbd { display: inline-block; min-width: 34px; text-align: center; background: #fff; color: #1e3c72; border-radius: 7px; padding: 1px 9px; font: inherit; font-weight: bold; box-shadow: 0 3px 0 #9aa; margin: 0 2px; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; font-size: 18px; }
+  .tip { margin-top: 12px; background: rgba(255,210,63,.15); border-left: 5px solid #ffd23f; border-radius: 10px; padding: 10px 14px; font-size: 17px; line-height: 1.55; }
+  .b { color: #ffd23f; font-weight: bold; }
+  /* ψεύτικο μενού δεξιού κλικ: για να το αναγνωρίζουν στην οθόνη τους */
+  .menu { display: inline-block; background: #fff; color: #222; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.45); padding: 6px 0; font-size: 16px; min-width: 280px; margin: 8px 0; }
+  .menu div { padding: 6px 18px; }
+  .menu .hl { background: #1a73e8; color: #fff; }
+  .menu hr { border: 0; border-top: 1px solid #ddd; margin: 4px 0; }
+  .path { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 17px; }
+  .path span { background: #fff; color: #1e3c72; border-radius: 8px; padding: 2px 10px; font-weight: bold; }
+  /* δοκιμή */
+  .try { margin-top: 14px; background: rgba(255,255,255,.1); border: 3px dashed rgba(255,255,255,.4); border-radius: 14px; padding: 14px 16px; }
+  .src { background: #fff; color: #1e3c72; border-radius: 10px; padding: 10px 14px; font-size: 20px; user-select: text; }
+  .try textarea { width: 100%; height: 90px; margin-top: 10px; border-radius: 10px; border: 0; padding: 10px; font: inherit; font-size: 20px; }
+  .ok { font-size: 22px; font-weight: bold; min-height: 30px; margin-top: 6px; }
+  .pic { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .pic img { width: 160px; height: 160px; border-radius: 14px; background: #fff; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .app { background: rgba(255,255,255,.08); border-radius: 14px; padding: 12px 14px; font-size: 17px; line-height: 1.6; }
+  .app b { font-size: 19px; color: #ffd23f; }
+</style>
+<script src="emoji.js"></script>
+</head>
+<body>
+<div class="back"><a href="index.html#parousiaseis/2">← Πίσω</a></div>
+<h1>🧭 Βοήθεια στον υπολογιστή</h1>
+<div class="sub">Ό,τι χρειάζεσαι για την έρευνά σου: να αντιγράφεις από το διαδίκτυο, να αποθηκεύεις εικόνες, να τις βάζεις στο κείμενό σου και να ανοίγεις νέο αρχείο.</div>
+<nav><a href="#copy">📋 Αντιγραφή</a><a href="#save">🖼️ Αποθήκευση εικόνας</a><a href="#insert">📥 Εικόνα στο κείμενο</a><a href="#new">📝 Νέο αρχείο</a></nav>
+
+<section id="copy">
+  <h2>📋 1. Αντιγραφή και επικόλληση</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>🖱️ Με το ποντίκι</h3>
+      <ol>
+        <li>Πατάω <span class="b">αριστερό κλικ</span> στην αρχή του κειμένου και <span class="b">σέρνω</span> ως το τέλος. Το κείμενο γίνεται μπλε: το <span class="b">επέλεξα</span>.</li>
+        <li><span class="b">Δεξί κλικ</span> πάνω στο μπλε → <span class="b">«Αντιγραφή»</span>.</li>
+        <li>Πηγαίνω στο κείμενό μου (Word, Writer…) και κάνω κλικ εκεί που θέλω.</li>
+        <li><span class="b">Δεξί κλικ</span> → <span class="b">«Επικόλληση»</span>.</li>
+      </ol>
+      <div class="menu"><div>Αναίρεση</div><hr><div>Αποκοπή</div><div class="hl">Αντιγραφή</div><div>Επικόλληση</div><hr><div>Επιλογή όλων</div></div>
+    </div>
+    <div class="col">
+      <h3>⌨️ Με το πληκτρολόγιο</h3>
+      <div class="keys">
+        <span><kbd>Ctrl</kbd>+<kbd>C</kbd></span><span><b>Αντιγραφή</b> (C = copy)</span>
+        <span><kbd>Ctrl</kbd>+<kbd>V</kbd></span><span><b>Επικόλληση</b></span>
+        <span><kbd>Ctrl</kbd>+<kbd>X</kbd></span><span><b>Αποκοπή</b>: το παίρνω από εκεί που ήταν</span>
+        <span><kbd>Ctrl</kbd>+<kbd>A</kbd></span><span><b>Επιλογή όλων</b></span>
+        <span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span><span><b>Αναίρεση</b>: «ωχ, πάμε πίσω!»</span>
+      </div>
+      <div class="tip">Κρατάω πατημένο το <kbd>Ctrl</kbd> (κάτω αριστερά) και πατάω <b>μία φορά</b> το γράμμα. Τα γράμματα είναι τα λατινικά, όποια γλώσσα κι αν γράφω.</div>
+    </div>
+  </div>
+  <div class="tip">✨ <b>Σκέτο κείμενο, χωρίς τα χρώματα της σελίδας:</b> στο Word δεξί κλικ → «Διατήρηση μόνο κειμένου» (το εικονίδιο με το <b>Α</b>)· στο Writer και στο Chrome <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>.<br>
+    🔗 <b>Γράφω από πού το βρήκα:</b> κάτω από ό,τι αντέγραψα βάζω τη διεύθυνση της σελίδας (αντιγραφή από τη γραμμή διευθύνσεων, πάνω-πάνω).</div>
+  <div class="try">
+    <h3>✋ Δοκίμασε εδώ</h3>
+    <div class="src" id="src">Η Marie Curie κέρδισε δύο βραβεία Νόμπελ, στη Φυσική και στη Χημεία.</div>
+    <textarea id="dst" placeholder="Επικόλλησε εδώ (δεξί κλικ → Επικόλληση ή Ctrl + V)"></textarea>
+    <div class="ok" id="ok"></div>
+  </div>
+</section>
+
+<section id="save">
+  <h2>🖼️ 2. Αποθήκευση εικόνας από το διαδίκτυο</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Βήμα-βήμα</h3>
+      <ol>
+        <li><span class="b">Δεξί κλικ</span> πάνω στην εικόνα.</li>
+        <li><span class="b">«Αποθήκευση εικόνας ως…»</span></li>
+        <li>Γράφω ένα <span class="b">όνομα</span> που θα θυμάμαι, π.χ. <i>curie</i>.</li>
+        <li>Διαλέγω <span class="b">φάκελο</span> (αριστερά) και πατάω <span class="b">«Αποθήκευση»</span>.</li>
+      </ol>
+      <div class="menu"><div>Άνοιγμα εικόνας σε νέα καρτέλα</div><div class="hl">Αποθήκευση εικόνας ως…</div><div>Αντιγραφή εικόνας</div><div>Αντιγραφή διεύθυνσης εικόνας</div></div>
+    </div>
+    <div class="col">
+      <h3>📂 Πού πήγε;</h3>
+      <ul>
+        <li>Αν δεν διάλεξα φάκελο, πάει στις <span class="b">«Λήψεις»</span> (Downloads).</li>
+        <li>Τις βρίσκω με <kbd>⊞ Win</kbd>+<kbd>E</kbd> (Εξερεύνηση αρχείων) → αριστερά <span class="b">«Λήψεις»</span>.</li>
+        <li>Μέσα στο πρόγραμμα περιήγησης: <kbd>Ctrl</kbd>+<kbd>J</kbd> δείχνει ό,τι κατέβασα.</li>
+        <li>Καλύτερα: φάκελος με το όνομά μου μέσα στις <span class="b">«Εικόνες»</span>, για να τις βρίσκω όλες μαζί.</li>
+      </ul>
+      <div class="path"><span>Αυτός ο υπολογιστής</span>›<span>Λήψεις</span>›<span>curie.jpg</span></div>
+    </div>
+  </div>
+  <div class="tip">⚡ <b>Πιο γρήγορα, χωρίς αποθήκευση:</b> δεξί κλικ → <b>«Αντιγραφή εικόνας»</b>, μετά στο κείμενό μου <kbd>Ctrl</kbd>+<kbd>V</kbd>.</div>
+  <div class="try pic">
+    <img id="practice" alt="Εικόνα για εξάσκηση: ένας πλανήτης" src="">
+    <div><h3>✋ Δοκίμασε εδώ</h3>Κάνε δεξί κλικ στην εικόνα και αποθήκευσέ τη με το όνομα <b>planitis</b>. Μετά βρες τη στις «Λήψεις»!<br>
+      <small>Δεν βλέπεις «Αποθήκευση εικόνας ως…»; Τότε το πρόγραμμα δεν είναι κανονικός browser (Chrome, Firefox, Edge): διάλεξε «Αντιγραφή εικόνας» και κάνε <kbd>Ctrl</kbd>+<kbd>V</kbd> στο Word.</small></div>
+  </div>
+</section>
+
+<section id="insert">
+  <h2>📥 3. Βάζω εικόνα στο κείμενό μου</h2>
+  <div class="apps">
+    <div class="app"><b>📘 Word</b><br>Μενού <span class="path"><span>Εισαγωγή</span>›<span>Εικόνες</span>›<span>Αυτή η συσκευή…</span></span><br>
+      Βρίσκω την εικόνα (π.χ. στις «Λήψεις») → <b>«Εισαγωγή»</b>.<br><small>Παλιό Word: Εισαγωγή → Εικόνα.</small></div>
+    <div class="app"><b>📄 LibreOffice Writer</b><br>Μενού <span class="path"><span>Εισαγωγή</span>›<span>Εικόνα…</span></span><br>
+      Βρίσκω την εικόνα → <b>«Άνοιγμα»</b>.</div>
+    <div class="app"><b>🟦 Google Docs</b><br>Μενού <span class="path"><span>Εισαγωγή</span>›<span>Εικόνα</span>›<span>Μεταφόρτωση από υπολογιστή</span></span></div>
+    <div class="app"><b>✨ Παντού</b><br>Αν την <b>αντέγραψα</b>: κλικ στο κείμενο και <kbd>Ctrl</kbd>+<kbd>V</kbd>.<br>Ή τη <b>σέρνω</b> από τον φάκελο μέσα στη σελίδα.</div>
+  </div>
+  <div class="tip">📐 <b>Μεγάλη ή μικρή;</b> Κάνω κλικ πάνω στην εικόνα και τραβάω ένα από τα <b>κυκλάκια στις γωνίες</b>. Από τη γωνία, για να μη «στραβώσει».<br>
+    🧩 <b>Να μη μετακινεί τα γράμματα:</b> δεξί κλικ στην εικόνα → «Αναδίπλωση κειμένου» → «Τετράγωνο».</div>
+</section>
+
+<section id="new">
+  <h2>📝 4. Ανοίγω νέο αρχείο κειμένου</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>🔍 Τι ψάχνω στον υπολογιστή</h3>
+      <ol>
+        <li>Πατάω το πλήκτρο <kbd>⊞ Win</kbd> (ή την <b>Έναρξη</b> κάτω αριστερά).</li>
+        <li>Γράφω ένα από αυτά:
+          <ul><li><b>Word</b>, αν υπάρχει Microsoft Office,</li><li><b>Writer</b> ή <b>LibreOffice</b>,</li><li><b>WordPad</b>,</li><li><b>Σημειωματάριο</b>: μόνο γράμματα, χωρίς εικόνες.</li></ul></li>
+        <li>Πατάω <kbd>Enter</kbd> ή κάνω κλικ στο εικονίδιο.</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h3>📄 Νέο, κενό έγγραφο</h3>
+      <ul>
+        <li><b>Word:</b> διαλέγω <span class="b">«Κενό έγγραφο»</span>.</li>
+        <li><b>Writer:</b> ανοίγει έτοιμο. Αν όχι: Αρχείο → Δημιουργία → Έγγραφο κειμένου.</li>
+        <li>Μέσα σε όποιο πρόγραμμα είμαι: <kbd>Ctrl</kbd>+<kbd>N</kbd> = νέο αρχείο.</li>
+      </ul>
+      <h3>💾 Μην το χάσω!</h3>
+      <ul>
+        <li><kbd>Ctrl</kbd>+<kbd>S</kbd> → γράφω όνομα → φάκελος <span class="b">«Έγγραφα»</span> → «Αποθήκευση».</li>
+        <li>Αποθηκεύω συχνά, όχι μόνο στο τέλος.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+// εικόνα για εξάσκηση: ένας πλανήτης, φτιαγμένος εδώ (δουλεύει και χωρίς ίντερνετ)·
+// γίνεται PNG, γιατί το παλιό Word (2010, Windows 7) δεν ανοίγει εικόνες SVG
+const svg = new Image(), pic = document.getElementById('practice');
+svg.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 480; c.getContext('2d').drawImage(svg, 0, 0, 480, 480); pic.src = c.toDataURL('image/png'); };
+svg.src = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" fill="#1a237e"/>'
+  + '<circle cx="30" cy="30" r="2" fill="#fff"/><circle cx="130" cy="22" r="2" fill="#fff"/><circle cx="140" cy="120" r="1.5" fill="#fff"/><circle cx="20" cy="130" r="1.5" fill="#fff"/>'
+  + '<circle cx="80" cy="80" r="42" fill="#ffb74d"/><path d="M42 70q38 8 76 0M40 88q40 8 80 0" stroke="#e65100" stroke-width="6" fill="none" opacity=".6"/>'
+  + '<ellipse cx="80" cy="82" rx="66" ry="14" fill="none" stroke="#fff59d" stroke-width="5" transform="rotate(-15 80 82)"/></svg>');
+// εξάσκηση αντιγραφής: όταν επικολλήσει την ίδια πρόταση, μπράβο
+const src = document.getElementById('src').textContent.trim(), dst = document.getElementById('dst'), ok = document.getElementById('ok');
+dst.addEventListener('input', () => {
+  const v = dst.value.trim();
+  ok.textContent = v === src ? '🎉 Μπράβο! Την αντέγραψες και την επικόλλησες!' : v && src.startsWith(v) ? '👍 Σωστά ως εδώ — συνέχισε…' : v ? '🤔 Κάτι δεν ταιριάζει: σβήσε (Ctrl + Z) και ξαναδοκίμασε.' : '';
+});
+</script>
+</body>
+</html>

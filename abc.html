@@ -613,6 +613,9 @@ for (const g in GAMES) for (let i = 0; i < 200; i++) {
   console.assert(r.options.includes(r.answer) && new Set(r.options).size === r.options.length, g, r);
 }
 console.assert(WORDS.every(([, w]) => ABC.includes(plain(w[0]))), 'first letters');
+// σύνδεσμος κατευθείαν σε παιχνίδι: abc.html#count, #clock5, #free … (από την αρχική· στο πακέτο εκτός σύνδεσης έρχεται ως START_HASH)
+{ const g = (window.START_HASH || location.hash).slice(1);
+  if (GAMES[g]) start(g); else if (['copy', 'hard', 'free'].includes(g)) startTyping(g); }
 // πληκτρολόγιο: γράψε την απάντηση (αριθμό, γράμμα ή λέξη) — ή 1, 2, 3 κατά σειρά
 KeyPick.watch('#opts button');
 </script>

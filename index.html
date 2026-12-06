@@ -32,12 +32,14 @@
   }
   .category:first-of-type { margin-top: 10px; }
   /* Α, Β, Γ για τις κατηγορίες και 1, 2, 3 για τις κάρτες: «πάμε στο Α3» */
-  @counter-style greek-cap { system: alphabetic; symbols: Α Β Γ Δ Ε Ζ Η Θ; }
+  @counter-style greek-cap { system: alphabetic; symbols: Α Β Γ Δ Ε Ζ Η Θ Ι Κ Λ Μ; }
   body { counter-reset: cat; }
   .category { counter-increment: cat; }
   .category::before { content: counter(cat, greek-cap) ". "; }
-  .grid { counter-reset: card; }
-  .card { counter-increment: card; position: relative; }
+  .grid { counter-reset: card sub rom; }
+  .card { counter-increment: card rom; position: relative; }
+  /* κατηγορία με ενότητες: Δ1 = 1η ενότητα, και μέσα της Ι, ΙΙ, ΙΙΙ… → «Δ1 Ι», «Δ2 ΙΙΙ» */
+  .grid.subs .card::before { content: counter(cat, greek-cap) counter(sub) " " counter(rom, upper-roman); }
   .card::before { content: counter(cat, greek-cap) counter(card); position: absolute; top: 10px; right: 12px; background: #ffb347; color: #1e3c72; font-weight: bold; font-size: 22px; padding: 2px 12px; border-radius: 12px; }
   .grid {
     display: grid;
@@ -79,6 +81,12 @@
     border-left: 3px solid #ffb347; padding-left: 12px; font-style: italic;
   }
   .card .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+  /* υποενότητες μέσα σε μια κατηγορία: πιάνουν όλο το πλάτος και δεν μετράνε στην αρίθμηση Δ1, Δ2… */
+  .subcat { grid-column: 1 / -1; font-size: 22px; font-weight: bold; color: #ffd23f; margin-top: 10px; padding-left: 12px; border-left: 5px solid #ffb347; }
+  .subcat:first-child { margin-top: 0; }
+  .subcat { counter-set: rom 0; }  /* counter-set, όχι reset: αλλάζει τον ίδιο μετρητή του grid, που βλέπουν και οι κάρτες μετά */
+  .subcat::before { counter-increment: sub; content: counter(cat, greek-cap) counter(sub) ". "; color: #fff; }
+  .card .thumb.page { object-position: top; background: #fff; }  /* φυλλάδια: φαίνεται η κορυφή της σελίδας */
   .catnav { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; max-width: 1100px; width: 100%; }
   .catcard {
     font: inherit; cursor: pointer; text-align: center; color: #fff;
@@ -133,7 +141,6 @@
 <div class="subtitle">Διάλεξε κατηγορία</div>
 <div class="catnav" id="catnav">
   <!-- εκτός κατηγοριών: ανοίγει κατευθείαν· οι κατηγορίες μπαίνουν πριν από αυτό -->
-  <a class="catcard" href="abc.html"><div class="emoji">🧸</div><div class="name">Τα Πρώτα μου Παιχνίδια</div><div class="count">Α΄–Β΄ τάξη · 16 παιχνίδια</div></a>
 </div>
 <button class="back off" id="back">⬅ Πίσω στις κατηγορίες</button>
 
@@ -280,7 +287,7 @@
       <div class="emoji">🧸</div>
       <div>
         <div class="name">Τα Πρώτα μου Παιχνίδια</div>
-        <div class="year">Α΄–Β΄ τάξη</div>
+        <div class="year">Α΄–Γ΄ τάξη</div>
       </div>
     </div>
     <div class="desc">Πόσα είναι; · Πρώτο γράμμα · Βρες τη λέξη · Κεφαλαία και μικρά · Πρόσθεση και αφαίρεση με εικόνες · Τι ώρα είναι; (και δύσκολο, κάθε 5 λεπτά) · Τυφλό σύστημα πληκτρολόγησης · Απλός κειμενογράφος · Βροχή από Γράμματα · Παίζω με τις Λέξεις · Γράψε και Τρέξε · Μνήμη · Βρες τις Διαφορές. Μεγάλα κουμπιά για τον πίνακα.</div>
@@ -530,8 +537,9 @@
     <div class="desc">Δύο εικόνες που μοιάζουν: στην εξοχή, στη θάλασσα ή στο διάστημα. Πάτα ό,τι λείπει, άλλαξε χρώμα, γύρισε ή μεγάλωσε. Κάθε φορά καινούργια εικόνα.</div>
   </a>
 </div>
-<h2 class="category">🖥️ Παρουσιάσεις</h2>
-<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
+<h2 class="category">🖥️ Παρουσιάσεις &amp; υλικό μαθήματος</h2>
+<div class="grid subs" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
+  <div class="subcat">🖥️ Παρουσιάσεις</div>
   <a class="card" href="https://canva.link/ekub0m15w930v6a" target="_blank" rel="noopener noreferrer">
     <img class="thumb" src="thumbs/texnologia-xorafi.jpg" alt="Εξώφυλλο: Τεχνολογία στο χωράφι και στη φάρμα">
     <div class="name">Τεχνολογία στο χωράφι και στη φάρμα</div>
@@ -557,6 +565,132 @@
         <div class="year">Πληροφορική Ε′–ΣΤ′</div>
     <div class="desc">Οι μεγάλες εταιρείες (Apple, Google, Microsoft, Amazon, Meta, ByteDance) και απέναντι ο κόσμος του ανοιχτού κώδικα: Linux, LibreOffice, VLC, GIMP και οι υπόλοιποι. Ανοίγει στο Canva, σε νέα καρτέλα.</div>
     <div class="fact">Συνοδεύει την κατηγορία «Προγράμματα υπολογιστή» πιο κάτω.</div>
+  </a>
+  <div class="subcat">🔍 Αναζήτηση στο διαδίκτυο &amp; λέξεις κλειδιά</div>
+  <a class="card" href="fylladia/pl-anazitisi.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/pl-anazitisi.jpg" alt="Πρώτη σελίδα: Από την ερώτηση στις λέξεις-κλειδιά">
+    <div class="name">📄 Από την ερώτηση στις λέξεις-κλειδιά</div>
+    <div class="year">Πληροφορική Ε΄–ΣΤ΄ · 3 σελίδες</div>
+    <div class="desc">Πώς ψάχνουμε στο διαδίκτυο: από την ερώτηση κρατάμε μόνο τις σημαντικές λέξεις. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/pl-lexeis-kleidia.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/pl-lexeis-kleidia.jpg" alt="Πρώτη σελίδα: Λέξεις κλειδιά">
+    <div class="name">📄 Λέξεις κλειδιά</div>
+    <div class="year">Πληροφορική ΣΤ΄ · 2 σελίδες</div>
+    <div class="desc">Από το θέμα στη σωστή αναζήτηση, με παραδείγματα από όλα τα μαθήματα. Πώς ψάχναμε στο Google και πώς σήμερα με το ΑΙ — τι είναι τα token. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/pl-marie-curie.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/pl-marie-curie.jpg" alt="Πρώτη σελίδα: Έρευνα: Η Marie Curie">
+    <div class="name">📄 Έρευνα: Η Marie Curie</div>
+    <div class="year">Πληροφορική ΣΤ΄ · ΠΟΙΟΣ; ΠΟΥ; ΠΟΤΕ;</div>
+    <div class="desc">Ο μπούσουλας των πέντε ερωτήσεων — ΠΟΙΟΣ, ΠΟΥ, ΠΟΤΕ, ΤΙ, ΓΙΑΤΙ — με τις λέξεις κλειδιά για κάθε ερώτηση. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/pl-nikola-tesla.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/pl-nikola-tesla.jpg" alt="Πρώτη σελίδα: Έρευνα: Ο Nikola Tesla">
+    <div class="name">📄 Έρευνα: Ο Nikola Tesla</div>
+    <div class="year">Πληροφορική ΣΤ΄ · ΠΟΙΟΣ; ΠΟΥ; ΠΟΤΕ;</div>
+    <div class="desc">Ο μπούσουλας των πέντε ερωτήσεων για τον εφευρέτη που έφερε το εναλλασσόμενο ρεύμα στα σπίτια μας, με λέξεις κλειδιά. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/pl-margaret-hamilton.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/pl-margaret-hamilton.jpg" alt="Πρώτη σελίδα: Έρευνα: Η Margaret Hamilton">
+    <div class="name">📄 Έρευνα: Η Margaret Hamilton</div>
+    <div class="year">Πληροφορική ΣΤ΄ · ΠΟΙΟΣ; ΠΟΥ; ΠΟΤΕ;</div>
+    <div class="desc">Ο μπούσουλας των πέντε ερωτήσεων για την προγραμματίστρια που η ομάδα της έγραψε το λογισμικό του Apollo για τη Σελήνη, με λέξεις κλειδιά. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="voitheia-ypologisti.html">
+    <div class="header">
+      <div class="emoji">🧭</div>
+      <div>
+        <div class="name">Βοήθεια στον υπολογιστή</div>
+        <div class="year">Για την έρευνα · Ε΄–ΣΤ΄</div>
+      </div>
+    </div>
+    <div class="desc">Αντιγραφή και επικόλληση με το ποντίκι ή με Ctrl + C / Ctrl + V · αποθήκευση εικόνας και πού πηγαίνει · εικόνα μέσα στο Word, στο Writer ή στο Google Docs · πώς ανοίγω νέο αρχείο κειμένου. Με χώρο για δοκιμή.</div>
+  </a>
+  <div class="subcat">📄 Άλλο υλικό</div>
+  <a class="card" href="fylladia/pl-diagrammata-rois.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/pl-diagrammata-rois.jpg" alt="Πρώτη σελίδα: Διαγράμματα ροής">
+    <div class="name">📄 Διαγράμματα ροής</div>
+    <div class="year">Πληροφορική ΣΤ΄ · 3 σελίδες</div>
+    <div class="desc">Πώς σκέφτεται βήμα-βήμα ένα ρομπότ: σχεδιάζουμε τη σκέψη πριν δώσουμε εντολές — το R2 ακολουθεί τη γραμμή. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/gl-a-dimotikou.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/gl-a-dimotikou.jpg" alt="Πρώτη σελίδα: Γλώσσα: Στο σχολείο μαθαίνω και παίζω">
+    <div class="name">📄 Γλώσσα: Στο σχολείο μαθαίνω και παίζω</div>
+    <div class="year">Γλώσσα Α΄ · 2 σελίδες</div>
+    <div class="desc">Κόβω τις συλλαβές, ενώνω την εικόνα με τη λέξη, συμπληρώνω την ιστορία. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/gl-2-zoa-fyta.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/gl-2-zoa-fyta.jpg" alt="Πρώτη σελίδα: Γλώσσα 2: Ζώα και φυτά">
+    <div class="name">📄 Γλώσσα 2: Ζώα και φυτά</div>
+    <div class="year">Γλώσσα Α΄–Β΄</div>
+    <div class="desc">Γράφω τη λέξη της εικόνας, συμπληρώνω το γράμμα που λείπει και άλλες ασκήσεις. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/gl-3-metafores.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/gl-3-metafores.jpg" alt="Πρώτη σελίδα: Γλώσσα 3: Μέσα μεταφοράς">
+    <div class="name">📄 Γλώσσα 3: Μέσα μεταφοράς</div>
+    <div class="year">Γλώσσα Α΄–Β΄</div>
+    <div class="desc">Γράφω τη λέξη της εικόνας, συμπληρώνω το γράμμα που λείπει και άλλες ασκήσεις. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/gl-4-zoa.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/gl-4-zoa.jpg" alt="Πρώτη σελίδα: Γλώσσα 4: Τα ζώα">
+    <div class="name">📄 Γλώσσα 4: Τα ζώα</div>
+    <div class="year">Γλώσσα Α΄–Β΄</div>
+    <div class="desc">Γράφω τη λέξη της εικόνας, συμπληρώνω το γράμμα που λείπει και άλλες ασκήσεις. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-1-mythologia.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-1-mythologia.jpg" alt="Πρώτη σελίδα: Ελληνική Μυθολογία">
+    <div class="name">📄 Ελληνική Μυθολογία</div>
+    <div class="year">Γλώσσα και Μαθηματικά · 2 σελίδες</div>
+    <div class="desc">Γράφω, μετράω, ζωγραφίζω: Μινώταυρος, Μέδουσα, Κύκλωπας, Πήγασος, Ερμής. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-pollaplasiasmos-diairesi.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-pollaplasiasmos-diairesi.jpg" alt="Πρώτη σελίδα: Πολλαπλασιασμός και διαίρεση">
+    <div class="name">📄 Πολλαπλασιασμός και διαίρεση</div>
+    <div class="year">Μαθηματικά · 2 σελίδες</div>
+    <div class="desc">Μετράω ομάδες — κάθε ζώο κρύβει έναν αριθμό — και μοιράζω εξίσου τις πίτσες. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-2-prosthesi.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-2-prosthesi.jpg" alt="Πρώτη σελίδα: Πρόσθεση 2">
+    <div class="name">📄 Πρόσθεση 2</div>
+    <div class="year">Μαθηματικά Α΄–Β΄ · ως το 10</div>
+    <div class="desc">Μετράω τα σχήματα και προσθέτω. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-2-afairesi.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-2-afairesi.jpg" alt="Πρώτη σελίδα: Αφαίρεση 2">
+    <div class="name">📄 Αφαίρεση 2</div>
+    <div class="year">Μαθηματικά Α΄–Β΄ · ως το 10</div>
+    <div class="desc">Σβήνω και μετράω όσα μένουν. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-2-pollaplasiasmos.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-2-pollaplasiasmos.jpg" alt="Πρώτη σελίδα: Πολλαπλασιασμός 2">
+    <div class="name">📄 Πολλαπλασιασμός 2</div>
+    <div class="year">Μαθηματικά Α΄–Β΄ · ως το 10</div>
+    <div class="desc">Βλέπω τις ομάδες και μετράω. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-3-praxeis.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-3-praxeis.jpg" alt="Πρώτη σελίδα: Μικτές πράξεις 3">
+    <div class="name">📄 Μικτές πράξεις 3</div>
+    <div class="year">Μαθηματικά Α΄–Β΄ · ως το 20</div>
+    <div class="desc">Πρόσθεση, αφαίρεση και πολλαπλασιασμός στο ίδιο φύλλο. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-4-prosthesi.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-4-prosthesi.jpg" alt="Πρώτη σελίδα: Πρόσθεση 4">
+    <div class="name">📄 Πρόσθεση 4</div>
+    <div class="year">Μαθηματικά Α΄–Β΄ · ως το 10</div>
+    <div class="desc">Μετράω τα σχήματα και προσθέτω — με φράουλες, βατράχια, μπαλόνια. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-4-afairesi.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-4-afairesi.jpg" alt="Πρώτη σελίδα: Αφαίρεση 4">
+    <div class="name">📄 Αφαίρεση 4</div>
+    <div class="year">Μαθηματικά Α΄–Β΄ · ως το 10</div>
+    <div class="desc">Σβήνω και μετράω όσα μένουν. Φύλλο για εκτύπωση (PDF).</div>
+  </a>
+  <a class="card" href="fylladia/ma-4-pollaplasiasmos.pdf" target="_blank" rel="noopener noreferrer">
+    <img class="thumb page" src="thumbs/fylladia/ma-4-pollaplasiasmos.jpg" alt="Πρώτη σελίδα: Πολλαπλασιασμός 4">
+    <div class="name">📄 Πολλαπλασιασμός 4</div>
+    <div class="year">Μαθηματικά Α΄–Β΄ · ως το 10</div>
+    <div class="desc">Βλέπω τις ομάδες και μετράω. Φύλλο για εκτύπωση (PDF).</div>
   </a>
 </div>
 <h2 class="category">💾 Προγράμματα υπολογιστή</h2>
@@ -845,6 +979,169 @@
     </div>
   </div>
 </div>
+<h2 class="category">🧸 Τα Πρώτα μου Παιχνίδια · Α΄–Γ΄ τάξη</h2>
+<div class="grid">
+  <a class="card" href="abc.html#count">
+    <div class="header">
+      <div class="emoji">🍎</div>
+      <div>
+        <div class="name">Πόσα είναι;</div>
+        <div class="year">Α΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Μέτρα τα πράγματα από 1 ως 10 — η φωνή μετράει μαζί σου.</div>
+  </a>
+  <a class="card" href="abc.html#first">
+    <div class="header">
+      <div class="emoji">🐱</div>
+      <div>
+        <div class="name">Πρώτο γράμμα</div>
+        <div class="year">Α΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Με ποιο γράμμα αρχίζει η λέξη της εικόνας;</div>
+  </a>
+  <a class="card" href="abc.html#word">
+    <div class="header">
+      <div class="emoji">🔤</div>
+      <div>
+        <div class="name">Βρες τη λέξη</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Ποια λέξη ταιριάζει στην εικόνα;</div>
+  </a>
+  <a class="card" href="abc.html#pair">
+    <div class="header">
+      <div class="emoji">🔠</div>
+      <div>
+        <div class="name">Βρες το γράμμα</div>
+        <div class="year">Α΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Κεφαλαίο και μικρό: Α ↔ α.</div>
+  </a>
+  <a class="card" href="abc.html#add">
+    <div class="header">
+      <div class="emoji">🐥</div>
+      <div>
+        <div class="name">Πρόσθεση</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Μέχρι το 10, με εικόνες.</div>
+  </a>
+  <a class="card" href="abc.html#sub">
+    <div class="header">
+      <div class="emoji">🎈</div>
+      <div>
+        <div class="name">Αφαίρεση</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Μέχρι το 10, με εικόνες.</div>
+  </a>
+  <a class="card" href="abc.html#clock">
+    <div class="header">
+      <div class="emoji">🕒</div>
+      <div>
+        <div class="name">Τι ώρα είναι;</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Ακριβώς και μισή.</div>
+  </a>
+  <a class="card" href="abc.html#clock5">
+    <div class="header">
+      <div class="emoji">🕓</div>
+      <div>
+        <div class="name">Τι ώρα είναι; — δύσκολο</div>
+        <div class="year">Β΄–Γ΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Και τέταρτο, παρά είκοσι… κάθε 5 λεπτά.</div>
+  </a>
+  <a class="card" href="abc.html#copy">
+    <div class="header">
+      <div class="emoji">⌨️</div>
+      <div>
+        <div class="name">Γράψε τη λέξη</div>
+        <div class="year">Τυφλό σύστημα</div>
+      </div>
+    </div>
+    <div class="desc">Κοίτα την οθόνη, όχι τα πλήκτρα: κάθε χρώμα είναι ένα δάχτυλο.</div>
+  </a>
+  <a class="card" href="abc.html#hard">
+    <div class="header">
+      <div class="emoji">🚫</div>
+      <div>
+        <div class="name">Γράψε τη λέξη — δύσκολο</div>
+        <div class="year">Τυφλό σύστημα</div>
+      </div>
+    </div>
+    <div class="desc">Το πληκτρολόγιο της οθόνης δείχνει το πλήκτρο, αλλά δεν πατιέται.</div>
+  </a>
+  <a class="card" href="abc.html#free">
+    <div class="header">
+      <div class="emoji">📝</div>
+      <div>
+        <div class="name">Κειμενογράφος</div>
+        <div class="year">Επίπεδα · ταχύτητα</div>
+      </div>
+    </div>
+    <div class="desc">Κείμενα που κυλούν σαν τηλεπρομπτερ, από μία σειρά πλήκτρων ως ολόκληρα κείμενα. Αποθηκεύεις και συνεχίζεις.</div>
+  </a>
+  <a class="card" href="falling.html">
+    <div class="header">
+      <div class="emoji">🌧️</div>
+      <div>
+        <div class="name">Βροχή από Γράμματα</div>
+        <div class="year">1 ή 2 παίκτες</div>
+      </div>
+    </div>
+    <div class="desc">Πιάσε τα σωστά γράμματα, λέξεις ή πράξεις + − × ÷ πριν φτάσουν στο γρασίδι.</div>
+  </a>
+  <a class="card" href="lexeis.html">
+    <div class="header">
+      <div class="emoji">✂️</div>
+      <div>
+        <div class="name">Παίζω με τις Λέξεις</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Συλλαβές · Ανακατεμένα · Ποια λείπει; · Τυφλοπόντικας.</div>
+  </a>
+  <a class="card" href="typing.html">
+    <div class="header">
+      <div class="emoji">🏃</div>
+      <div>
+        <div class="name">Γράψε και Τρέξε</div>
+        <div class="year">1 ή 2 παίκτες</div>
+      </div>
+    </div>
+    <div class="desc">Γράψε τη λέξη: ο ήρωας και τα τέρατα ή αγώνας αυτοκινήτων.</div>
+  </a>
+  <a class="card" href="mnimi.html">
+    <div class="header">
+      <div class="emoji">🃏</div>
+      <div>
+        <div class="name">Παιχνίδι Μνήμης</div>
+        <div class="year">Επίπεδα · ομάδες</div>
+      </div>
+    </div>
+    <div class="desc">Βρες τα ζευγάρια: εικόνες, λέξεις, γράμματα, πράξεις.</div>
+  </a>
+  <a class="card" href="diafores.html">
+    <div class="header">
+      <div class="emoji">🔍</div>
+      <div>
+        <div class="name">Βρες τις Διαφορές</div>
+        <div class="year">Επίπεδα</div>
+      </div>
+    </div>
+    <div class="desc">Δύο εικόνες που μοιάζουν — τι άλλαξε; Μέτρα κιόλας!</div>
+  </a>
+</div>
 <h2 class="category">🧰 Εργαλεία</h2>
 <div class="grid">
   <a class="card" href="klirotida.html">
@@ -876,26 +1173,53 @@ const cats = [...document.querySelectorAll('h2.category')].map(h => {
   return { h, grid: g, extra };
 });
 const nav = document.getElementById('catnav'), back = document.getElementById('back');
-function show(sel) {
-  cats.forEach(c => { const on = c === sel; [c.h, c.grid, ...c.extra].forEach(e => e.classList.toggle('off', !on)); });
+// κατηγορία με ενότητες (.grid.subs): πρώτα κάρτες για τις ενότητες (Δ1, Δ2…), μετά μόνο η ενότητα που διάλεξες.
+// Οι υπόλοιπες κρύβονται με .off (όχι display:none), για να μένει η αρίθμηση «Δ2 Ι».
+cats.forEach(c => {
+  if (!c.grid.classList.contains('subs')) return;
+  c.secs = [];
+  for (const el of c.grid.children) { if (el.classList.contains('subcat')) c.secs.push([]); c.secs[c.secs.length - 1].push(el); }
+  c.subnav = document.createElement('div'); c.subnav.className = 'catnav off'; c.h.after(c.subnav);
+});
+function show(sel, sec) {
+  cats.forEach(c => {
+    const on = c === sel, menu = on && c.secs && sec === undefined;
+    [c.h, ...c.extra].forEach(e => e.classList.toggle('off', !on));
+    c.grid.classList.toggle('off', !on || menu);
+    if (c.subnav) c.subnav.classList.toggle('off', !menu);
+    if (c.secs) c.secs.forEach((s, k) => s.forEach(e => e.classList.toggle('off', on && !menu && k !== sec)));
+  });
   nav.classList.toggle('off', !!sel);
   back.classList.toggle('off', !sel);
-  document.querySelector('.subtitle').textContent = sel ? 'Διάλεξε παιχνίδι' : 'Διάλεξε κατηγορία';
+  back.textContent = sel && sel.secs && sec !== undefined ? `⬅ Πίσω στο ${sel.letter}` : '⬅ Πίσω στις κατηγορίες';
+  document.querySelector('.subtitle').textContent = !sel ? 'Διάλεξε κατηγορία' : sel.secs && sec === undefined ? 'Διάλεξε ενότητα' : 'Διάλεξε παιχνίδι';
   scrollTo(0, 0);
 }
 // κάθε κατηγορία έχει δικό της σύνδεσμο (#programs, #b …) ώστε να ανοίγει κατευθείαν από QR
-const SLUG = ['mathima', 'syndesmoi', 'diaskedasi', 'parousiaseis', 'programmata', 'ergaleia'];
+const SLUG = ['mathima', 'syndesmoi', 'diaskedasi', 'parousiaseis', 'programmata', 'prota', 'ergaleia'];
 cats.forEach((c, i) => {
   c.slug = SLUG[i] || 'k' + (i + 1);
   const [, emoji, label] = c.h.textContent.match(/^(\S+)\s+([\s\S]*)$/);
   const b = document.createElement('button');
   b.className = 'catcard';
-  b.innerHTML = `<div class="emoji">${emoji}</div><div class="name">${'ΑΒΓΔΕΖΗΘ'[i]}. ${label}</div><div class="count">${c.grid.children.length} ${c.grid.children.length === 1 ? 'κάρτα' : 'κάρτες'}</div>`;
+  b.innerHTML = `<div class="emoji">${emoji}</div><div class="name">${'ΑΒΓΔΕΖΗΘΙΚΛΜ'[i]}. ${label}</div><div class="count">${c.grid.querySelectorAll('.card').length} ${c.grid.querySelectorAll('.card').length === 1 ? 'κάρτα' : 'κάρτες'}</div>`;
   b.onclick = () => { location.hash = c.slug; };
   nav.insertBefore(b, nav.querySelector('a.catcard'));
+  c.letter = 'ΑΒΓΔΕΖΗΘΙΚΛΜ'[i];
+  (c.secs || []).forEach((s, k) => {  // κάρτα ενότητας: Δ1. Παρουσιάσεις · 4 κάρτες — σύνδεσμος #parousiaseis/1
+    const [, em, lbl] = s[0].textContent.match(/^(\S+)\s+([\s\S]*)$/), n = s.length - 1;
+    const sb = document.createElement('button');
+    sb.className = 'catcard';
+    sb.innerHTML = `<div class="emoji">${em}</div><div class="name">${c.letter}${k + 1}. ${lbl}</div><div class="count">${n} ${n === 1 ? 'κάρτα' : 'κάρτες'}</div>`;
+    sb.onclick = () => { location.hash = c.slug + '/' + (k + 1); };
+    c.subnav.appendChild(sb);
+  });
 });
-back.onclick = () => { location.hash = ''; };
-const fromHash = () => show(cats.find(c => c.slug === location.hash.replace(/^#/, '')) || null);
+back.onclick = () => { const [slug, k] = location.hash.slice(1).split('/'); location.hash = k ? slug : ''; };
+function fromHash() {
+  const [slug, k] = location.hash.replace(/^#/, '').split('/'), c = cats.find(x => x.slug === slug) || null;
+  show(c, c && c.secs && k && c.secs[k - 1] ? k - 1 : undefined);
+}
 addEventListener('hashchange', fromHash);
 fromHash();
 </script>

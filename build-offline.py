@@ -102,14 +102,16 @@ PLAYER = '''<div id="player" hidden><button id="homeBtn" title="Αρχική">�
 // a new iframe per page: reusing one would add every page to the back history
 var player=document.getElementById('player'),frame=null;
 function close(){if(frame)frame.remove();frame=null;player.hidden=true;document.body.style.overflow='';}
-function open(name){
+function open(link){
+  var name=link.split('#')[0],hash=link.slice(name.length);  // abc.html#count: the page gets the #hash as window.START_HASH
   // not history.back(): a game's own #hash steps sit in the history too
   if(name in HOME){close();history.replaceState(null,'');return;}
   var el=document.getElementById('page:'+name);
   if(!el){alert('Περίμενε λίγο να φορτώσει η σελίδα και ξαναπάτα.');return;}
   if(frame)frame.remove();
   frame=document.createElement('iframe');frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;
-  frame.srcdoc=el.textContent.replace(/\\ue000/g,'<');
+  var doc=el.textContent.replace(/\\ue000/g,'<');
+  frame.srcdoc=hash?doc.replace(/<head>/i,'<head><script>window.START_HASH='+JSON.stringify(hash)+'<\\/script>'):doc;
   frame.onload=function(){this.focus();};
   player.prepend(frame);player.hidden=false;document.body.style.overflow='hidden';
   if(history.state&&history.state.game)history.replaceState({game:name},'');else history.pushState({game:name},'');
@@ -119,7 +121,7 @@ document.getElementById('homeBtn').onclick=function(){open('index.html');};
 window.addEventListener('popstate',function(){if(!(history.state&&history.state.game))close();});
 window.addEventListener('message',function(e){if(frame&&e.source===frame.contentWindow&&e.data&&e.data.open)open(e.data.open);});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
-  var h=a.getAttribute('href');if(/^[^#:]+\\.html?(#|$)/.test(h)){e.preventDefault();open(h.split('#')[0]);}});
+  var h=a.getAttribute('href');if(/^[^#:]+\\.html?(#|$)/.test(h)){e.preventDefault();open(h);}});
 })();
 </script>
 '''
