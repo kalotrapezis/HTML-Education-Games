@@ -246,7 +246,7 @@ $('grades').onclick = e => {
   let left = grades.length;
   grades.forEach(g => loadGrade(g, () => {
     if (--left) return;
-    avail = M.subjects.filter(s => questionsOf(s.id).length >= 10).map(s => s.id);
+    avail = M.subjects.filter(s => s.id !== 'giortes' && questionsOf(s.id).length >= 10)  // οι γιορτές δεν ταιριάζουν σε χρώμα.map(s => s.id);
     autoGroups(); renderSubjects();
   }));
 };
