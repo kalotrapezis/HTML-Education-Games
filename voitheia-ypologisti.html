@@ -4,7 +4,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Βοήθεια: αντιγραφή, εικόνες, νέο αρχείο</title>
+<title>Βοήθεια: νέο αρχείο, αντιγραφή, εικόνες</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', Tahoma, sans-serif; color: #fff; min-height: 100vh; padding: 60px 16px 40px;
@@ -43,17 +43,165 @@
   .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .app { background: rgba(255,255,255,.08); border-radius: 14px; padding: 12px 14px; font-size: 17px; line-height: 1.6; }
   .app b { font-size: 19px; color: #ffd23f; }
+
+  /* ψεύτικος browser και επιφάνεια εργασίας για εξάσκηση */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  .pills span { background: #fff; color: #1e3c72; border-radius: 20px; padding: 3px 14px; font-weight: bold; font-size: 17px; }
+  .br { background: #dee1e6; border-radius: 12px; overflow: hidden; color: #222; box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+  .tabs { display: flex; align-items: flex-end; gap: 2px; padding: 8px 8px 0; background: #dee1e6; position: relative; }
+  .tab { background: #c9ccd1; border-radius: 10px 10px 0 0; padding: 7px 14px; font-size: 15px; cursor: pointer; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; }
+  .tab.on { background: #fff; font-weight: bold; }
+  .tab.plus { background: transparent; font-size: 20px; padding: 2px 12px; }
+  .tabs.glow { animation: tglow 1s ease-in-out infinite alternate; }
+  @keyframes tglow { to { box-shadow: inset 0 0 0 4px #ff9500, 0 0 18px #ff9500; } }
+  .addr { background: #fff; display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-bottom: 1px solid #ddd; font-size: 15px; }
+  .addr .u { flex: 1; background: #f1f3f4; border-radius: 16px; padding: 4px 14px; color: #444; }
+  .page { background: #fff; min-height: 170px; padding: 14px 18px; font-size: 16px; line-height: 1.5; }
+  .page h4 { font-size: 20px; margin-bottom: 6px; }
+  .res { margin: 8px 0; }
+  .res a { color: #1a0dab; font-size: 18px; text-decoration: underline; cursor: pointer; }
+  .res a.hl { background: #fff59d; outline: 3px solid #ff9500; border-radius: 4px; }
+  .res small { color: #0b6e2a; display: block; } .res.ad small { color: #555; }
+  .task { font-size: 19px; font-weight: bold; margin: 10px 0 6px; min-height: 28px; }
+  .arrow { display: inline-block; margin-bottom: 4px; color: #ffd23f; font-weight: bold; font-size: 18px; white-space: nowrap; animation: bob .6s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes bob { to { transform: translateY(-6px); } }
+  .desk { position: relative; width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #0b6e99, #3a2a7a); border-radius: 12px; overflow: hidden; touch-action: none; }
+  .desk .taskbar { z-index: 9999; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: rgba(0,0,0,.6); display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 15px; }
+  .win { position: absolute; background: #fff; color: #222; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.5); overflow: hidden; display: flex; flex-direction: column;
+    transition: left .25s, top .25s, width .25s, height .25s; }
+  .win.drag { transition: none; opacity: .92; }
+  .win .bar { background: #3c4043; color: #fff; padding: 5px 10px; font-size: 14px; cursor: grab; user-select: none; display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win.doc .bar { background: #2b579a; }
+  .win.act .bar { box-shadow: inset 0 -3px 0 #ffd23f; }
+  .win .in { flex: 1; padding: 8px 10px; font-size: 13px; overflow: hidden; }
+  .lines i { display: block; height: 7px; background: #ccc; border-radius: 4px; margin: 7px 0; }
+  .ghost { position: absolute; top: 0; bottom: 9%; width: 50%; background: rgba(255,255,255,.25); border: 3px solid #fff; border-radius: 8px; display: none; pointer-events: none; }
+  .simbtns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .simbtns button { font: inherit; font-size: 17px; font-weight: bold; padding: 6px 14px; border: 0; border-radius: 10px; background: #ffb347; color: #1e3c72; box-shadow: 0 3px 0 #c47f1c; cursor: pointer; }
 </style>
 <script src="emoji.js"></script>
 </head>
 <body>
 <div class="back"><a href="index.html#parousiaseis/2">← Πίσω</a></div>
 <h1>🧭 Βοήθεια στον υπολογιστή</h1>
-<div class="sub">Ό,τι χρειάζεσαι για την έρευνά σου: να αντιγράφεις από το διαδίκτυο, να αποθηκεύεις εικόνες, να τις βάζεις στο κείμενό σου και να ανοίγεις νέο αρχείο.</div>
-<nav><a href="#copy">📋 Αντιγραφή</a><a href="#save">🖼️ Αποθήκευση εικόνας</a><a href="#insert">📥 Εικόνα στο κείμενο</a><a href="#new">📝 Νέο αρχείο</a></nav>
+<div class="sub">Ό,τι χρειάζεσαι για την έρευνά σου: να ανοίγεις νέο αρχείο και το διαδίκτυο, να τα βάζεις δίπλα-δίπλα, να αντιγράφεις από το διαδίκτυο, να αποθηκεύεις εικόνες και να τις βάζεις στο κείμενό σου.</div>
+<nav><a href="#new">📝 Νέο αρχείο</a><a href="#web">🌐 Διαδίκτυο</a><a href="#side">🪟 Δίπλα-δίπλα &amp; καρτέλες</a><a href="#copy">📋 Αντιγραφή</a><a href="#save">🖼️ Αποθήκευση εικόνας</a><a href="#insert">📥 Εικόνα στο κείμενο</a></nav>
+
+<section id="new">
+  <h2>📝 1. Ανοίγω νέο αρχείο κειμένου</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>🔍 Τι ψάχνω στον υπολογιστή</h3>
+      <ol>
+        <li>Πατάω το πλήκτρο <kbd>⊞ Win</kbd> (ή την <b>Έναρξη</b> κάτω αριστερά).</li>
+        <li>Γράφω ένα από αυτά:
+          <ul><li><b>ONLYOFFICE</b>: έχει κείμενο, λογιστικό φύλλο και παρουσίαση όλα μαζί,</li><li><b>Word</b>, αν υπάρχει Microsoft Office,</li><li><b>Writer</b> ή <b>LibreOffice</b>,</li><li><b>WordPad</b>,</li><li><b>Σημειωματάριο</b>: μόνο γράμματα, χωρίς εικόνες.</li></ul></li>
+        <li>Πατάω <kbd>Enter</kbd> ή κάνω κλικ στο εικονίδιο.</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h3>📄 Νέο, κενό έγγραφο</h3>
+      <ul>
+        <li><b>ONLYOFFICE:</b> στην αρχική του σελίδα, στο «Δημιουργία νέου», διαλέγω <span class="b">«Έγγραφο»</span>.</li>
+        <li><b>Word:</b> διαλέγω <span class="b">«Κενό έγγραφο»</span>.</li>
+        <li><b>Writer:</b> ανοίγει έτοιμο. Αν όχι: Αρχείο → Δημιουργία → Έγγραφο κειμένου.</li>
+        <li>Μέσα σε όποιο πρόγραμμα είμαι: <kbd>Ctrl</kbd>+<kbd>N</kbd> = νέο αρχείο.</li>
+      </ul>
+      <h3>💾 Μην το χάσω!</h3>
+      <ul>
+        <li><kbd>Ctrl</kbd>+<kbd>S</kbd> → γράφω όνομα → φάκελος <span class="b">«Έγγραφα»</span> → «Αποθήκευση».</li>
+        <li>Αποθηκεύω συχνά, όχι μόνο στο τέλος.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip">💡 <b>Δεν υπάρχει πρόγραμμα γραφείου στον υπολογιστή;</b> Κατέβασε δωρεάν το <b>ONLYOFFICE</b> από τη
+    <a href="https://www.onlyoffice.com/download-desktop.aspx" target="_blank" rel="noopener noreferrer" style="color:#ffd23f">σελίδα λήψης του (onlyoffice.com/download-desktop)</a>:
+    διάλεξε «Desktop Editors» για Windows και τρέξε το αρχείο. Ρώτα πρώτα δάσκαλο ή γονιό.</div>
+</section>
+
+<section id="web">
+  <h2>🌐 2. Ανοίγω το διαδίκτυο και ψάχνω</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Βήμα-βήμα</h3>
+      <ol>
+        <li>Ανοίγω ένα πρόγραμμα περιήγησης (browser):
+          <div class="pills"><span>🦊 Firefox</span><span>Chrome</span><span>🦁 Brave</span><span>Edge</span><span>🧭 Safari</span></div>
+          Τα βρίσκω στην επιφάνεια εργασίας ή γράφοντας το όνομα στην Έναρξη <kbd>⊞ Win</kbd>.</li>
+        <li>Πάνω-πάνω, στη <span class="b">γραμμή διευθύνσεων</span>, γράφω <b>google.gr</b> ή <b>duckduckgo.com</b> 🦆 και <kbd>Enter</kbd>.</li>
+        <li>Στο κουτί της αναζήτησης γράφω τις <span class="b">λέξεις κλειδιά</span> (όχι ολόκληρη πρόταση!) και <kbd>Enter</kbd>.</li>
+        <li>Διαβάζω τα αποτελέσματα και πατάω τον <span class="b">μπλε τίτλο</span> που ταιριάζει.</li>
+        <li>Για να γυρίσω στα αποτελέσματα: <b>←</b> πάνω αριστερά (ή <kbd>Alt</kbd>+<kbd>←</kbd>).</li>
+      </ol>
+      <div class="tip">⚠️ Όσα γράφουν <b>«Χορηγούμενο»</b> είναι διαφημίσεις — τα προσπερνάω.</div>
+    </div>
+    <div class="col">
+      <h3>✋ Δοκίμασε: ποιο θα πατήσεις;</h3>
+      <div class="br">
+        <div class="addr">← → ⟳ <span class="u">duckduckgo.com/?q=Marie Curie ραδιενέργεια</span></div>
+        <div class="page" id="serp">
+          <div class="res ad"><small>Χορηγούμενο · shop.example</small><a data-r="ad">Αγόρασε βιβλία επιστήμης με έκπτωση!</a></div>
+          <div class="res"><small>el.wikipedia.org › wiki › Μαρί_Κιουρί</small><a data-r="ok">Μαρί Κιουρί — Βικιπαίδεια</a></div>
+          <div class="res"><small>video.example › clip</small><a data-r="no">10 αστεία βίντεο με γάτες</a></div>
+        </div>
+      </div>
+      <div class="ok" id="serpOk"></div>
+    </div>
+  </div>
+</section>
+
+<section id="side">
+  <h2>🪟 3. Καρτέλες και δίπλα-δίπλα</h2>
+  <div class="tip">👀 <b>Πάνω-πάνω στον browser υπάρχουν οι καρτέλες!</b> Κάθε καρτέλα είναι μια άλλη σελίδα, ανοιχτή μαζί με τις άλλες. Αυτή η βοήθεια μπορεί να μένει στη δική της καρτέλα, ενώ ψάχνεις σε άλλη.</div>
+  <div class="cols" style="margin-top:12px">
+    <div class="col">
+      <h3>🗂️ Οι καρτέλες</h3>
+      <div class="keys">
+        <span>κλικ στην καρτέλα</span><span>πάω σε αυτή τη σελίδα</span>
+        <span><kbd>Ctrl</kbd>+<kbd>T</kbd> ή <b>+</b></span><span><b>νέα</b> καρτέλα</span>
+        <span><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span><span>πάω στην <b>επόμενη</b> καρτέλα</span>
+        <span><kbd>Ctrl</kbd>+κλικ</span><span>ανοίγω τον σύνδεσμο σε νέα καρτέλα</span>
+        <span><kbd>Ctrl</kbd>+<kbd>W</kbd></span><span><b>κλείνει</b> την καρτέλα — προσοχή!</span>
+      </div>
+    </div>
+    <div class="col">
+      <h3>✋ Βοηθός δοκιμής: βρες την καρτέλα</h3>
+      <div class="task" id="tabTask"></div>
+      <div class="arrow">👇 Οι καρτέλες σου είναι εδώ, πάνω-πάνω!</div>
+      <div class="br">
+        <div class="tabs glow" id="tabs"></div>
+        <div class="addr">← → ⟳ <span class="u" id="tabUrl"></span></div>
+        <div class="page" id="tabPage"></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:16px">🪟 Το διαδίκτυο και το έγγραφό μου, δίπλα-δίπλα</h3>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li><b>Με το πληκτρολόγιο:</b> κλικ στον browser και <kbd>⊞ Win</kbd>+<kbd>←</kbd> → πάει αριστερά. Κλικ στο έγγραφο και <kbd>⊞ Win</kbd>+<kbd>→</kbd> → πάει δεξιά.</li>
+        <li><b>Με το ποντίκι:</b> πιάνω το παράθυρο από την <span class="b">πάνω μπάρα</span> και το σέρνω μέχρι την <span class="b">άκρη της οθόνης</span>: μόλις φανεί το διάφανο πλαίσιο, το αφήνω.</li>
+        <li>Τα Windows μού δείχνουν τα άλλα παράθυρα: πατάω αυτό που θέλω για την άλλη μισή οθόνη.</li>
+      </ul>
+      <div class="tip">Έτσι <b>διαβάζω αριστερά και γράφω δεξιά</b>, χωρίς να ανοιγοκλείνω παράθυρα. Δουλεύει και στα Windows 7.</div>
+    </div>
+    <div class="col">
+      <h3>✋ Βοηθός δοκιμής: σύρε τα παράθυρα</h3>
+      <div class="task" id="sideTask">Σύρε τον 🌐 browser από την πάνω μπάρα στην <b>αριστερή άκρη</b>.</div>
+      <div class="desk" id="desk">
+        <div class="ghost" id="ghost"></div>
+        <div class="win doc" id="wDoc" style="left:8%;top:6%;width:70%;height:76%"><div class="bar">📝 Η έρευνά μου — Έγγραφο<span>— ▢ ✕</span></div><div class="in"><b>Marie Curie</b><div class="lines"><i style="width:90%"></i><i style="width:75%"></i><i style="width:85%"></i><i style="width:40%"></i></div></div></div>
+        <div class="win web act" id="wWeb" style="left:22%;top:12%;width:70%;height:76%"><div class="bar">🌐 Μαρί Κιουρί — Βικιπαίδεια<span>— ▢ ✕</span></div><div class="in"><b style="color:#1a0dab">Μαρί Κιουρί</b><div class="lines"><i style="width:95%"></i><i style="width:80%"></i><i style="width:88%"></i><i style="width:60%"></i></div></div></div>
+        <div class="taskbar">⊞ <span>🌐</span><span>📝</span></div>
+      </div>
+      <div class="simbtns"><button id="kL">⊞ Win + ←</button><button id="kR">⊞ Win + →</button><button id="kReset">↺ Από την αρχή</button></div>
+    </div>
+  </div>
+</section>
 
 <section id="copy">
-  <h2>📋 1. Αντιγραφή και επικόλληση</h2>
+  <h2>📋 4. Αντιγραφή και επικόλληση</h2>
   <div class="cols">
     <div class="col">
       <h3>🖱️ Με το ποντίκι</h3>
@@ -88,7 +236,7 @@
 </section>
 
 <section id="save">
-  <h2>🖼️ 2. Αποθήκευση εικόνας από το διαδίκτυο</h2>
+  <h2>🖼️ 5. Αποθήκευση εικόνας από το διαδίκτυο</h2>
   <div class="cols">
     <div class="col">
       <h3>Βήμα-βήμα</h3>
@@ -120,45 +268,19 @@
 </section>
 
 <section id="insert">
-  <h2>📥 3. Βάζω εικόνα στο κείμενό μου</h2>
+  <h2>📥 6. Βάζω εικόνα στο κείμενό μου</h2>
   <div class="apps">
     <div class="app"><b>📘 Word</b><br>Μενού <span class="path"><span>Εισαγωγή</span>›<span>Εικόνες</span>›<span>Αυτή η συσκευή…</span></span><br>
       Βρίσκω την εικόνα (π.χ. στις «Λήψεις») → <b>«Εισαγωγή»</b>.<br><small>Παλιό Word: Εισαγωγή → Εικόνα.</small></div>
     <div class="app"><b>📄 LibreOffice Writer</b><br>Μενού <span class="path"><span>Εισαγωγή</span>›<span>Εικόνα…</span></span><br>
+      Βρίσκω την εικόνα → <b>«Άνοιγμα»</b>.</div>
+    <div class="app"><b>🟧 ONLYOFFICE</b><br>Καρτέλα <span class="path"><span>Εισαγωγή</span>›<span>Εικόνα</span>›<span>Εικόνα από αρχείο</span></span><br>
       Βρίσκω την εικόνα → <b>«Άνοιγμα»</b>.</div>
     <div class="app"><b>🟦 Google Docs</b><br>Μενού <span class="path"><span>Εισαγωγή</span>›<span>Εικόνα</span>›<span>Μεταφόρτωση από υπολογιστή</span></span></div>
     <div class="app"><b>✨ Παντού</b><br>Αν την <b>αντέγραψα</b>: κλικ στο κείμενο και <kbd>Ctrl</kbd>+<kbd>V</kbd>.<br>Ή τη <b>σέρνω</b> από τον φάκελο μέσα στη σελίδα.</div>
   </div>
   <div class="tip">📐 <b>Μεγάλη ή μικρή;</b> Κάνω κλικ πάνω στην εικόνα και τραβάω ένα από τα <b>κυκλάκια στις γωνίες</b>. Από τη γωνία, για να μη «στραβώσει».<br>
     🧩 <b>Να μη μετακινεί τα γράμματα:</b> δεξί κλικ στην εικόνα → «Αναδίπλωση κειμένου» → «Τετράγωνο».</div>
-</section>
-
-<section id="new">
-  <h2>📝 4. Ανοίγω νέο αρχείο κειμένου</h2>
-  <div class="cols">
-    <div class="col">
-      <h3>🔍 Τι ψάχνω στον υπολογιστή</h3>
-      <ol>
-        <li>Πατάω το πλήκτρο <kbd>⊞ Win</kbd> (ή την <b>Έναρξη</b> κάτω αριστερά).</li>
-        <li>Γράφω ένα από αυτά:
-          <ul><li><b>Word</b>, αν υπάρχει Microsoft Office,</li><li><b>Writer</b> ή <b>LibreOffice</b>,</li><li><b>WordPad</b>,</li><li><b>Σημειωματάριο</b>: μόνο γράμματα, χωρίς εικόνες.</li></ul></li>
-        <li>Πατάω <kbd>Enter</kbd> ή κάνω κλικ στο εικονίδιο.</li>
-      </ol>
-    </div>
-    <div class="col">
-      <h3>📄 Νέο, κενό έγγραφο</h3>
-      <ul>
-        <li><b>Word:</b> διαλέγω <span class="b">«Κενό έγγραφο»</span>.</li>
-        <li><b>Writer:</b> ανοίγει έτοιμο. Αν όχι: Αρχείο → Δημιουργία → Έγγραφο κειμένου.</li>
-        <li>Μέσα σε όποιο πρόγραμμα είμαι: <kbd>Ctrl</kbd>+<kbd>N</kbd> = νέο αρχείο.</li>
-      </ul>
-      <h3>💾 Μην το χάσω!</h3>
-      <ul>
-        <li><kbd>Ctrl</kbd>+<kbd>S</kbd> → γράφω όνομα → φάκελος <span class="b">«Έγγραφα»</span> → «Αποθήκευση».</li>
-        <li>Αποθηκεύω συχνά, όχι μόνο στο τέλος.</li>
-      </ul>
-    </div>
-  </div>
 </section>
 
 <script>
@@ -177,6 +299,73 @@ dst.addEventListener('input', () => {
   const v = dst.value.trim();
   ok.textContent = v === src ? '🎉 Μπράβο! Την αντέγραψες και την επικόλλησες!' : v && src.startsWith(v) ? '👍 Σωστά ως εδώ — συνέχισε…' : v ? '🤔 Κάτι δεν ταιριάζει: σβήσε (Ctrl + Z) και ξαναδοκίμασε.' : '';
 });
+
+// ---- δοκιμή: ποιο αποτέλεσμα πατάω ----
+document.getElementById('serp').addEventListener('click', e => {
+  const a = e.target.closest('a[data-r]'); if (!a) return;
+  document.querySelectorAll('#serp a').forEach(x => x.classList.toggle('hl', x === a));
+  document.getElementById('serpOk').textContent = { ok: '🎉 Σωστά! Η Βικιπαίδεια ταιριάζει με αυτό που ψάχνουμε.',
+    ad: '🛑 Αυτό είναι «Χορηγούμενο» — διαφήμιση. Δοκίμασε άλλο!', no: '🤔 Ωραίες οι γάτες, αλλά δεν ψάχνουμε αυτό!' }[a.dataset.r];
+});
+
+// ---- βοηθός: καρτέλες ----
+const TABS = [
+  { t: '🧭 Βοήθεια στον υπολογιστή', u: 'Διαδραστικά › Βοήθεια', p: '<h4>🧭 Βοήθεια στον υπολογιστή</h4>Αυτή είναι η σελίδα με τη βοήθεια. Μένει εδώ, στη δική της καρτέλα!' },
+  { t: '🦆 DuckDuckGo', u: 'duckduckgo.com', p: '<h4>🦆 DuckDuckGo</h4>Εδώ γράφω τις λέξεις κλειδιά για να ψάξω.' },
+  { t: '📖 Μαρί Κιουρί — Βικιπαίδεια', u: 'el.wikipedia.org/wiki/Μαρί_Κιουρί', p: '<h4>📖 Μαρί Κιουρί</h4>Η Μαρί Κιουρί γεννήθηκε το 1867 στη Βαρσοβία της Πολωνίας…' },
+];
+const TASKS = [[2, 'Πάτα την καρτέλα με τη 📖 Βικιπαίδεια.'], [0, 'Γύρνα στην καρτέλα με τη 🧭 Βοήθεια.'], ['+', 'Άνοιξε μια νέα καρτέλα με το <b>+</b>.'], [1, 'Τώρα πήγαινε στο 🦆 DuckDuckGo.']];
+let tabs = TABS.slice(), cur = 0, step = 0;
+function drawTabs() {
+  const box = document.getElementById('tabs');
+  box.innerHTML = '';
+  tabs.forEach((x, i) => { const s = document.createElement('span'); s.className = 'tab' + (i === cur ? ' on' : ''); s.textContent = x.t; s.onclick = () => pickTab(i); box.appendChild(s); });
+  const plus = document.createElement('span'); plus.className = 'tab plus'; plus.textContent = '+'; plus.title = 'Νέα καρτέλα (Ctrl + T)'; plus.onclick = () => pickTab('+'); box.appendChild(plus);
+  document.getElementById('tabUrl').textContent = tabs[cur].u; document.getElementById('tabPage').innerHTML = tabs[cur].p;
+  document.getElementById('tabTask').innerHTML = step < TASKS.length ? `${step + 1}/${TASKS.length} · ${TASKS[step][1]}` : '🎉 Μπράβο! Ξέρεις τις καρτέλες: είναι πάντα πάνω-πάνω.';
+}
+function pickTab(i) {
+  const want = TASKS[step] && TASKS[step][0];
+  if (i === '+') { tabs.push({ t: '✨ Νέα καρτέλα', u: '', p: '<h4>✨ Νέα καρτέλα</h4>Εδώ γράφω μια διεύθυνση ή τις λέξεις που ψάχνω.' }); cur = tabs.length - 1; }
+  else cur = i;
+  const box = document.getElementById('tabs'); box.classList.remove('glow');
+  if (want === i) { step++; const a = document.querySelector('#side .arrow'); if (a) a.style.visibility = 'hidden'; }
+  drawTabs();
+}
+drawTabs();
+
+// ---- βοηθός: δίπλα-δίπλα (σύρσιμο στην άκρη ή Win + ←/→) ----
+const desk = document.getElementById('desk'), ghost = document.getElementById('ghost'), wins = [...desk.querySelectorAll('.win')];
+const START = wins.map(w => w.getAttribute('style'));
+let active = document.getElementById('wWeb');
+const place = (w, side) => { Object.assign(w.style, side === 'L' ? { left: '0%', top: '0%', width: '50%', height: '91%' } : { left: '50%', top: '0%', width: '50%', height: '91%' }); w.dataset.side = side; check(); };
+let z = 2;  // z-index κι όχι appendChild: η μετακίνηση στο DOM θα έκοβε το σύρσιμο
+function focusWin(w) { active = w; wins.forEach(x => x.classList.toggle('act', x === w)); w.style.zIndex = ++z; }
+function check() {
+  const web = document.getElementById('wWeb').dataset.side, doc = document.getElementById('wDoc').dataset.side, t = document.getElementById('sideTask');
+  if (web && doc && web !== doc) t.innerHTML = '🎉 Τέλεια! Διαβάζεις στο ένα μισό και γράφεις στο άλλο.';
+  else if (web) t.innerHTML = 'Ωραία! Τώρα σύρε το 📝 έγγραφο στη <b>δεξιά άκρη</b> (ή κλικ πάνω του και ⊞ Win + →).';
+  else if (doc) t.innerHTML = 'Ωραία! Τώρα σύρε τον 🌐 browser στην <b>αριστερή άκρη</b>.';
+}
+wins.forEach(w => {
+  w.addEventListener('pointerdown', () => focusWin(w));
+  const bar = w.querySelector('.bar');
+  bar.addEventListener('pointerdown', e => {
+    e.preventDefault(); bar.setPointerCapture(e.pointerId);
+    const d = desk.getBoundingClientRect(), r = w.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    w.classList.add('drag'); delete w.dataset.side; let side = null;
+    bar.onpointermove = m => {
+      w.style.left = (m.clientX - dx - d.left) / d.width * 100 + '%'; w.style.top = Math.max(0, (m.clientY - dy - d.top) / d.height * 100) + '%';
+      side = m.clientX - d.left < d.width * .06 ? 'L' : d.right - m.clientX < d.width * .06 ? 'R' : null;
+      ghost.style.display = side ? 'block' : 'none'; ghost.style.left = side === 'R' ? '50%' : '0';
+    };
+    bar.onpointerup = () => { bar.onpointermove = bar.onpointerup = null; w.classList.remove('drag'); ghost.style.display = 'none'; if (side) place(w, side); else check(); };
+  });
+});
+document.getElementById('kL').onclick = () => place(active, 'L');
+document.getElementById('kR').onclick = () => place(active, 'R');
+document.getElementById('kReset').onclick = () => { wins.forEach((w, i) => { w.setAttribute('style', START[i]); delete w.dataset.side; }); focusWin(document.getElementById('wWeb'));
+  document.getElementById('sideTask').innerHTML = 'Σύρε τον 🌐 browser από την πάνω μπάρα στην <b>αριστερή άκρη</b>.'; };
 </script>
 </body>
 </html>
