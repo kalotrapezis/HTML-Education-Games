@@ -84,7 +84,14 @@
   /* υποενότητες μέσα σε μια κατηγορία: πιάνουν όλο το πλάτος και δεν μετράνε στην αρίθμηση Δ1, Δ2… */
   .subcat { grid-column: 1 / -1; font-size: 22px; font-weight: bold; color: #ffd23f; margin-top: 10px; padding-left: 12px; border-left: 5px solid #ffb347; }
   .subcat:first-child { margin-top: 0; }
-  .subcat { counter-set: rom 0; }  /* counter-set, όχι reset: αλλάζει τον ίδιο μετρητή του grid, που βλέπουν και οι κάρτες μετά */
+  .subcat { counter-set: rom 0; }
+  /* κάρτα χωρίς αριθμό (π.χ. «Πώς δουλεύουμε» πάνω από τα φυλλάδια): δεν μετράει και πιάνει όλο το πλάτος */
+  .grid .card.nonum { counter-increment: none; }
+  .grid .card.nonum::before { content: "●"; }
+  /* αναβοσβήνει το περίγραμμα μόλις ανοίξει η ενότητα: «ξεκίνα από εδώ» */
+  .card .thumb.here { display: flex; align-items: center; justify-content: center; background: #ffd23f; color: #1e3c72; font-size: 46px; font-weight: 900; letter-spacing: 1px; text-align: center; }
+  .card.blink { animation: blinkb .55s ease-in-out 8 alternate; }
+  @keyframes blinkb { from { border-color: transparent; } to { border-color: #ffd23f; box-shadow: 0 0 22px rgba(255,210,63,.7); } }  /* counter-set, όχι reset: αλλάζει τον ίδιο μετρητή του grid, που βλέπουν και οι κάρτες μετά */
   .subcat::before { counter-increment: sub; content: counter(cat, greek-cap) counter(sub) ". "; color: #fff; }
   .card .thumb.page { object-position: top; background: #fff; }  /* φυλλάδια: φαίνεται η κορυφή της σελίδας */
   .catnav { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; max-width: 1100px; width: 100%; }
@@ -567,6 +574,12 @@
     <div class="fact">Συνοδεύει την κατηγορία «Προγράμματα υπολογιστή» πιο κάτω.</div>
   </a>
   <div class="subcat">🔍 Αναζήτηση στο διαδίκτυο &amp; λέξεις κλειδιά</div>
+  <a class="card nonum" data-blink href="voitheia-ypologisti.html">
+    <div class="thumb here">ΕΔΩ ΠΡΩΤΑ!</div>
+    <div class="name">🧭 Βοήθεια στον υπολογιστή</div>
+    <div class="year">Πώς δουλεύουμε · πρώτα αυτό</div>
+    <div class="desc">Πώς ανοίγω νέο αρχείο κειμένου (ONLYOFFICE, Word, Writer) · ανοίγω το διαδίκτυο και ψάχνω · καρτέλες και παράθυρα δίπλα-δίπλα · αντιγραφή και επικόλληση με το ποντίκι ή με Ctrl + C / Ctrl + V · αποθήκευση εικόνας και πού πηγαίνει · εικόνα μέσα στο κείμενο. Με χώρο για δοκιμή.</div>
+  </a>
   <a class="card" href="fylladia/pl-lexeis-kleidia.pdf" target="_blank" rel="noopener noreferrer">
     <img class="thumb page" src="thumbs/fylladia/pl-lexeis-kleidia.jpg" alt="Πρώτη σελίδα: Λέξεις κλειδιά">
     <div class="name">📄 Λέξεις κλειδιά</div>
@@ -602,16 +615,6 @@
     <div class="name">📄 Έρευνα: Η Mary Anderson</div>
     <div class="year">Πληροφορική ΣΤ΄ · ΠΟΙΟΣ; ΠΟΥ; ΠΟΤΕ;</div>
     <div class="desc">Ο μπούσουλας των πέντε ερωτήσεων για τη γυναίκα που εφηύρε τον υαλοκαθαριστήρα του αυτοκινήτου, με λέξεις κλειδιά. Φύλλο για εκτύπωση (PDF).</div>
-  </a>
-  <a class="card" href="voitheia-ypologisti.html">
-    <div class="header">
-      <div class="emoji">🧭</div>
-      <div>
-        <div class="name">Βοήθεια στον υπολογιστή</div>
-        <div class="year">Για την έρευνα · Ε΄–ΣΤ΄</div>
-      </div>
-    </div>
-    <div class="desc">Πώς ανοίγω νέο αρχείο κειμένου (ONLYOFFICE, Word, Writer) · ανοίγω το διαδίκτυο και ψάχνω · καρτέλες και παράθυρα δίπλα-δίπλα · αντιγραφή και επικόλληση με το ποντίκι ή με Ctrl + C / Ctrl + V · αποθήκευση εικόνας και πού πηγαίνει · εικόνα μέσα στο κείμενο. Με χώρο για δοκιμή.</div>
   </a>
   <div class="subcat">📄 Άλλο υλικό</div>
   <a class="card" href="fylladia/pl-diagrammata-rois.pdf" target="_blank" rel="noopener noreferrer">
@@ -1195,6 +1198,7 @@ function show(sel, sec) {
     if (c.subnav) c.subnav.classList.toggle('off', !menu);
     if (c.secs) c.secs.forEach((s, k) => s.forEach(e => e.classList.toggle('off', on && !menu && k !== sec)));
   });
+  document.querySelectorAll('.card[data-blink]').forEach(e => { e.classList.remove('blink'); if (!e.classList.contains('off') && sel) { void e.offsetWidth; e.classList.add('blink'); } });
   nav.classList.toggle('off', !!sel);
   back.classList.toggle('off', !sel);
   back.textContent = sel && sel.secs && sec !== undefined ? `⬅ Πίσω στο ${sel.letter}` : '⬅ Πίσω στις κατηγορίες';
