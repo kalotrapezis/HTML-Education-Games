@@ -54,6 +54,7 @@
   .win .big { font-size: 48px; }
   .win button { margin-top: 12px; font-size: 20px; padding: 10px 24px; }
 </style>
+<script src="emoji.js"></script>
 </head>
 <body>
 <div class="back"><a href="index.html">← Πίσω</a><button id="toSetup" hidden>⚙ Ρυθμίσεις</button></div>
@@ -205,8 +206,9 @@ $('file').onchange = e => {
 };
 
 /* ---------- επιλογές ---------- */
-const SIZES = { jigsaw: [[2, 2], [3, 2], [4, 3], [6, 4], [8, 6], [10, 7]], square: [[2, 2], [3, 2], [4, 3], [6, 4], [8, 6], [10, 7]], slide: [[3, 3], [4, 3], [4, 4], [5, 4], [5, 5]] };
-const SIZE_ICON = ['🐣', '🐥', '🐤', '🦊', '🦁', '🐲'];
+const BIG = [[2, 2], [3, 2], [4, 3], [6, 4], [8, 6], [10, 7], [12, 10], [15, 10], [20, 10]];  // ως 200 κομμάτια
+const SIZES = { jigsaw: BIG, square: BIG, slide: [[3, 3], [4, 3], [4, 4], [5, 4], [5, 5]] };
+const SIZE_ICON = ['🐣', '🐥', '🐤', '🦊', '🦁', '🐲', '🐘', '🐉', '🏆'];
 const cfg = { kind: 'jigsaw', size: '2', players: '1', help: 'on' };
 function renderSizes() {
   const list = SIZES[cfg.kind];

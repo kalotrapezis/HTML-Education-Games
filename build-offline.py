@@ -50,9 +50,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 })();</script>'''
 
 
-def inline_scripts(text):
+def inline_scripts(text, game=False):
     def sub(m):
         js = (ROOT / m.group(1)).read_text(encoding='utf-8')
+        if game and m.group(1) == 'emoji.js':  # the 1.3 MB of pictures once, in the menu; each game borrows them
+            js = re.sub(r'^var EMOJI_SVG = .*$', 'var EMOJI_SVG = (function () { try { return parent.EMOJI_SVG; } catch (e) {} })();', js, count=1, flags=re.M)
         return '<script>\n' + re.sub(r'</(?=script)', r'<\\/', js, flags=re.I) + '\n</script>'  # a '</script' in a comment would end the tag
     return re.sub(r'<script src="([^":]+\.js)"></script>', sub, text)
 
@@ -65,7 +67,7 @@ def pack(text):
 def build_game(name):
     text = (ROOT / name).read_text(encoding='utf-8')
     shim = SHIM.replace('$F', json.dumps(assets(text)))
-    text = inline_scripts(text)
+    text = inline_scripts(text, game=True)
     text = re.sub(r'<head>', lambda m: '<head>' + shim, text, count=1, flags=re.I)
     return text
 

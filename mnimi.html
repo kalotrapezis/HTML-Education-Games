@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Παιχνίδι Μνήμης</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; color: #fff; user-select: none; -webkit-user-select: none; overflow: hidden;
+    background: linear-gradient(135deg, #1e3c72, #2a5298 50%, #6b2a8a); -webkit-tap-highlight-color: transparent; }
+  .back { position: absolute; top: 10px; left: 10px; z-index: 20; display: flex; gap: 8px; }
+  .back a, .back button { color: #fff; text-decoration: none; background: rgba(0,0,0,0.35); padding: 8px 14px; border-radius: 8px; border: 0; font: inherit; cursor: pointer; }
+
+  #setup { height: 100%; overflow: auto; padding: 60px 16px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  h1 { font-size: 42px; text-align: center; }
+  .sub { opacity: .85; text-align: center; max-width: 720px; }
+  .box { background: rgba(0,0,0,.35); border-radius: 16px; padding: 14px 20px; width: 100%; max-width: 860px; }
+  .box h2 { color: #ffb347; font-size: 18px; margin-bottom: 10px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .opt { background: rgba(255,255,255,.08); border: 3px solid transparent; border-radius: 14px; padding: 10px; cursor: pointer; text-align: center; }
+  .opt:hover { border-color: rgba(255,179,71,.5); }
+  .opt.on { border-color: #ffb347; background: rgba(255,179,71,.2); }
+  .opt .e { font-size: 32px; display: block; } .opt .t { font-weight: bold; } .opt .d { font-size: 12px; opacity: .75; }
+  .opt select { margin-top: 4px; max-width: 100%; font: inherit; font-size: 13px; }
+  .go { padding: 16px 50px; font-size: 26px; font-weight: bold; border: 0; border-radius: 14px; background: #ff9500; color: #fff; box-shadow: 0 5px 0 #c46c00; cursor: pointer; font-family: inherit; }
+  .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #c46c00; }
+
+  #play { display: none; height: 100%; flex-direction: column; align-items: center; padding: 54px 10px 10px; gap: 8px; }
+  #play.on { display: flex; }
+  #bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; }
+  .team { padding: 4px 14px; border-radius: 12px; background: rgba(0,0,0,.3); border: 3px solid transparent; transition: transform .2s; }
+  .team.now { border-color: #fff; transform: scale(1.12); box-shadow: 0 0 16px var(--c); }
+  .stat { padding: 4px 14px; border-radius: 12px; background: rgba(0,0,0,.3); }
+  #grid { flex: 1; display: grid; gap: var(--gap); align-content: center; justify-content: center; min-height: 0; width: 100%; }
+
+  /* κάρτα που γυρίζει */
+  .card { width: var(--cw); height: var(--ch); perspective: 800px; cursor: pointer; }
+  .card .in { position: relative; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.4,1.6,.6,1); transform-style: preserve-3d; }
+  .card.up .in, .card.done .in { transform: rotateY(180deg); }
+  .card .f, .card .b { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: 0 5px 12px rgba(0,0,0,.35); }
+  .card .b { background: repeating-linear-gradient(45deg, #ff9500 0 12px, #ffb347 12px 24px); border: 4px solid #fff; }
+  .card .b::after { content: '?'; font-size: calc(var(--ch) * .42); font-weight: 900; color: #fff; text-shadow: 0 3px 0 #c46c00; }
+  .card:hover .b { filter: brightness(1.1); }
+  .card .f { transform: rotateY(180deg); background: #fff; color: #1e3c72; font-weight: bold; border: 4px solid #ffd23f; padding: 4px; overflow: hidden; overflow-wrap: anywhere; line-height: 1.1; }
+  .card .f .em { font-size: calc(var(--ch) * .5); }
+  .card.done .f { border-color: var(--c, #4caf50); animation: pop .5s; }
+  .card.done { cursor: default; }
+  .card.no .f { border-color: #e53935; animation: shake .4s; }
+  @keyframes pop { 40% { transform: rotateY(180deg) scale(1.15); } }
+  @keyframes shake { 25% { transform: rotateY(180deg) translateX(-6px); } 75% { transform: rotateY(180deg) translateX(6px); } }
+  .spark { position: fixed; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; z-index: 30; }
+
+  .over { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 40; text-align: center; padding: 10px; }
+  .over .big { font-size: 52px; font-weight: bold; }
+  .over .stars { font-size: 60px; }
+  .over .go { font-size: 22px; padding: 12px 30px; }
+</style>
+<script src="emoji.js"></script>
+</head>
+<body>
+<div class="back"><a href="index.html">← Πίσω</a><button id="toSetup" hidden>⚙ Ρυθμίσεις</button></div>
+
+<div id="setup">
+  <h1>🃏 Παιχνίδι Μνήμης</h1>
+  <div class="sub">Γύρνα δύο κάρτες: αν ταιριάζουν, τις κερδίζεις! Θυμήσου πού είδες την καθεμιά. Ένας παίκτης ή ομάδες με τη σειρά.</div>
+  <div class="box"><h2>Τι ταιριάζει;</h2><div class="opts" data-k="kind">
+    <div class="opt on" data-v="same"><span class="e">🐶🐶</span><span class="t">Ίδιες εικόνες</span><br><select id="cat"></select></div>
+    <div class="opt" data-v="word"><span class="e">🍎 ↔ μήλο</span><span class="t">Εικόνα και λέξη</span><br><span class="d">διάβασε και θυμήσου</span></div>
+    <div class="opt" data-v="case"><span class="e">Α ↔ α</span><span class="t">Κεφαλαίο και μικρό</span><br><span class="d">γράμματα</span></div>
+    <div class="opt" data-v="add"><span class="e">3+4 ↔ 7</span><span class="t">Πρόσθεση και αφαίρεση</span><br><span class="d">ως το 10 · ως το 20 με πολλά ζευγάρια</span></div>
+    <div class="opt" data-v="mul"><span class="e">3×4 ↔ 12</span><span class="t">Προπαίδεια</span><br><span class="d">× και ÷</span></div>
+  </div></div>
+  <div class="box"><h2>Πόσα ζευγάρια;</h2><div class="opts" data-k="pairs">
+    <div class="opt" data-v="up"><span class="e">📈</span><span class="t">Επίπεδα</span><br><span class="d">ξεκινά με 3 και κάθε φορά περισσότερα, ως 18</span></div>
+    <div class="opt" data-v="6"><span class="e">🐣</span><span class="t">6</span><br><span class="d">12 κάρτες</span></div>
+    <div class="opt on" data-v="8"><span class="e">🐥</span><span class="t">8</span><br><span class="d">16 κάρτες</span></div>
+    <div class="opt" data-v="10"><span class="e">🦊</span><span class="t">10</span><br><span class="d">20 κάρτες</span></div>
+    <div class="opt" data-v="12"><span class="e">🦁</span><span class="t">12</span><br><span class="d">24 κάρτες</span></div>
+    <div class="opt" data-v="15"><span class="e">🐲</span><span class="t">15</span><br><span class="d">30 κάρτες</span></div>
+    <div class="opt" data-v="18"><span class="e">🏆</span><span class="t">18</span><br><span class="d">36 κάρτες</span></div>
+  </div></div>
+  <div class="box"><h2>Παίκτες</h2><div class="opts" data-k="teams">
+    <div class="opt on" data-v="1"><span class="e">🧒</span><span class="t">Ένας</span><br><span class="d">με λιγότερες κινήσεις</span></div>
+    <div class="opt" data-v="2"><span class="e">🔵🔴</span><span class="t">2 ομάδες</span><br><span class="d">με τη σειρά</span></div>
+    <div class="opt" data-v="3"><span class="e">🔵🔴🟢</span><span class="t">3 ομάδες</span></div>
+    <div class="opt" data-v="4"><span class="e">🔵🔴🟢🟠</span><span class="t">4 ομάδες</span></div>
+  </div></div>
+  <div class="box"><h2>Στην αρχή</h2><div class="opts" data-k="peek">
+    <div class="opt on" data-v="0"><span class="e">🙈</span><span class="t">Όλες κλειστές</span></div>
+    <div class="opt" data-v="3"><span class="e">👀</span><span class="t">Ανοιχτές για 3″</span><br><span class="d">για τους μικρούς</span></div>
+  </div></div>
+  <button class="go" id="go">▶ Πάμε!</button>
+</div>
+
+<div id="play">
+  <div id="bar"></div>
+  <div id="grid"></div>
+</div>
+
+<script src="sounds.js"></script>
+<script src="lexilogio.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const snd = (k, a) => { try { GameSounds[k](a); } catch (e) {} };
+const UP = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ', LOW = 'αβγδεζηθικλμνξοπρστυφχψω';
+const TEAMS = [['🔵 Μπλε', '#42a5f5'], ['🔴 Κόκκινη', '#ef5350'], ['🟢 Πράσινη', '#66bb6a'], ['🟠 Πορτοκαλί', '#ffa726']];
+
+const cfg = { kind: 'same', pairs: '8', teams: '1', peek: '0' };
+document.querySelectorAll('.opts').forEach(box => box.addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o) return;
+  box.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o));
+  cfg[box.dataset.k] = o.dataset.v;
+}));
+const CATS = [...new Set(PIC_WORDS.map(w => w.cat))];
+$('cat').innerHTML = '<option value="">όλες οι εικόνες</option>' + CATS.map(c => `<option>${c}</option>`).join('');
+
+// κάθε ζευγάρι: [κάρτα Α, κάρτα Β] σε html· το ίδιο id = ταιριάζουν
+function makePairs(kind, n) {
+  const out = [], used = new Set();
+  const add = (key, a, b) => { if (used.has(key)) return false; used.add(key); out.push([a, b]); return true; };
+  const em = e => `<span class="em">${e}</span>`, txt = (t, size) => `<span style="font-size:calc(var(--ch) * ${size})">${t}</span>`;
+  for (let k = 0; out.length < n && k < 5000; k++) {
+    if (kind === 'same' || kind === 'word') {
+      const pool = PIC_WORDS.filter(w => kind === 'word' || !$('cat').value || w.cat === $('cat').value);
+      const w = pick(pool.length >= n ? pool : PIC_WORDS);
+      add(w.em, em(w.em), kind === 'same' ? em(w.em) : txt(w.w, w.w.length > 8 ? .16 : .2));
+    } else if (kind === 'case') {
+      const i = rnd(UP.length); add(i, txt(UP[i], .5), txt(LOW[i], .5));
+    } else if (kind === 'add') {
+      const v = 1 + rnd(n > 10 ? 20 : 10), plus = Math.random() < .6, a = plus ? rnd(v + 1) : v + rnd(Math.max(1, 20 - v));
+      add(v, txt(plus ? `${a}+${v - a}` : `${a}−${a - v}`, .26), txt(v, .42));
+    } else {
+      const a = 2 + rnd(9), b = 2 + rnd(9), div = Math.random() < .3;  // κλειδί = η απάντηση, ώστε κάθε αριθμός να ταιριάζει σε μία μόνο κάρτα
+      div ? add(a, txt(`${a * b}÷${b}`, .24), txt(a, .42)) : add(a * b, txt(`${a}×${b}`, .24), txt(a * b, .42));
+    }
+  }
+  return out;
+}
+
+let G = null;
+const LEVELS = [3, 4, 6, 8, 10, 12, 15, 18];  // «Επίπεδα»: ζευγάρια ανά επίπεδο
+function start(lvl = 0) {
+  snd('unlock');
+  const up = cfg.pairs === 'up', n = up ? LEVELS[lvl] : +cfg.pairs, pairs = makePairs(cfg.kind, n);
+  const cards = shuffle(pairs.flatMap(([a, b], id) => [{ id, html: a }, { id, html: b }]));
+  G = { cards, open: [], lock: false, moves: 0, found: 0, n: pairs.length, teams: TEAMS.slice(0, +cfg.teams).map(([name, c]) => ({ name, c, score: 0 })), turn: 0, t0: 0, lvl: up ? lvl : -1 };
+  $('grid').innerHTML = cards.map((c, i) => `<div class="card" data-i="${i}"><div class="in"><div class="b"></div><div class="f">${c.html}</div></div></div>`).join('');
+  $('setup').style.display = 'none'; $('play').classList.add('on'); $('toSetup').hidden = false;
+  layout(); bar();
+  if (+cfg.peek) {  // όλες ανοιχτές για λίγο, μετά κλείνουν
+    G.lock = true;
+    setTimeout(() => document.querySelectorAll('.card').forEach(c => c.classList.add('up')), 300);
+    setTimeout(() => { document.querySelectorAll('.card').forEach(c => c.classList.remove('up')); G.lock = false; }, 300 + cfg.peek * 1000);
+  }
+  G.t0 = performance.now();
+}
+function layout() {  // όσο πιο μεγάλες κάρτες χωράνε (3:4)
+  if (!G) return;
+  const N = G.cards.length, g = $('grid'), W = g.clientWidth, H = g.clientHeight, gap = Math.max(6, Math.min(14, W / 90));
+  let best = null;
+  for (let cols = 2; cols <= N; cols++) {
+    const rows = Math.ceil(N / cols), cw = Math.min((W - gap * (cols - 1)) / cols, (H - gap * (rows - 1)) / rows * .75);
+    if (!best || cw > best.cw) best = { cols, cw };
+  }
+  g.style.setProperty('--gap', gap + 'px');
+  g.style.setProperty('--cw', Math.floor(best.cw) + 'px'); g.style.setProperty('--ch', Math.floor(best.cw / .75) + 'px');
+  g.style.gridTemplateColumns = `repeat(${best.cols}, var(--cw))`;
+}
+addEventListener('resize', layout);
+function bar() {
+  const one = G.teams.length === 1;
+  $('bar').innerHTML = (G.lvl >= 0 ? `<span class="stat">📈 Επίπεδο ${G.lvl + 1}/${LEVELS.length}</span>` : '') + (one ? `<span class="stat">🔁 Κινήσεις: ${G.moves}</span><span class="stat">✅ ${G.found}/${G.n}</span>`
+    : G.teams.map((t, i) => `<span class="team${i === G.turn ? ' now' : ''}" style="--c:${t.c};border-color:${i === G.turn ? t.c : 'transparent'}">${t.name}: ${t.score}</span>`).join(''));
+}
+$('grid').addEventListener('click', e => {
+  const el = e.target.closest('.card'); if (!el || !G || G.lock) return;
+  if (el.classList.contains('up') || el.classList.contains('done')) return;
+  el.classList.add('up'); snd('tak');
+  G.open.push(el);
+  if (G.open.length < 2) return;
+  G.moves++; G.lock = true;
+  const [a, b] = G.open, same = G.cards[a.dataset.i].id === G.cards[b.dataset.i].id;
+  setTimeout(() => {
+    if (same) {
+      const c = G.teams[G.turn].c;
+      [a, b].forEach(x => { x.classList.add('done'); x.style.setProperty('--c', G.teams.length > 1 ? c : '#4caf50'); sparks(x, c); });
+      G.found++; G.teams[G.turn].score++; snd('correct');  // ταιριάζουν: η ίδια ομάδα ξαναπαίζει
+    } else {
+      [a, b].forEach(x => x.classList.add('no'));
+      snd('boing');
+      setTimeout(() => { [a, b].forEach(x => x.classList.remove('up', 'no')); }, 650);
+      G.turn = (G.turn + 1) % G.teams.length;
+    }
+    G.open = [];
+    setTimeout(() => { G.lock = false; bar(); if (G.found === G.n) end(); }, same ? 250 : 750);
+  }, 450);
+});
+function sparks(el, c) {
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('div'), a = Math.random() * 6.28, d = 40 + Math.random() * 60;
+    s.className = 'spark'; s.style.background = pick([c, '#ffeb3b', '#fff', '#ff9800']);
+    s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+    document.body.appendChild(s);
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.2)`, opacity: 0 }], 600 + Math.random() * 300).onfinish = () => s.remove();
+  }
+}
+// ένας παίκτης: αστέρια από τις κινήσεις (τέλειο = n κινήσεις)· ρεκόρ ανά είδος και μέγεθος, σε αυτόν τον υπολογιστή
+function end() {
+  snd('bigCorrect');
+  const one = G.teams.length === 1, sec = Math.round((performance.now() - G.t0) / 1000);
+  let html;
+  if (one) {
+    const stars = G.moves <= G.n * 1.5 ? 3 : G.moves <= G.n * 2.2 ? 2 : 1, key = `mnimi-${cfg.kind}-${G.n}`;
+    let best = null; try { best = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+    const rec = !best || G.moves < best.moves;
+    if (rec) try { localStorage.setItem(key, JSON.stringify({ moves: G.moves, sec })); } catch (e) {}
+    html = `<div class="big">🎉 Μπράβο!</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+      <div>🔁 ${G.moves} κινήσεις · ⏱ ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</div>
+      <div>${rec ? '🏆 Νέο ρεκόρ!' : `Ρεκόρ: ${best.moves} κινήσεις`}</div>`;
+  } else {
+    const top = Math.max(...G.teams.map(t => t.score)), win = G.teams.filter(t => t.score === top);
+    html = `<div class="big">${win.length > 1 ? '🤝 Ισοπαλία!' : `🏆 Κέρδισε η ${win[0].name}!`}</div>`
+      + G.teams.map(t => `<div style="font-size:24px">${t.name}: ${t.score}</div>`).join('');
+  }
+  const o = document.createElement('div'); o.className = 'over';
+  const next = G.lvl >= 0 && G.lvl < LEVELS.length - 1, lvl = G.lvl;
+  if (G.lvl === LEVELS.length - 1) html = '<div class="big">🏆 Πέρασες και τα ' + LEVELS.length + ' επίπεδα!</div>' + html;
+  o.innerHTML = html + (next ? `<button class="go" id="next">▶ Επίπεδο ${lvl + 2}: ${LEVELS[lvl + 1]} ζευγάρια</button>` : '')
+    + `<button class="go" id="again" style="${next ? 'background:#607d8b;box-shadow:0 5px 0 #37474f' : ''}">↺ Ξανά${lvl >= 0 ? ' το ίδιο' : ''}</button>`;
+  document.body.appendChild(o);
+  $('again').onclick = () => { o.remove(); start(Math.max(0, lvl)); };
+  if (next) $('next').onclick = () => { o.remove(); start(lvl + 1); };
+}
+$('go').onclick = () => start(0);
+$('toSetup').onclick = () => { G = null; document.querySelectorAll('.over').forEach(o => o.remove()); $('play').classList.remove('on'); $('setup').style.display = ''; $('toSetup').hidden = true; };
+
+// αυτοέλεγχος: κάθε είδος βγάζει όσα ζευγάρια ζητήθηκαν, χωρίς διπλά
+for (const k of ['same', 'word', 'case', 'add', 'mul']) { const p = makePairs(k, 18); console.assert(p.length === 18, k, p.length); }
+</script>
+</body>
+</html>

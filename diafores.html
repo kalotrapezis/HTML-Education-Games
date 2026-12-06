@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Βρες τις Διαφορές</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; color: #fff; user-select: none; -webkit-user-select: none; overflow: hidden;
+    background: linear-gradient(135deg, #1e3c72, #2a5298 50%, #6b2a8a); -webkit-tap-highlight-color: transparent; }
+  .back { position: absolute; top: 10px; left: 10px; z-index: 20; display: flex; gap: 8px; }
+  .back a, .back button { color: #fff; text-decoration: none; background: rgba(0,0,0,0.35); padding: 8px 14px; border-radius: 8px; border: 0; font: inherit; cursor: pointer; }
+
+  #setup { height: 100%; overflow: auto; padding: 60px 16px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  h1 { font-size: 42px; text-align: center; }
+  .sub { opacity: .85; text-align: center; max-width: 720px; }
+  .box { background: rgba(0,0,0,.35); border-radius: 16px; padding: 14px 20px; width: 100%; max-width: 860px; }
+  .box h2 { color: #ffb347; font-size: 18px; margin-bottom: 10px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .opt { background: rgba(255,255,255,.08); border: 3px solid transparent; border-radius: 14px; padding: 10px; cursor: pointer; text-align: center; }
+  .opt:hover { border-color: rgba(255,179,71,.5); }
+  .opt.on { border-color: #ffb347; background: rgba(255,179,71,.2); }
+  .opt .e { font-size: 32px; display: block; } .opt .t { font-weight: bold; } .opt .d { font-size: 12px; opacity: .75; }
+  .go { padding: 16px 50px; font-size: 26px; font-weight: bold; border: 0; border-radius: 14px; background: #ff9500; color: #fff; box-shadow: 0 5px 0 #c46c00; cursor: pointer; font-family: inherit; }
+  .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #c46c00; }
+
+  #play { display: none; height: 100%; flex-direction: column; align-items: center; padding: 54px 10px 10px; gap: 10px; }
+  #play.on { display: flex; }
+  #hud { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; }
+  #hud span, #hud button { padding: 4px 14px; border-radius: 12px; background: rgba(0,0,0,.3); }
+  #hud button { font: inherit; color: #fff; border: 0; cursor: pointer; background: #ff9500; box-shadow: 0 3px 0 #c46c00; }
+  #pair { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; }
+
+  /* η σκηνή: 4:3, όλα σε μονάδες --u = 1% του πλάτους */
+  .scene { position: relative; width: var(--sw); height: calc(var(--sw) * .75); border-radius: 16px; overflow: hidden; cursor: crosshair; flex: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,.45); border: 4px solid #fff; }
+  .scene.exohi { background: radial-gradient(ellipse 45% 22% at 20% 60%, #9ccc65 98%, transparent), radial-gradient(ellipse 55% 25% at 80% 62%, #8bc34a 98%, transparent),
+    linear-gradient(#7ec8ff, #c9ecff 52%, #7cb342 52%, #558b2f); }
+  .scene.thalassa { background: repeating-linear-gradient(170deg, transparent 0 18px, rgba(255,255,255,.07) 18px 22px),
+    linear-gradient(#81d4fa, #b3e5fc 26%, #4fc3f7 26%, #0288d1 60%, #01579b 84%, #e6c98f 84%, #d4b16a); }
+  .scene.diastima { background: radial-gradient(1.5px 1.5px at 10% 20%, #fff 99%, transparent), radial-gradient(2px 2px at 30% 70%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 55% 35%, #fff 99%, transparent), radial-gradient(2px 2px at 75% 15%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 60%, #fff 99%, transparent), radial-gradient(1.5px 1.5px at 45% 88%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 18% 50%, #fff 99%, transparent), radial-gradient(2px 2px at 64% 80%, #fff 99%, transparent),
+    radial-gradient(ellipse at 70% 30%, rgba(156,39,176,.45), transparent 50%), linear-gradient(#0d1137, #2a1b5c); }
+  .it { position: absolute; line-height: 1; transform: translate(-50%, -50%); pointer-events: none; white-space: nowrap; }
+  .it.flip > span { display: inline-block; transform: scaleX(-1); }
+  .it.color { filter: hue-rotate(150deg) saturate(1.6); }
+  .ring { position: absolute; border-radius: 50%; border: 5px solid #ffeb3b; box-shadow: 0 0 0 3px #e65100, 0 0 18px #ffeb3b; transform: translate(-50%, -50%); pointer-events: none; animation: ring .45s; }
+  @keyframes ring { from { transform: translate(-50%, -50%) scale(2.2); opacity: 0; } }
+  .ring.hint { border-color: #fff; box-shadow: 0 0 22px #fff; animation: pulse .5s 3 alternate; }
+  @keyframes pulse { to { transform: translate(-50%, -50%) scale(1.25); } }
+  .miss { position: absolute; transform: translate(-50%, -50%); pointer-events: none; font-size: calc(var(--sw) * .07); color: #e53935; font-weight: 900; text-shadow: 0 0 6px #fff; }
+
+  .over { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 40; text-align: center; padding: 10px; }
+  .over .big { font-size: 52px; font-weight: bold; }
+  .over .stars { font-size: 60px; }
+  .over .go { font-size: 22px; padding: 12px 30px; }
+</style>
+<script src="emoji.js"></script>
+</head>
+<body>
+<div class="back"><a href="index.html">← Πίσω</a><button id="toSetup" hidden>⚙ Ρυθμίσεις</button></div>
+
+<div id="setup">
+  <h1>🔍 Βρες τις Διαφορές</h1>
+  <div class="sub">Δύο εικόνες που μοιάζουν — αλλά δεν είναι ίδιες! Πάτα πάνω στις διαφορές, σε όποια εικόνα θέλεις. Μέτρα κιόλας: τα φρούτα στο δέντρο, τα αστέρια, τα ψάρια — μήπως είναι ένα παραπάνω; Κάθε φορά βγαίνει καινούργια εικόνα.</div>
+  <div class="box"><h2>Πού;</h2><div class="opts" data-k="theme">
+    <div class="opt on" data-v="exohi"><span class="e">🏡</span><span class="t">Στην εξοχή</span></div>
+    <div class="opt" data-v="thalassa"><span class="e">🐠</span><span class="t">Στη θάλασσα</span></div>
+    <div class="opt" data-v="diastima"><span class="e">🚀</span><span class="t">Στο διάστημα</span></div>
+    <div class="opt" data-v="any"><span class="e">🎲</span><span class="t">Κάθε φορά αλλού</span></div>
+  </div></div>
+  <div class="box"><h2>Πόσες διαφορές;</h2><div class="opts" data-k="diffs">
+    <div class="opt" data-v="up"><span class="e">📈</span><span class="t">Επίπεδα</span><br><span class="d">από 3 ως 10 διαφορές, με όλο και πιο γεμάτη εικόνα</span></div>
+    <div class="opt" data-v="3"><span class="e">🐣</span><span class="t">3</span><br><span class="d">για τους μικρούς</span></div>
+    <div class="opt on" data-v="5"><span class="e">🐥</span><span class="t">5</span></div>
+    <div class="opt" data-v="7"><span class="e">🦊</span><span class="t">7</span></div>
+    <div class="opt" data-v="10"><span class="e">🦁</span><span class="t">10</span><br><span class="d">δύσκολο</span></div>
+  </div></div>
+  <button class="go" id="go">▶ Πάμε!</button>
+</div>
+
+<div id="play">
+  <div id="hud"></div>
+  <div id="pair"><div class="scene" id="A"></div><div class="scene" id="B"></div></div>
+</div>
+
+<script src="sounds.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const snd = (k, a) => { try { GameSounds[k](a); } catch (e) {} };
+
+// θέμα: ζώνες (ύψος σε % της σκηνής) και αντικείμενα [emoji, ζώνη, μέγεθος από, έως, μόνο ένα;] — μέγεθος σε % του πλάτους
+const THEMES = {
+  exohi: { zones: { sky: [8, 40], ground: [60, 92] }, items: [
+    ['☀️', 'sky', 10, 12, 1], ['☁️', 'sky', 9, 13], ['🐦', 'sky', 4, 6], ['🦋', 'sky', 4, 6], ['🎈', 'sky', 5, 7], ['🪁', 'sky', 6, 8], ['✈️', 'sky', 6, 8],
+    ['🏠', 'ground', 13, 16, 1], ['🌳', 'ground', 10, 13], ['🌲', 'ground', 9, 12], ['🌷', 'ground', 4, 6], ['🌻', 'ground', 5, 7], ['🍄', 'ground', 4, 6],
+    ['🐶', 'ground', 6, 8], ['🐱', 'ground', 5, 7], ['🐄', 'ground', 8, 10], ['🐑', 'ground', 6, 8], ['🐰', 'ground', 5, 7], ['🚗', 'ground', 7, 9],
+    ['🚲', 'ground', 6, 8], ['⚽', 'ground', 4, 5], ['🐌', 'ground', 4, 5], ['🐓', 'ground', 5, 7]] },
+  thalassa: { zones: { sky: [6, 18], surface: [23, 24], water: [36, 76], sand: [88, 94] }, items: [
+    ['☀️', 'sky', 8, 10, 1], ['☁️', 'sky', 7, 10], ['🐦', 'sky', 4, 5], ['⛵', 'surface', 9, 11], ['🚤', 'surface', 7, 9],
+    ['🐟', 'water', 5, 8], ['🐠', 'water', 5, 8], ['🐡', 'water', 5, 7], ['🦈', 'water', 9, 12], ['🐙', 'water', 6, 8], ['🐢', 'water', 6, 8],
+    ['🐳', 'water', 10, 13], ['🦑', 'water', 6, 8], ['🐬', 'water', 8, 10], ['🦀', 'sand', 5, 6], ['🐚', 'sand', 4, 5], ['🌿', 'sand', 5, 7], ['⚓', 'sand', 5, 6], ['🦞', 'sand', 5, 6]] },
+  diastima: { zones: { all: [8, 92] }, items: [
+    ['🪐', 'all', 11, 14], ['🌍', 'all', 10, 12, 1], ['🌙', 'all', 7, 9, 1], ['🚀', 'all', 8, 11], ['🛸', 'all', 7, 9], ['☄️', 'all', 6, 8], ['👽', 'all', 5, 7],
+    ['🛰️', 'all', 6, 8], ['⭐', 'all', 3, 5], ['🌟', 'all', 4, 6], ['👨‍🚀', 'all', 6, 8], ['🌕', 'all', 7, 9, 1], ['🔭', 'all', 6, 8]] },
+};
+// ομάδες για μέτρημα: δέντρο με φρούτα, αστέρια, ψάρια… — στη δεξιά εικόνα μπορεί να είναι ένα παραπάνω ή ένα λιγότερο
+// base: το μεγάλο από πίσω· r, h: πόσο απλώνονται (κλάσμα του μεγέθους, h = πόσο ψηλά)· cy: κέντρο σε σχέση με το base· ss: μέγεθος του καθενός
+const GROUPS = {
+  exohi: [{ base: '🌳', small: ['🍎', '🍊', '🍋', '🍑'], zone: 'ground', s: [21, 25], n: [3, 7], r: .28, h: .7, cy: -.14, ss: .17 },
+    { small: ['🌷', '🌼', '🌹'], zone: 'ground', s: [18, 22], n: [3, 6], r: .45, h: .3, cy: 0, ss: .24 }],
+  thalassa: [{ small: ['🐟', '🐠'], zone: 'water', s: [18, 22], n: [4, 7], r: .45, h: .45, cy: 0, ss: .2 },
+    { small: ['🐚', '⭐'], zone: 'sand', s: [18, 22], n: [3, 6], r: .45, h: .15, cy: 0, ss: .2 }],
+  diastima: [{ small: ['⭐', '🌟'], zone: 'all', s: [20, 26], n: [4, 8], r: .45, h: .6, cy: 0, ss: .16 }],
+};
+function makeGroup(gd, s, p) {
+  const n = gd.n[0] + rnd(gd.n[1] - gd.n[0] + 1), cand = [], sz = gd.ss * s;
+  for (let k = 0; cand.length < n + 1 && k < 400; k++) {  // n+1 θέσεις: η τελευταία για το «ένα παραπάνω»
+    const a = Math.random() * 6.28, d = Math.sqrt(Math.random());
+    const dx = Math.cos(a) * d * gd.r * s, dy = gd.cy * s + Math.sin(a) * d * gd.r * gd.h * s;
+    if (cand.every(([x, y]) => Math.hypot(x - dx, y - dy) > sz * .85)) cand.push([dx, dy]);
+  }
+  return { group: true, base: gd.base, em: pick(gd.small), s, sz, ...p, def: [null, gd.zone], cand, spots: cand.slice(0, cand.length - 1) };
+}
+const NO_FLIP = new Set(['☀️', '⭐', '🌟', '🌕', '⚽', '🪐', '🌍', '☁️', '🌳', '🌲', '🌷', '🌻', '🍄', '🐚', '🌿', '⚓', '🏠']);  // συμμετρικά: δεν φαίνεται
+const NO_COLOR = new Set(['☁️', '⭐', '🌟', '🌕']);
+
+const cfg = { theme: 'exohi', diffs: '5' };
+document.querySelectorAll('.opts').forEach(box => box.addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o) return;
+  box.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o));
+  cfg[box.dataset.k] = o.dataset.v;
+}));
+
+// θέσεις σε μονάδες πλάτους: x 0..100, y 0..75
+function place(list, T, def, s) {
+  const [y0, y1] = T.zones[def[1]];
+  for (let k = 0; k < 80; k++) {
+    const x = s / 2 + 2 + Math.random() * (96 - s), y = (y0 + Math.random() * (y1 - y0)) * .75;
+    if (list.every(o => Math.hypot(o.x - x, o.y - y) > (o.s + s) * .5)) return { x, y };
+  }
+  return null;
+}
+function makeScene(themeName, nd) {
+  const T = THEMES[themeName], items = [], count = 10 + nd * 1.4;
+  for (const gd of shuffle(GROUPS[themeName].slice()).slice(0, nd >= 6 ? 2 : 1)) {  // πρώτα οι ομάδες για μέτρημα (είναι μεγάλες)
+    const s = gd.s[0] + Math.random() * (gd.s[1] - gd.s[0]), p = place(items, T, [null, gd.zone], s);
+    if (p) items.push(makeGroup(gd, s, p));
+  }
+  let bag = [];  // όλα μία φορά πριν ξαναβγεί κάποιο: ποικιλία, όχι πέντε ποδήλατα
+  for (let k = 0; items.length < count && k < 400; k++) {
+    const def = (bag.length ? bag : (bag = shuffle(T.items.slice()))).pop();
+    if (def[4] && items.some(o => o.em === def[0])) continue;
+    const s = def[2] + Math.random() * (def[3] - def[2]), p = place(items, T, def, s);
+    if (p) items.push({ em: def[0], def, s, ...p });
+  }
+  // διαφορές: λείπει, άλλαξε, χρώμα, γυρισμένο, μεγάλο/μικρό, ή κάτι καινούργιο μόνο στη δεξιά
+  const diffs = [], B = items.map(o => ({ ...o }));
+  items.forEach((a, i) => {  // η πρώτη ομάδα έχει πάντα διαφορά στο πλήθος, οι άλλες μάλλον — πρέπει να μετρήσουν
+    if (!a.group || diffs.length >= nd || (diffs.length && Math.random() < .4) || a.spots.length < 3) return;
+    B[i].spots = Math.random() < .5 ? a.spots.slice(1) : a.cand;
+    diffs.push({ x: a.x, y: a.y + (a.base ? -.1 * a.s : 0), r: Math.max(6, a.s * .5) });
+  });
+  for (const o of shuffle(items.map((_, i) => i))) {
+    if (diffs.length >= nd) break;
+    const a = items[o], b = B[o];
+    if (a.group) continue;
+    const kinds = ['remove', 'swap', 'big'].concat(NO_FLIP.has(a.em) ? [] : ['flip', 'flip']).concat(NO_COLOR.has(a.em) ? [] : ['color', 'color']);
+    const k = pick(kinds);
+    if (k === 'remove') b.gone = true;
+    else if (k === 'swap') { const z = T.items.filter(d => d[1] === a.def[1] && d[0] !== a.em && !d[4]); if (!z.length) continue; b.em = pick(z)[0]; }
+    else if (k === 'big') b.s = a.s * (a.s > 9 ? .62 : 1.55);
+    else b[k] = true;
+    diffs.push({ x: a.x, y: a.y, r: Math.max(5, Math.max(a.s, b.s) * .65) });
+  }
+  for (let k = 0; diffs.length < nd && k < 50; k++) {  // αν δεν έφτασαν: κάτι επιπλέον στη δεξιά εικόνα
+    const def = pick(T.items.filter(d => !d[4])), s = def[2] + Math.random() * (def[3] - def[2]), p = place(items.concat(B), T, def, s);
+    if (p) { B.push({ em: def[0], def, s, ...p, extra: true }); diffs.push({ x: p.x, y: p.y, r: Math.max(5, s * .65) }); }
+  }
+  return { A: items, B, diffs };
+}
+const at = (x, y, s, em, cls = '') => `<div class="it${cls}" style="left:${x}%;top:${y / .75}%;font-size:calc(var(--sw) * ${s / 100})"><span>${em}</span></div>`;
+const itemHtml = o => o.group ? (o.base ? at(o.x, o.y, o.s, o.base) : '') + o.spots.map(([dx, dy]) => at(o.x + dx, o.y + dy, o.sz, o.em)).join('') : o.gone ? '' : `<div class="it${o.flip ? ' flip' : ''}${o.color ? ' color' : ''}" style="left:${o.x}%;top:${o.y / .75}%;font-size:calc(var(--sw) * ${o.s / 100})"><span>${o.em}</span></div>`;
+
+let G = null;
+const LEVELS = [3, 4, 5, 6, 7, 8, 9, 10];  // «Επίπεδα»: διαφορές ανά επίπεδο
+function start(lvl = 0) {
+  snd('unlock');
+  const up = cfg.diffs === 'up', theme = cfg.theme === 'any' ? pick(Object.keys(THEMES)) : cfg.theme, sc = makeScene(theme, up ? LEVELS[lvl] : +cfg.diffs);
+  G = { ...sc, found: new Set(), miss: 0, hints: 0, t0: performance.now(), done: false, lvl: up ? lvl : -1 };
+  for (const id of ['A', 'B']) { $(id).className = 'scene ' + theme; $(id).innerHTML = sc[id].map(itemHtml).join(''); }
+  $('setup').style.display = 'none'; $('play').classList.add('on'); $('toSetup').hidden = false;
+  layout(); hud();
+}
+function layout() {  // δύο σκηνές δίπλα-δίπλα (ή η μία κάτω από την άλλη σε όρθια οθόνη), όσο πιο μεγάλες χωράνε
+  const P = $('pair'), W = P.clientWidth, H = P.clientHeight, gap = 14;
+  const side = Math.min((W - gap) / 2, H / .75), stack = Math.min(W, (H - gap) / 2 / .75);
+  P.style.flexDirection = stack > side ? 'column' : 'row';
+  P.style.setProperty('--sw', Math.floor(Math.max(side, stack) - 8) + 'px');
+}
+addEventListener('resize', () => G && layout());
+function hud() {
+  const s = Math.round((performance.now() - G.t0) / 1000);
+  $('hud').innerHTML = (G.lvl >= 0 ? `<span>📈 Επίπεδο ${G.lvl + 1}/${LEVELS.length}</span>` : '') + `<span>🔍 ${G.found.size}/${G.diffs.length}</span><span>⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</span><span>❌ ${G.miss}</span><button id="hint">💡 Βοήθεια</button>`;
+  $('hint').onclick = hint;
+}
+setInterval(() => { if (G && !G.done && $('play').classList.contains('on')) hud(); }, 1000);
+function mark(d, cls) {
+  for (const id of ['A', 'B']) {
+    const r = document.createElement('div'); r.className = 'ring' + (cls ? ' ' + cls : '');
+    r.style.left = d.x + '%'; r.style.top = d.y / .75 + '%'; r.style.width = r.style.height = `calc(var(--sw) * ${d.r * 2 / 100})`;
+    $(id).appendChild(r);
+    if (cls) setTimeout(() => r.remove(), 1600);
+  }
+}
+function hint() {
+  if (!G || G.done) return;
+  const left = G.diffs.filter((_, i) => !G.found.has(i));
+  if (!left.length) return;
+  G.hints++; mark(pick(left), 'hint'); snd('pop', 1);
+}
+['A', 'B'].forEach(id => $(id).addEventListener('pointerdown', e => {
+  if (!G || G.done) return;
+  const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.width * 100;
+  const i = G.diffs.findIndex((d, k) => !G.found.has(k) && Math.hypot(d.x - x, d.y - y) <= d.r);
+  if (i >= 0) {
+    G.found.add(i); mark(G.diffs[i]); snd('correct');
+    if (G.found.size === G.diffs.length) { G.done = true; hud(); setTimeout(end, 700); } else hud();
+    return;
+  }
+  if (G.diffs.some((d, k) => G.found.has(k) && Math.hypot(d.x - x, d.y - y) <= d.r)) return;  // ξαναπάτησε μια που βρήκε
+  G.miss++; snd('boing'); hud();
+  const m = document.createElement('div'); m.className = 'miss'; m.textContent = '✗'; m.style.left = x + '%'; m.style.top = y / .75 + '%';
+  e.currentTarget.appendChild(m);
+  m.animate([{ opacity: 1, transform: 'translate(-50%,-50%) scale(1.4)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.8)' }], 700).onfinish = () => m.remove();
+}));
+function end() {
+  snd('bigCorrect');
+  const s = Math.round((performance.now() - G.t0) / 1000), stars = Math.max(1, 3 - Math.floor(G.miss / 3) - G.hints);
+  const o = document.createElement('div'), lvl = G.lvl, next = lvl >= 0 && lvl < LEVELS.length - 1;
+  o.className = 'over';
+  o.innerHTML = `<div class="big">🎉 Τις βρήκες όλες!</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+    <div>⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} · ❌ ${G.miss} λάθος πατήματα · 💡 ${G.hints} βοήθειες</div>
+    ${G.lvl === LEVELS.length - 1 ? `<div class="big">🏆 Πέρασες και τα ${LEVELS.length} επίπεδα!</div>` : ''}
+    ${next ? `<button class="go" id="next">▶ Επίπεδο ${lvl + 2}: ${LEVELS[lvl + 1]} διαφορές</button>` : ''}
+    <button class="go" id="again" style="${next ? 'background:#607d8b;box-shadow:0 5px 0 #37474f' : ''}">${lvl >= 0 ? '↺ Ξανά το ίδιο επίπεδο' : '▶ Καινούργια εικόνα'}</button>`;
+  document.body.appendChild(o);
+  $('again').onclick = () => { o.remove(); start(Math.max(0, lvl)); };
+  if (next) $('next').onclick = () => { o.remove(); start(lvl + 1); };
+}
+$('go').onclick = () => start(0);
+$('toSetup').onclick = () => { G = null; document.querySelectorAll('.over').forEach(o => o.remove()); $('play').classList.remove('on'); $('setup').style.display = ''; $('toSetup').hidden = true; };
+
+// αυτοέλεγχος: κάθε θέμα βγάζει όσες διαφορές ζητήθηκαν, χωρίς να πέφτουν η μία πάνω στην άλλη
+for (const t in THEMES) for (const n of [3, 5, 7, 10]) for (let k = 0; k < 20; k++) {
+  const s = makeScene(t, n);
+  console.assert(s.diffs.length === n, t, n, s.diffs.length);
+}
+</script>
+</body>
+</html>

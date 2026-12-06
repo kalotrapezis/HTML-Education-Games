@@ -93,6 +93,7 @@
   .over .go { font-size: 22px; padding: 12px 30px; }
   .count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 160px; font-weight: bold; z-index: 6; pointer-events: none; text-shadow: 0 6px 16px rgba(0,0,0,.5); }
 </style>
+<script src="emoji.js"></script>
 </head>
 <body>
 <div class="back"><a href="abc.html">← Πίσω</a><button id="toSetup" hidden>⚙ Ρυθμίσεις</button></div>
@@ -106,6 +107,8 @@
     <div class="opt" data-v="m10"><span class="e">➕</span><span class="t">Πράξεις ως το 10</span><br><span class="d">+ και −</span></div>
     <div class="opt" data-v="m20"><span class="e">🔢</span><span class="t">Πράξεις ως το 20</span><br><span class="d">+ και −</span></div>
     <div class="opt" data-v="mul"><span class="e">✖️</span><span class="t">Προπαίδεια</span><br><span class="d">×</span></div>
+    <div class="opt" data-v="mdiv"><span class="e">➗</span><span class="t">Διαίρεση</span><br><span class="d">÷ της προπαίδειας</span></div>
+    <div class="opt" data-v="mall"><span class="e">🧮</span><span class="t">Όλες οι πράξεις</span><br><span class="d">+ − × ÷ μαζί</span></div>
   </div></div>
   <div class="box"><h2>Πώς παίζεις;</h2><div class="opts" data-k="how">
     <div class="opt on" data-v="tap"><span class="e">👆</span><span class="t">Πιάσε τα σωστά</span><br><span class="d">πάτα όσα ταιριάζουν στον στόχο</span></div>
@@ -149,6 +152,7 @@
 const $ = id => document.getElementById(id);
 const rnd = n => Math.floor(Math.random() * n);
 const pick = a => a[rnd(a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const UP = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ', LOW = 'αβγδεζηθικλμνξοπρστυφχψω';
 const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/Σ$/, 'Σ');
 const COLORS = ['#ffd23f', '#7CFC00', '#ff9ec4', '#9ad0ff', '#ffb347', '#d6a2ff', '#80ffdb'];
@@ -180,7 +184,19 @@ document.querySelectorAll('.opts').forEach(box => box.addEventListener('click', 
 
 /* ---------- περιεχόμενο ---------- */
 // κάθε στόχος: { html (μπάνερ), make(ok) → {text, html?, key} }  — key = τι γράφεις στο «Γράψ' τα»
+const OPS4 = ['+', '−', '×', '÷'];
+function mathFor(n, ops) {  // μια πράξη που κάνει n, με ένα από τα ops (× και ÷ μόνο της προπαίδειας)
+  for (const op of shuffle(ops.slice())) {
+    if (op === '+') { const a = rnd(n + 1); return { text: `${a}+${n - a}`, val: n }; }
+    if (op === '−') { const b = rnd(11); return { text: `${n + b}−${b}`, val: n }; }
+    if (op === '×') { const d = []; for (let a = 1; a <= 10; a++) if (n % a === 0 && n / a <= 10) d.push(a); if (d.length) { const a = pick(d); return { text: `${a}×${n / a}`, val: n }; } }
+    if (op === '÷' && n >= 1 && n <= 10) { const b = 1 + rnd(10); return { text: `${n * b}÷${b}`, val: n }; }
+  }
+  return { text: `${n}+0`, val: n };
+}
 function mathItem(kind) {
+  if (kind === 'mdiv') { const b = 1 + rnd(10), q = 1 + rnd(10); return { text: `${b * q}÷${b}`, val: q }; }
+  if (kind === 'mall') return mathFor(1 + rnd(20), OPS4);
   if (kind === 'mul') { const a = 1 + rnd(10), b = 1 + rnd(10); return { text: `${a}×${b}`, val: a * b }; }
   const max = kind === 'm10' ? 10 : 20;
   if (Math.random() < .5) { const a = rnd(max + 1), b = rnd(max - a + 1); return { text: `${a}+${b}`, val: a + b }; }
@@ -201,6 +217,13 @@ function newTarget(kind) {
     return { html: `Πιάσε: <b>${CATS[c]}</b>`, make: ok => wordItem(pick(ok ? yes : no), ok, false) };
   }
   // πράξεις: στόχος ένα αποτέλεσμα, σωστά όσα κάνουν τόσο
+  if (kind === 'mdiv' || kind === 'mall') {  // φτιάχνουμε κατευθείαν πράξεις με αποτέλεσμα n (ή κοντινό, για τα λάθος)
+    const ops = kind === 'mdiv' ? ['÷'] : OPS4, n = kind === 'mdiv' ? 1 + rnd(10) : 2 + rnd(19);
+    return { html: `Πιάσε ό,τι κάνει <b>${n}</b>`, make: ok => {
+      let m = n; while (!ok && m === n) m = Math.max(kind === 'mdiv' ? 1 : 0, Math.min(kind === 'mdiv' ? 10 : 30, n + pick([-3, -2, -1, 1, 2, 3])));
+      return { text: mathFor(m, ops).text, ok };
+    } };
+  }
   let n, tries = 0, sample;
   do { sample = mathItem(kind); n = sample.val; } while ((n < 2 || (kind === 'mul' && n < 6)) && ++tries < 50);
   return { html: `Πιάσε ό,τι κάνει <b>${n}</b>`, make: ok => {
@@ -208,6 +231,8 @@ function newTarget(kind) {
     return { text: sample.text, ok: true };
   } };
 }
+// αυτοέλεγχος: κάθε πράξη που φτιάχνουμε κάνει πράγματι n
+for (let n = 0; n <= 30; n++) { const m = mathFor(n, OPS4); console.assert(Function('return ' + m.text.replace('−', '-').replace('×', '*').replace('÷', '/'))() === n, m.text, n); }
 function wordItem(w, ok, pic) { return { text: show(w.w), html: (pic ? `<span class="em">${w.em}</span>` : '') + show(w.w), ok }; }
 // «Γράψ' τα»: ό,τι πέφτει χωρίς στόχο· key = τι πρέπει να γραφτεί
 // για το «Γράψ' τα»: χωρίς τόνους και ς = σ, αλλά κεφαλαία/μικρά μετράνε (γι' αυτό διαλέγεις «Γράμματα»)

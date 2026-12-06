@@ -41,15 +41,64 @@
   .scene { flex: 1; position: relative; overflow: hidden; min-height: 150px; background: linear-gradient(#7ec8ff, #c9ecff 65%); }
   .hills { position: absolute; left: 0; right: 0; bottom: 60px; height: 45%; opacity: .8;
     background: radial-gradient(ellipse 160px 110px at 120px 100%, #7cb342 98%, transparent) repeat-x, radial-gradient(ellipse 220px 140px at 300px 100%, #9ccc65 98%, transparent) repeat-x;
-    background-size: 400px 100%, 520px 100%; animation: slide 14s linear infinite; }
-  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: repeating-linear-gradient(90deg, #8d6e63 0 40px, #795548 40px 80px); border-top: 8px solid #558b2f; animation: slide2 2s linear infinite; }
-  .scene.stop .hills, .scene.stop .ground, .scene.stop .road { animation-play-state: paused; }
+    background-size: 400px 100%, 520px 100%; animation: slide 10s linear infinite; }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: repeating-linear-gradient(90deg, #8d6e63 0 40px, #795548 40px 80px); border-top: 8px solid #558b2f; animation: slide2 1.2s linear infinite; }
+  /* βάθος: βουνά αργά, λόφοι, δέντρα, έδαφος γρήγορα — ό,τι είναι πιο κοντά τρέχει πιο γρήγορα */
+  .mtn { position: absolute; left: 0; right: 0; bottom: 60px; height: 42%; opacity: .9;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200' preserveAspectRatio='none'><path fill='%237986cb' d='M0 200V120L90 40l80 70 90-90 100 100 90-60 110 80 90-110 90 70 60 20v80z'/><path fill='%23fff' d='M260 20l-26 26 14-6 12 10 12-9 14 5zM650 30l-20 24 12-6 10 10 12-9 17 5zM90 40L68 60l12-5 12 9 10-9 11 5z'/></svg>") repeat-x; background-size: 800px 100%; animation: mtn 45s linear infinite; }
+  @keyframes mtn { to { background-position: -800px 0; } }
+  .trees { position: absolute; left: 0; right: 0; bottom: 62px; height: 110px;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110'><rect x='58' y='60' width='10' height='50' fill='%236d4c41'/><circle cx='63' cy='48' r='28' fill='%23388e3c'/><circle cx='46' cy='62' r='18' fill='%2343a047'/><circle cx='82' cy='60' r='20' fill='%232e7d32'/><ellipse cx='200' cy='102' rx='30' ry='16' fill='%2366bb6a'/><ellipse cx='226' cy='100' rx='22' ry='18' fill='%234caf50'/><rect x='326' y='85' width='8' height='25' fill='%236d4c41'/><path fill='%231b5e20' d='M330 38l-35 57h70z'/><path fill='%232e7d32' d='M330 18l-28 48h56z'/><circle cx='440' cy='104' r='5' fill='%23e53935'/><circle cx='456' cy='102' r='5' fill='%23fdd835'/><circle cx='470' cy='105' r='5' fill='%23ec407a'/><rect x='533' y='70' width='9' height='40' fill='%235d4037'/><circle cx='538' cy='60' r='24' fill='%237cb342'/><circle cx='522' cy='72' r='14' fill='%238bc34a'/></svg>") repeat-x; background-size: 600px 110px; animation: trees 7s linear infinite; }
+  @keyframes trees { to { background-position: -600px 0; } }
+  .ground::before { content: ''; position: absolute; left: 0; right: 0; top: -20px; height: 14px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'><path fill='%23558b2f' d='M0 14l6-12 4 12 6-9 3 9 8-13 3 13 10-10 2 10 9-12 4 12 7-8 3 8 9-11 6 11z'/></svg>") repeat-x; background-size: 80px 14px; }
+  .sun { position: absolute; top: 7%; right: 10%; width: 74px; height: 74px; transition: transform 3s ease-in-out, filter 3s; }
+  .sun i { position: absolute; inset: -34px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,235,59,.55) 0 9deg, transparent 9deg 30deg); animation: spin 24s linear infinite; }
+  .sun::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fffde7, #ffd54f 55%, #ffa000); box-shadow: 0 0 40px 10px rgba(255,213,79,.6); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .bird { position: absolute; left: 100%; width: 60px; height: 30px; animation: fly linear infinite; }
+  .bird i { display: block; width: 100%; height: 100%; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'><path d='M2 6q9-6 18 6 9-12 18-6' fill='none' stroke='%23263238' stroke-width='3' stroke-linecap='round'/></svg>") center/contain no-repeat; animation: flap .28s ease-in-out infinite alternate; }
+  @keyframes fly { 0% { transform: translate(0, 0); } 50% { transform: translate(calc(-50vw - 60px), 30px); } 100% { transform: translate(calc(-100vw - 120px), -10px); } }
+  @keyframes flap { to { transform: scaleY(-.5); } }
+  /* η μέρα περνάει όσο προχωράς: απόγευμα, μετά νύχτα με αστέρια και φεγγάρι */
+  .sky { position: absolute; inset: 0; opacity: 0; transition: opacity 3s; }
+  .sky.dusk { background: linear-gradient(#ff8a65, #ffcc80 65%); }
+  .sky.night { background: radial-gradient(2px 2px at 20% 15%, #fff 99%, transparent), radial-gradient(2px 2px at 45% 8%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 70% 22%, #fff 99%, transparent), radial-gradient(2px 2px at 85% 10%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 10% 30%, #fff 99%, transparent), radial-gradient(1.5px 1.5px at 58% 30%, #fff 99%, transparent),
+    linear-gradient(#1a237e, #5c6bc0 70%); }
+  .shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 3s, background 3s; }
+  .scene.t1 .dusk { opacity: 1; } .scene.t1 .sun { transform: translateY(40%); filter: hue-rotate(-25deg) saturate(1.4); }
+  .scene.t1 .shade { opacity: 1; background: rgba(255,110,40,.13); }
+  .scene.t2 .night { opacity: 1; } .scene.t2 .sun { filter: grayscale(1) brightness(1.15); } .scene.t2 .sun i { opacity: 0; }
+  .scene.t2 .shade { opacity: 1; background: rgba(20,25,80,.38); }
+  /* σκόνη από τα πόδια του ήρωα */
+  .hero::before, .hero::after { content: ''; position: absolute; left: 28px; bottom: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.75); animation: dust .5s linear infinite; }
+  .hero::after { animation-delay: .25s; }
+  @keyframes dust { from { transform: translate(0, 0) scale(.3); opacity: .9; } to { transform: translate(-54px, -16px) scale(1.5); opacity: 0; } }
+  .spark { position: absolute; width: 12px; height: 12px; border-radius: 50%; pointer-events: none; z-index: 3; box-shadow: 0 0 8px currentColor; background: currentColor; }
+  .scene.stop .hills, .scene.stop .ground, .scene.stop .road, .scene.stop .mtn, .scene.stop .trees, .scene.stop .bird, .scene.stop .sun i { animation-play-state: paused; }
+  .scene.stop .hero::before, .scene.stop .hero::after, .scene.halt .hero::before, .scene.halt .hero::after { display: none; }
+  /* ο ήρωας σταματά για να κλωτσήσει, να χτυπήσει ή να ρίξει: σταματά και το τοπίο */
+  .scene.halt .hills, .scene.halt .ground, .scene.halt .mtn, .scene.halt .trees { animation-play-state: paused; }
   @keyframes slide { to { background-position: -400px 0, -520px 0; } }
   @keyframes slide2 { to { background-position: -80px 0; } }
   .sprite { position: absolute; font-size: 74px; line-height: 1; will-change: transform; }
   .hero { left: 6%; bottom: 52px; }
-  .hero span { display: inline-block; transform: scaleX(-1); animation: run .35s ease-in-out infinite alternate; }
-  @keyframes run { to { transform: scaleX(-1) translateY(-10px) rotate(-6deg); } }
+  .hero { bottom: 50px; }
+  .dizzy { position: absolute; left: 58px; bottom: 26px; font-size: 34px; animation: spin 1s linear infinite; pointer-events: none; }
+  .hero svg { width: 96px; height: 112px; display: block; overflow: visible; }
+  .opt .hv { display: flex; justify-content: center; }
+  .opt .hv svg { width: 46px; height: 54px; overflow: visible; }
+  /* τέρατα με σώμα: πόδια που βαδίζουν, χέρια, φτερά, μάτια που ανοιγοκλείνουν */
+  .mo svg { width: 86px; height: 86px; display: block; overflow: visible; }
+  .mo svg * { transform-box: view-box; }
+  .mo .lg { animation: step .32s ease-in-out infinite alternate; }
+  @keyframes step { from { transform: rotate(25deg); } to { transform: rotate(-25deg); } }
+  .mo .am { animation: wave .4s ease-in-out infinite alternate; }
+  @keyframes wave { from { transform: rotate(-35deg); } to { transform: rotate(30deg); } }
+  .mo .wg { animation: flap .2s ease-in-out infinite alternate; }
+  .mo .ey { animation: blink 3.6s infinite; }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
   .monster { bottom: 56px; }
   .monster .mo { display: inline-block; animation: wob .5s ease-in-out infinite alternate; }
   @keyframes wob { to { transform: translateY(-8px) rotate(5deg); } }
@@ -61,7 +110,6 @@
   .monster .hp i b { display: block; height: 100%; border-radius: 3px; background: #43a047; transition: width .2s; }
   .monster.front .hp { outline: 4px solid #ff9500; }
   .star { position: absolute; font-size: 40px; bottom: 80px; pointer-events: none; }
-  .fx { position: absolute; bottom: 60px; font-size: 90px; line-height: 1; pointer-events: none; z-index: 3; }
   .pow { position: absolute; bottom: 190px; font-size: 42px; font-weight: 900; color: #ffeb3b; -webkit-text-stroke: 2px #000; text-shadow: 3px 3px 0 #e53935; white-space: nowrap; pointer-events: none; z-index: 3; }
   .boom { position: absolute; font-size: 90px; bottom: 50px; pointer-events: none; }
   .hearts { position: absolute; top: 8px; left: 10px; font-size: 26px; }
@@ -127,6 +175,7 @@
   .over .big { font-size: 48px; font-weight: bold; }
   .over .go { font-size: 22px; padding: 12px 30px; }
 </style>
+<script src="emoji.js"></script>
 </head>
 <body>
 <div class="back"><a href="abc.html">← Πίσω</a><button id="toSetup" hidden>⚙ Ρυθμίσεις</button></div>
@@ -137,6 +186,12 @@
   <div class="box"><h2>Παιχνίδι</h2><div class="opts" data-k="mode">
     <div class="opt on" data-v="hero"><span class="e">🏃⭐👾</span><span class="t">Ο ήρωας και τα τέρατα</span><br><span class="d">κάθε σωστό γράμμα χτυπάει το τέρας· από κοντά με σπαθί, γροθιά ή κλωτσιά!</span></div>
     <div class="opt" data-v="race"><span class="e">🏎️🏁</span><span class="t">Αγώνας</span><br><span class="d">μέσα από το τιμόνι: κάθε γράμμα γκάζι, κάθε λέξη προσπέραση· στροφές, ταχύτητες, τρακαρίσματα!</span></div>
+  </div></div>
+  <div class="box"><h2>Ήρωας</h2><div class="opts" data-k="hero">
+    <div class="opt on" data-v="boy-blue"><span class="e hv"></span><span class="t">Αγόρι</span><br><span class="d">μπλε</span></div>
+    <div class="opt" data-v="boy-red"><span class="e hv"></span><span class="t">Αγόρι</span><br><span class="d">κόκκινο</span></div>
+    <div class="opt" data-v="girl-blue"><span class="e hv"></span><span class="t">Κορίτσι</span><br><span class="d">μπλε</span></div>
+    <div class="opt" data-v="girl-red"><span class="e hv"></span><span class="t">Κορίτσι</span><br><span class="d">κόκκινο</span></div>
   </div></div>
   <div class="box"><h2>Τι γράφεις;</h2><div class="opts" data-k="what">
     <div class="opt" data-v="letters"><span class="e">🔤</span><span class="t">Γράμματα</span><br><span class="d">ένα-ένα</span></div>
@@ -197,7 +252,7 @@ const snd = (k, a) => { try { GameSounds[k](a); } catch (e) {} };
 const MONSTERS = ['👾', '👻', '🐲', '🦖', '🐙', '🦂', '🧟', '🕷️', '🦇', '👹'];
 const GOAL = 15;  // τέρατα / λέξεις μέχρι τον τερματισμό
 
-const cfg = { mode: 'hero', what: 'short', players: '1', level: '2', hint: '1', kb: 'abc', osk: 'auto', cam: 'in' };
+const cfg = { hero: 'boy-blue', mode: 'hero', what: 'short', players: '1', level: '2', hint: '1', kb: 'abc', osk: 'auto', cam: 'in' };
 // οθόνη αφής; (πίνακας, tablet) — αλλιώς υποθέτουμε κανονικό πληκτρολόγιο
 const TOUCH = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
 let physKeys = false;  // πατήθηκε ήδη πλήκτρο σε κανονικό πληκτρολόγιο
@@ -302,12 +357,14 @@ function makeLane(p, two, list) {
   el.innerHTML = `<div class="bar"><span>${two ? (p ? '🔴 Παίκτης 2' : '🔵 Παίκτης 1') : '🧒'}</span><span class="cnt"></span>${race ? '<button class="camb"></button>' : ''}<span class="sp"></span><span class="sc"></span></div>
     <div class="scene${race ? ' race' : ''}">${race
       ? '<canvas></canvas><div class="act"></div>'
-      : '<div class="cloud" style="top:6%;animation-duration:40s">☁️</div><div class="cloud" style="top:20%;animation-duration:55s;animation-delay:-25s;font-size:44px">☁️</div><div class="cloud" style="top:12%;animation-duration:70s;animation-delay:-50s;font-size:80px">☁️</div>'
-        + '<div class="hills"></div><div class="ground"></div><div class="sprite hero"><span>🏃</span></div><div class="hearts"></div><div class="prog"><i></i><b>🏁</b></div>'}</div>
+      : '<div class="sky dusk"></div><div class="sky night"></div><div class="sun"><i></i></div>'
+        + '<div class="bird" style="top:14%;animation-duration:16s;animation-delay:-4s"><i></i></div><div class="bird" style="top:22%;animation-duration:19s;animation-delay:-11s;transform:scale(.7)"><i></i></div>'
+        + '<div class="cloud" style="top:6%;animation-duration:40s">☁️</div><div class="cloud" style="top:20%;animation-duration:55s;animation-delay:-25s;font-size:44px">☁️</div><div class="cloud" style="top:12%;animation-duration:70s;animation-delay:-50s;font-size:80px">☁️</div>'
+        + '<div class="mtn"></div><div class="hills"></div><div class="trees"></div><div class="ground"></div><div class="shade"></div><div class="sprite hero"></div><div class="hearts"></div><div class="prog"><i></i><b>🏁</b></div>'}</div>
     <div class="card"><span class="em"></span><span class="w"></span><span class="kh"></span></div>
     ${kbHtml()}`;
   const L = { el, p, two, race, list, idx: 0, pos: 0, done: 0, lives: 3, letters: 0, mistakes: 0, scene: el.querySelector('.scene'),
-    prog: !race && cfg.what === 'prog', level: 1, inLevel: 0 };
+    prog: !race && cfg.what === 'prog', level: 1, inLevel: 0, streak: 0 };
   L.total = list.reduce((a, x) => a + plain(x.t).length, 0);
   el.querySelector('.kb').hidden = !showOsk(two);
   el.querySelector('.kb').addEventListener('pointerdown', e => { const b = e.target.closest('button[data-k]'); if (b) { e.preventDefault(); type(L, b.dataset.k); } });
@@ -317,7 +374,10 @@ function makeLane(p, two, list) {
     b.onpointerdown = e => { e.preventDefault(); L.cam = L.cam === 'in' ? 'out' : 'in'; lbl(); };
   }
   if (race) Object.assign(L, { cv: el.querySelector('canvas'), act: el.querySelector('.act'), slow: 0, shake: 0, rev: 0, brake: 0, steer: 0, kick: 0, sky: 0, gear: 1, gearFlash: 0, crashT: 0 });
-  else { L.monsters = []; L.spawnT = 0; }
+  else {  // δύο παίκτες: ο 2ος παίρνει το άλλο χρώμα
+    L.monsters = []; L.spawnT = 0;
+    L.hero = makeHero(el.querySelector('.hero'), p ? cfg.hero.replace(/blue|red/, c => c === 'blue' ? 'red' : 'blue') : cfg.hero);
+  }
   L.t0 = performance.now();
   return L;
 }
@@ -341,6 +401,8 @@ function paint(L) {
   } else {
     L.el.querySelector('.hearts').textContent = L.two ? '' : '❤️'.repeat(Math.max(0, L.lives)) + '🖤'.repeat(Math.max(0, 3 - L.lives));
     L.el.querySelector('.prog i').style.width = (100 * (L.prog ? L.inLevel / PER_LEVEL : L.done / GOAL)) + '%';
+    const f = L.prog ? (L.level - 1) / LEVELS : L.done / GOAL;  // πρωί → απόγευμα → νύχτα
+    L.scene.classList.toggle('t1', f >= .4 && f < .75); L.scene.classList.toggle('t2', f >= .75);
     L.el.querySelector('.sc').textContent = L.prog ? `📈 Επίπεδο ${L.level}/${LEVELS} · ${STAGES[stageOf(L)][1]}` : `⭐ ${L.done}/${GOAL} · Επίπεδο ${lvl(L)}`;
   }
 }
@@ -349,14 +411,17 @@ function type(L, k) {
   if (!running || L.finished || L.allTyped) return;
   const f = !L.race && L.monsters[0];
   if (!L.race && !f) return;  // ανάμεσα σε δύο τέρατα: η λέξη θα πήγαινε χαμένη
+  if (L.down) return;  // έπεσε: πρώτα σηκώνεται
   const item = f ? f.item : L.list[L.idx]; if (!item) return;
   const t = plain(item.t);
   if (k !== t[f ? f.hits : L.pos]) {  // λάθος: δεν προχωράει, η κάρτα τρέμει
     L.mistakes++; paint(L);  // χωρίς ήχο: φαίνεται από την κάρτα που τρέμει
     const c = L.el.querySelector('.card'); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
     if (L.race) { L.brake = .5; L.slow = Math.max(L.slow, .3); SFX.screech(); }  // λάθος = φρένο
+    else stumble(L);
     return;
   }
+  L.streak = 0;
   L.letters++;  // χωρίς ήχο σε κάθε πλήκτρο: κουράζει· ήχος μόνο όταν τελειώνει η λέξη
   if (f) hit(L, f);
   else {  // αγώνας: κάθε γράμμα γκάζι· μέσα στη στροφή γυρίζει και το τιμόνι
@@ -371,14 +436,130 @@ function type(L, k) {
   showWord(L); paint(L);
 }
 
+/* ---- ο ήρωας: σώμα με αρθρώσεις (SVG) — τρέχει, κλωτσάει, χτυπάει, ρίχνει ---- */
+const HERO_COL = { blue: ['#1e88e5', '#0d47a1'], red: ['#e53935', '#9a1b1b'] };
+function heroSvg(kind) {
+  const [sex, col] = kind.split('-'), [sh, dk] = HERO_COL[col], skin = '#ffcc99', girl = sex === 'girl';
+  const pants = girl ? dk : '#37474f', hair = girl ? '#7b3f1d' : '#4e342e';
+  const leg = k => `<g data-j="t${k}"><line x1="50" y1="80" x2="50" y2="102" stroke="${pants}" stroke-width="11" stroke-linecap="round"/>`
+    + `<g data-j="s${k}"><line x1="50" y1="102" x2="50" y2="122" stroke="${pants}" stroke-width="9" stroke-linecap="round"/>`
+    + `<rect x="44" y="120" width="19" height="9" rx="4.5" fill="#fafafa" stroke="${dk}" stroke-width="2"/></g></g>`;
+  const arm = k => `<g data-j="a${k}"><line x1="50" y1="50" x2="50" y2="66" stroke="${sh}" stroke-width="9" stroke-linecap="round"/>`
+    + `<g data-j="f${k}"><line x1="50" y1="67" x2="50" y2="81" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/><circle cx="50" cy="83" r="5.5" fill="${skin}"/></g></g>`;
+  const hairPath = girl ? 'M40 34C36 14 58 9 67 23C60 20 52 21 46 22C43 26 42 30 40 34Z' : 'M40 31C38 15 56 10 66 21C62 20 59 22 55 20C51 23 46 22 43 21C42 24 41 27 40 31Z';
+  return `<svg viewBox="-10 0 120 140"><g data-j="body">`
+    + `<g style="filter:brightness(.75)">${arm('B')}${leg('B')}</g>${leg('F')}`
+    + `<rect x="47" y="37" width="7" height="9" fill="${skin}"/><rect x="40" y="44" width="21" height="40" rx="9" fill="${sh}"/>`
+    + `<path d="M50.5 54l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#fff" opacity=".9"/>`
+    + (girl ? `<path d="M39 72H62L68 92Q50 97 32 92Z" fill="${dk}"/>` : `<rect x="40" y="76" width="21" height="6" rx="2" fill="${dk}"/>`)
+    + (girl ? `<g data-j="pony"><path d="M42 21C30 19 26 33 30 46C33 37 37 31 43 28Z" fill="${hair}"/></g>` : '')
+    + `<circle cx="53" cy="28" r="13" fill="${skin}"/><path d="${hairPath}" fill="${hair}"/><circle cx="48.5" cy="30" r="2.6" fill="#f2b27f"/>`
+    + `<circle cx="59" cy="27" r="2.1" fill="#222"/><path d="M56.5 22.5l5-1" stroke="${hair}" stroke-width="1.6" stroke-linecap="round"/>`
+    + `<path d="M57 34q3.5 3 7 0" stroke="#7a3b2e" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="61" cy="31.5" r="2.4" fill="#ff8a80" opacity=".5"/>`
+    + (girl ? `<circle cx="42" cy="21" r="3.6" fill="${sh}"/>` : '')
+    + `${arm('F')}</g></svg>`;
+}
+// γωνίες σε μοίρες, θετικό = προς τα εμπρός (δεξιά)· κνήμη και πήχης σχετικά με τον μηρό/βραχίονα
+const JOINT = { tF: [50, 80], sF: [50, 102], tB: [50, 80], sB: [50, 102], aF: [50, 50], fF: [50, 67], aB: [50, 50], fB: [50, 67], pony: [42, 24] };
+const runPose = ph => { const s = Math.sin(ph), c = Math.cos(ph);
+  return { lean: 10, bob: -Math.abs(c) * 4, tF: 42 * s, sF: -12 - 75 * Math.max(0, -s), tB: -42 * s, sB: -12 - 75 * Math.max(0, s),
+    aF: -48 * s, fF: 75, aB: 48 * s, fB: 75, pony: -20 + 12 * c }; };
+const POSE = {
+  guard: { lean: 6, bob: 0, tF: 22, sF: -15, tB: -22, sB: -20, aF: 40, fF: 110, aB: 20, fB: 120, pony: -15 },
+  punch: { lean: 16, bob: 0, tF: 32, sF: -12, tB: -30, sB: -25, aF: 92, fF: 0, aB: 15, fB: 125, pony: -40 },
+  kick: { lean: -14, bob: -6, tF: 95, sF: -5, tB: -12, sB: -18, aF: -40, fF: 80, aB: 60, fB: 50, pony: -50 },
+  wind: { lean: -12, bob: 0, tF: 25, sF: -8, tB: -25, sB: -20, aF: -150, fF: 50, aB: 50, fB: 40, pony: -10 },
+  throw: { lean: 18, bob: 0, tF: 30, sF: -10, tB: -35, sB: -30, aF: 105, fF: 5, aB: -40, fB: 60, pony: -45 },
+  hurt: { lean: -28, bob: -4, tF: 30, sF: -40, tB: -5, sB: -30, aF: 150, fF: 30, aB: 130, fB: 30, pony: 30 },
+  trip: { lean: 35, bob: 4, tF: -10, sF: -60, tB: -50, sB: -30, aF: 120, fF: 20, aB: 150, fB: 10, pony: 30 },
+  fallen: { lean: 88, bob: 48, tF: -5, sF: -10, tB: 5, sB: -40, aF: 160, fF: 0, aB: 170, fB: 0, pony: 60 },
+  kneel: { lean: 25, bob: 30, tF: 80, sF: -95, tB: -15, sB: -105, aF: 60, fF: 40, aB: 30, fB: 40, pony: 0 },
+};
+// κάθε κίνηση: [στάση, πότε φτάνει εκεί (δευτ.)]· μετά ξανατρέχει
+const ACTS = { punch: [['guard', .07], ['punch', .14], ['punch', .32]], kick: [['guard', .08], ['kick', .17], ['kick', .36]],
+  throw: [['wind', .12], ['throw', .2], ['throw', .34]], hurt: [['hurt', .1], ['hurt', .5]],
+  trip: [['trip', .1], ['trip', .3]], fall: [['trip', .1], ['fallen', .35], ['fallen', 2.3], ['kneel', 2.7], ['kneel', 3]] };
+const FALL_T = 3;  // δευτερόλεπτα στο έδαφος μέχρι να ξανατρέξει
+function stumble(L) {  // λάθος γράμμα: σκοντάφτει· 3 λάθη στη σειρά: πέφτει κάτω και αργεί να σηκωθεί
+  if (++L.streak < 3) return heroAct(L, 'trip');
+  L.streak = 0; L.down = true; heroAct(L, 'fall'); snd('thud');
+  const z = document.createElement('div'); z.className = 'dizzy'; z.textContent = '💫'; L.el.querySelector('.hero').appendChild(z);
+  setTimeout(() => { L.down = false; z.remove(); }, FALL_T * 1000);
+}
+const HIT_AT = { punch: .14, kick: .17, throw: .2 };  // η στιγμή που βρίσκει το τέρας
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const mix = (a, b, f) => { const o = {}; for (const k in b) o[k] = (a[k] || 0) + (b[k] - (a[k] || 0)) * f; return o; };
+function makeHero(box, kind) {
+  box.innerHTML = heroSvg(kind);
+  const H = { J: {}, ph: 1, act: null };
+  box.querySelectorAll('[data-j]').forEach(g => H.J[g.dataset.j] = g);
+  heroApply(H, runPose(1));
+  return H;
+}
+function heroApply(H, p) {
+  for (const k in JOINT) if (H.J[k]) H.J[k].setAttribute('transform', `rotate(${(-p[k]).toFixed(1)} ${JOINT[k][0]} ${JOINT[k][1]})`);
+  H.J.body.setAttribute('transform', `translate(0 ${p.bob.toFixed(1)}) rotate(${p.lean.toFixed(1)} 50 80)`);
+  H.p = p;
+}
+function heroStep(H, dt) {
+  const a = H.act;
+  if (!a) { H.ph += dt * 12; return heroApply(H, runPose(H.ph)); }
+  const k = ACTS[a.name]; a.t += dt;
+  const i = k.findIndex(x => a.t < x[1]);
+  if (i >= 0) return heroApply(H, mix(i ? POSE[k[i - 1][0]] : a.from, POSE[k[i][0]], ease((a.t - (i ? k[i - 1][1] : 0)) / (k[i][1] - (i ? k[i - 1][1] : 0)))));
+  const last = k[k.length - 1], b = (a.t - last[1]) / .15;  // ξαναπιάνει το τρέξιμο από εκεί που σταμάτησε
+  heroApply(H, mix(POSE[last[0]], runPose(H.ph), ease(b)));
+  if (b >= 1) H.act = null;
+}
+function heroAct(L, name) {  // σταματά, κάνει την κίνηση και ξανατρέχει· σταματά και το τοπίο
+  const H = L.hero, k = ACTS[name];
+  H.act = { name, t: 0, from: H.p };
+  L.scene.classList.add('halt'); clearTimeout(H.tm);
+  H.tm = setTimeout(() => L.scene.classList.remove('halt'), (k[k.length - 1][1] + .1) * 1000);
+}
+document.querySelectorAll('[data-k=hero] .opt').forEach(o => { const H = makeHero(o.querySelector('.hv'), o.dataset.v); heroApply(H, runPose(1.3)); });
+
+// τέρατα: σώμα, μάτια, κέρατα ή αγκάθια, πόδια που βαδίζουν ή φτερά (κοιτάζουν αριστερά, προς τον ήρωα)
+const MONSTER_KINDS = [
+  { c: '#66bb6a', d: '#2e7d32', eyes: 1, horns: 1, legs: 2 },
+  { c: '#ab47bc', d: '#6a1b9a', eyes: 2, spikes: 1, legs: 2 },
+  { c: '#ff7043', d: '#bf360c', eyes: 3, legs: 4 },
+  { c: '#26a69a', d: '#00695c', eyes: 2, horns: 1, legs: 2, tall: 1 },
+  { c: '#ec407a', d: '#ad1457', eyes: 2, wings: 1 },
+  { c: '#5c6bc0', d: '#283593', eyes: 1, wings: 1, horns: 1 },
+  { c: '#8d6e63', d: '#4e342e', eyes: 2, legs: 2, spikes: 1, tall: 1 },
+  { c: '#fdd835', d: '#f57f17', eyes: 3, legs: 2 },
+];
+function monsterSvg(k) {
+  const ty = k.tall ? 24 : 27, d = k.d;
+  let s = '<svg viewBox="0 0 100 100">';
+  if (k.wings) s += `<g class="wg" style="transform-origin:50px 50px"><path d="M50 50C70 18 95 24 99 40C91 37 88 48 80 45C76 54 70 50 50 58Z" fill="${d}"/><path d="M50 50C30 18 5 24 1 40C9 37 12 48 20 45C24 54 30 50 50 58Z" fill="${d}"/></g>`
+    + `<path d="M42 76l-3 9M58 76l3 9" stroke="${d}" stroke-width="4" stroke-linecap="round"/>`;
+  else (k.legs === 4 ? [28, 40, 60, 72] : [40, 60]).forEach((x, i) => {
+    s += `<g class="lg" style="transform-origin:${x}px 72px;animation-delay:${i % 2 ? -.32 : 0}s"><rect x="${x - 5}" y="70" width="10" height="20" rx="5" fill="${d}"/><ellipse cx="${x - 4}" cy="91" rx="9" ry="5" fill="${d}"/></g>`;
+  });
+  if (!k.wings) s += `<g class="am" style="transform-origin:26px 52px"><path d="M26 52L12 60" stroke="${d}" stroke-width="7" stroke-linecap="round"/><circle cx="11" cy="61" r="5" fill="${d}"/></g>`
+    + `<g class="am" style="transform-origin:74px 52px;animation-delay:-.2s"><path d="M74 52L88 60" stroke="${d}" stroke-width="7" stroke-linecap="round"/><circle cx="89" cy="61" r="5" fill="${d}"/></g>`;
+  if (k.spikes) s += `<path d="M30 ${ty + 8}l5-14 6 11 6-14 6 14 6-11 5 14z" fill="${d}"/>`;
+  if (k.horns) s += `<path d="M34 ${ty + 6}L27 ${ty - 10}L42 ${ty + 1}ZM66 ${ty + 6}L73 ${ty - 10}L58 ${ty + 1}Z" fill="#fff8e1" stroke="${d}" stroke-width="1.5"/>`;
+  s += k.tall ? `<rect x="24" y="24" width="52" height="52" rx="22" fill="${k.c}" stroke="${d}" stroke-width="2.5"/>` : `<ellipse cx="50" cy="52" rx="28" ry="25" fill="${k.c}" stroke="${d}" stroke-width="2.5"/>`;
+  s += `<ellipse cx="47" cy="62" rx="15" ry="9" fill="#fff" opacity=".22"/>`;
+  [[[46, 45, 11]], [[38, 45, 8], [57, 45, 8]], [[33, 47, 6], [47, 39, 7], [61, 47, 6]]][k.eyes - 1].forEach(([x, y, r]) => {
+    s += `<g class="ey" style="transform-origin:${x}px ${y}px;animation-delay:-${(Math.random() * 3).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${d}" stroke-width="1.5"/>`
+      + `<circle cx="${x - r * .35}" cy="${y + r * .1}" r="${r * .5}" fill="#222"/><circle cx="${x - r * .5}" cy="${y - r * .2}" r="${r * .17}" fill="#fff"/></g>`;
+  });
+  s += `<path d="M34 61Q46 74 61 61Z" fill="#4a1520"/><path d="M38 62L41 66.5L44 62.6ZM51 62.7L54 66.8L57 62.2Z" fill="#fff"/>`;
+  return s + '</svg>';
+}
+
 /* ---- ο ήρωας ---- */
 function spawnMonster(L) {  // κάθε τέρας φέρνει τη δική του λέξη
   if (L.idx >= L.list.length - 1) L.list.push(...makeList(10, kindOf(L)));
   const item = L.list[L.idx++];
-  const m = document.createElement('div'); m.className = 'sprite monster'; m.innerHTML = `<div class="hp"></div><span class="mo">${pick(MONSTERS)}</span>`;
+  const kind = pick(MONSTER_KINDS);
+  const m = document.createElement('div'); m.className = 'sprite monster'; m.innerHTML = `<div class="hp"></div><span class="mo">${monsterSvg(kind)}</span>`;
   L.scene.appendChild(m);
-  const em = m.querySelector('.mo').textContent;
-  const M = { el: m, x: L.scene.clientWidth + 10, item, t: plain(item.t), hits: 0, ph: Math.random() * 6, fly: ['👻', '🦇', '🐲'].includes(em) };
+  const M = { el: m, x: L.scene.clientWidth + 10, item, t: plain(item.t), hits: 0, ph: Math.random() * 6, fly: !!kind.wings };
   L.monsters.push(M); drawHp(M);
   if (L.monsters.length === 1) showWord(L);
 }
@@ -387,32 +568,41 @@ function drawHp(M) {
     + `<i><b style="width:${100 * (1 - M.hits / M.t.length)}%"></b></i>`;
 }
 // σώμα με σώμα: [όπλο, επιφώνημα, κίνηση]
-const MELEE = [
-  ['🗡️', 'ΤΣΑΦ!', [{ transform: 'translate(-30px,-30px) rotate(-90deg) scale(.8)' }, { transform: 'translate(10px,10px) rotate(110deg) scale(1.5)' }]],
-  ['🤜', 'ΜΠΑΜ!', [{ transform: 'translateX(-90px) scale(.6)' }, { transform: 'translateX(10px) scale(1.6)' }]],
-  ['🦵', 'ΓΚΝΤΟΥΠ!', [{ transform: 'translate(-60px,50px) rotate(70deg)' }, { transform: 'translate(10px,-20px) rotate(-30deg) scale(1.5)' }]],
-];
+const MELEE = [['punch', 'ΜΠΑΜ!'], ['kick', 'ΓΚΝΤΟΥΠ!'], ['punch', 'ΠΑΦ!'], ['kick', 'ΤΣΑΦ!']];
 function hit(L, M) {  // κάθε σωστό γράμμα χτυπάει το πρώτο τέρας· με το τελευταίο γράμμα πεθαίνει
   M.hits++; drawHp(M);
   const dead = M.hits >= M.t.length;
   if (dead) L.monsters.shift();
-  const done = () => dead ? die(L, M) : M.el.querySelector('.mo').animate([{ filter: 'brightness(3)', transform: 'translateX(16px) rotate(15deg)' }, { filter: 'none', transform: 'none' }], 250);
+  const done = () => (sparks(L, M, dead ? 16 : 7), dead ? die(L, M) : M.el.querySelector('.mo').animate([{ filter: 'brightness(3)', transform: 'translateX(16px) rotate(15deg)' }, { filter: 'none', transform: 'none' }], 250));
   if (M.x < nearX(L)) {  // πολύ κοντά: σπαθί, γροθιά ή κλωτσιά
-    const [em, word, kf] = pick(MELEE);
-    L.el.querySelector('.hero').animate([{ transform: 'none' }, { transform: `translateX(${Math.max(0, Math.min(120, M.x - heroX(L) - 30))}px) scale(1.15)` }, { transform: 'none' }], 300);
-    const fx = document.createElement('div'); fx.className = 'fx'; fx.textContent = em; fx.style.left = (M.x - 40) + 'px'; L.scene.appendChild(fx);
-    fx.animate(kf, { duration: 220, easing: 'ease-out' }).onfinish = () => { fx.remove(); done(); };
+    const [act, word] = pick(MELEE);
+    heroAct(L, act);
+    L.el.querySelector('.hero').animate([{ transform: 'none' }, { transform: `translateX(${Math.max(0, Math.min(120, M.x - heroX(L) - 40))}px)` }, { transform: 'none' }], 380);
+    setTimeout(done, HIT_AT[act] * 1000);
     const p = document.createElement('div'); p.className = 'pow'; p.textContent = word; p.style.left = (M.x - 10) + 'px'; L.scene.appendChild(p);
     p.animate([{ transform: 'scale(.3) rotate(-15deg)' }, { transform: 'scale(1.3) rotate(8deg)', offset: .35 }, { transform: 'translateY(-30px)', opacity: 0 }], 750).onfinish = () => p.remove();
     if (!dead) M.x += 40;  // το σπρώχνει λίγο πίσω
     return;
   }
-  L.el.querySelector('.hero').animate([{ transform: 'none' }, { transform: 'translateY(-16px) rotate(-10deg) scale(1.08)' }, { transform: 'none' }], 200);  // ρίχνει
+  heroAct(L, 'throw');  // παίρνει φόρα και ρίχνει το αστέρι
+  setTimeout(() => {
   const s = document.createElement('div'); s.className = 'star'; s.textContent = '⭐'; L.scene.appendChild(s);
   const x0 = heroX(L) + 10;
   s.animate([{ transform: `translateX(${x0}px) rotate(0)` }, { transform: `translateX(${M.x}px) rotate(540deg)` }], { duration: 120 + Math.max(0, M.x - x0) / 4, easing: 'linear' }).onfinish = () => { s.remove(); done(); };
+  }, HIT_AT.throw * 1000);
+}
+function sparks(L, M, n) {  // χρωματιστές σπίθες πετάγονται από το τέρας
+  const y = parseFloat((/,\s*(-?[\d.]+)px/.exec(M.el.style.transform) || [])[1]) || 0;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div'), a = Math.random() * 6.28, r = 50 + Math.random() * 70;
+    s.className = 'spark'; s.style.color = pick(['#ffeb3b', '#ff9800', '#f44336', '#ffffff', '#76ff03', '#40c4ff']);
+    s.style.left = (M.x + 37) + 'px'; s.style.bottom = (90 - y) + 'px'; L.scene.appendChild(s);
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r + 30}px) scale(.2)`, opacity: 0 }],
+      { duration: 450 + Math.random() * 300, easing: 'cubic-bezier(.2,.8,.4,1)' }).onfinish = () => s.remove();
+  }
 }
 function die(L, M) {  // πετάει στον αέρα στριφογυρίζοντας
+  L.scene.animate([{ transform: 'none' }, { transform: 'translate(-7px,4px)' }, { transform: 'translate(6px,-4px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'none' }], 300);
   M.el.querySelector('.hp').remove();
   M.el.querySelector('.mo').animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(90px,-160px) rotate(720deg) scale(.3)', opacity: 0 }], { duration: 650, easing: 'ease-out', fill: 'forwards' }).onfinish = () => M.el.remove();
   const b = document.createElement('div'); b.className = 'boom'; b.textContent = '💥'; b.style.left = M.x + 'px'; L.scene.appendChild(b);
@@ -659,6 +849,7 @@ function loop(t) {
     if (L.finished) continue;
     if (!L.race) {
       const W = L.scene.clientWidth;
+      heroStep(L.hero, dt);
       L.spawnT -= dt;
       if (L.spawnT <= 0 && L.monsters.length < maxOn(L)) { spawnMonster(L); L.spawnT = crossT(L, 6) * .4; }
       L.monsters.forEach((M, i) => {
@@ -672,7 +863,7 @@ function loop(t) {
       const M = L.monsters[0];
       if (M && M.x < heroX(L)) {  // σε έφτασε
         L.monsters.shift(); M.el.remove(); snd('wrong');
-        const h = L.el.querySelector('.hero'); h.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-30px) rotate(-20deg)' }, { transform: 'translateX(0)' }], 500);
+        if (!L.down) heroAct(L, 'hurt'); L.el.querySelector('.hero').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-30px)' }, { transform: 'translateX(0)' }], 500);
         if (L.two) L.done = Math.max(0, L.done - 1); else L.lives--;
         showWord(L); paint(L);
         if (!L.two && L.lives <= 0) { finish(L, true); continue; }
