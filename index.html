@@ -142,6 +142,7 @@
   .qr span { display: block; margin-top: 4px; opacity: 0.85; }
 </style>
 <script src="emoji.js"></script>
+<script src="keys.js"></script>
 </head>
 <body>
 <h1>🎮 Διαδραστικά Παιχνίδια</h1>
@@ -440,6 +441,18 @@
     </div>
     <div class="desc">Φτιάχνουμε τα δικά μας κόμικς: βάζουμε φόντο και ήρωες, προσθέτουμε συννεφάκια με διαλόγους και αποθηκεύουμε την ιστορία μας. Δουλεύει μέσα από τον browser, χωρίς εγκατάσταση. Ανοίγει σε νέα καρτέλα.</div>
     <div class="fact">Χωρίς λογαριασμό — η έτοιμη εικόνα κατεβαίνει ως αρχείο, οπότε τα παιδιά τη βάζουν εύκολα σε κείμενο ή παρουσίαση.</div>
+  </a>
+  <a class="card" href="https://www.canva.com/abc" target="_blank" rel="noopener noreferrer">
+    <div class="header">
+      <div class="emoji">🎨</div>
+      <div>
+        <div class="name">Canva</div>
+        <div class="year">Δ′–ΣΤ′</div>
+      </div>
+    </div>
+    <div class="desc">Ξεκινάμε το μάθημα στο Canva: γράφουμε τον κωδικό που δίνει ο/η εκπαιδευτικός ή συνδεόμαστε με το όνομα χρήστη μας. Ανοίγει σε νέα καρτέλα.</div>
+    <div class="fact"><b>Για τον/την εκπαιδευτικό:</b> πρώτα ξεκινάς <b>εκπαιδευτική συνεδρία</b> από τον δικό σου λογαριασμό στο Canva για την Εκπαίδευση· αυτή δίνει τον κωδικό που γράφουν τα παιδιά.</div>
+    <div class="fact">Μετά φτιάχνουμε παρουσιάσεις, αφίσες και κάρτες με έτοιμα πρότυπα: αλλάζουμε κείμενο, βάζουμε εικόνες και σχήματα.</div>
   </a>
 </div>
 
@@ -987,6 +1000,18 @@
       <a class="qr" href="https://getartcraft.com/apps/pdfcraft#get-it" target="_blank" rel="noopener noreferrer"><img src="thumbs/qr/pdfcraft-site.png" alt="QR: Σελίδα λήψης"><span>Σελίδα λήψης</span></a>
     </div>
   </div>
+  <div class="card prog">
+    <img class="logo" src="thumbs/logos/canva.png" alt="Λογότυπο Canva">
+    <div class="name">Canva</div>
+    <div class="year">Δωρεάν για σχολεία · Windows, macOS, στον browser</div>
+    <div class="desc">Σχέδιο με έτοιμα πρότυπα: παρουσιάσεις, αφίσες, κάρτες και βίντεο. Σέρνεις εικόνες, σχήματα και κείμενο πάνω στη σελίδα.</div>
+    <div class="howto"><b>Πώς το βάζω:</b> Κατέβασε την εφαρμογή για τον υπολογιστή ή άνοιξε το canva.com στον browser, χωρίς εγκατάσταση. Στο σχολείο μπαίνεις με τον κωδικό της τάξης.</div>
+    <div class="fact"><b>Πρόσεχε:</b> Θέλει πάντα ίντερνετ και λογαριασμό. Τα σχέδια μένουν στο Canva· για να τα κρατήσεις στον υπολογιστή πάτα Κοινή χρήση → Λήψη.</div>
+    <a class="dl" href="https://www.canva.com/download/" target="_blank" rel="noopener noreferrer">⬇ Σελίδα λήψης — canva.com/download</a>
+    <div class="qrs">
+      <a class="qr" href="https://www.canva.com/download/" target="_blank" rel="noopener noreferrer"><img src="thumbs/qr/canva-site.png" alt="QR: Σελίδα λήψης"><span>Σελίδα λήψης</span></a>
+    </div>
+  </div>
 </div>
 <h2 class="category">🧸 Τα Πρώτα μου Παιχνίδια · Α΄–Γ΄ τάξη</h2>
 <div class="grid">
@@ -1192,7 +1217,7 @@ cats.forEach(c => {
 });
 function show(sel, sec) {
   cats.forEach(c => {
-    const on = c === sel, menu = on && c.secs && sec === undefined;
+    const on = c === sel, menu = !!(on && c.secs && sec === undefined);  // boolean: toggle(x, undefined) flips instead of setting
     [c.h, ...c.extra].forEach(e => e.classList.toggle('off', !on));
     c.grid.classList.toggle('off', !on || menu);
     if (c.subnav) c.subnav.classList.toggle('off', !menu);
@@ -1202,7 +1227,7 @@ function show(sel, sec) {
   nav.classList.toggle('off', !!sel);
   back.classList.toggle('off', !sel);
   back.textContent = sel && sel.secs && sec !== undefined ? `⬅ Πίσω στο ${sel.letter}` : '⬅ Πίσω στις κατηγορίες';
-  document.querySelector('.subtitle').textContent = !sel ? 'Διάλεξε κατηγορία' : sel.secs && sec === undefined ? 'Διάλεξε ενότητα' : 'Διάλεξε παιχνίδι';
+  document.querySelector('.subtitle').textContent = !sel ? 'Διάλεξε κατηγορία · ή πάτα το γράμμα της' : (sel.secs && sec === undefined ? 'Διάλεξε ενότητα' : 'Διάλεξε παιχνίδι') + ' · ή πάτα τον αριθμό · Esc πίσω';
   scrollTo(0, 0);
 }
 // κάθε κατηγορία έχει δικό της σύνδεσμο (#programs, #b …) ώστε να ανοίγει κατευθείαν από QR
@@ -1232,6 +1257,30 @@ function fromHash() {
 }
 addEventListener('hashchange', fromHash);
 fromHash();
+// Πληκτρολόγιο: γράμμα → κατηγορία (Ζ ή z, ίδιο πλήκτρο σε ελληνικά και αγγλικά), αριθμός → ενότητα ή κάρτα, Esc/Backspace → πίσω.
+const KEYS = ['KeyA', 'KeyB', 'KeyG', 'KeyD', 'KeyE', 'KeyZ', 'KeyH', 'KeyU', 'KeyI', 'KeyK', 'KeyL', 'KeyM'];
+let num = '', numT;
+addEventListener('keydown', e => {
+  const player = document.getElementById('player');  // στο Διαδραστικά.html: παιχνίδι ανοιχτό από πάνω
+  if (e.ctrlKey || e.altKey || e.metaKey || (player && !player.hidden) || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  const [slug, k] = location.hash.slice(1).split('/'), c = cats.find(x => x.slug === slug);
+  if (e.key === 'Escape' || e.key === 'Backspace') { if (c) { e.preventDefault(); back.onclick(); } return; }
+  if (!c) { const i = KEYS.indexOf(e.code); if (cats[i]) location.hash = cats[i].slug; return; }
+  if (!/^[0-9]$/.test(e.key)) return;
+  const sec = c.secs && k ? c.secs[k - 1] : null;
+  const items = c.secs && !sec ? c.secs : (sec ? sec.slice(1) : [...c.grid.querySelectorAll('.card')]).filter(x => !x.classList.contains('nonum'));
+  num += e.key; clearTimeout(numT);
+  const go = () => {
+    const n = +num; num = '';
+    if (n < 1 || n > items.length) return;
+    if (c.secs && !sec) { location.hash = c.slug + '/' + n; return; }
+    const card = items[n - 1];
+    card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    card.classList.remove('blink'); void card.offsetWidth; card.classList.add('blink');
+    if (card.tagName === 'A') setTimeout(() => card.click(), 400);  // κάρτες προγραμμάτων δεν ανοίγουν: μόνο δείχνονται
+  };
+  if (+num * 10 > items.length) go(); else numT = setTimeout(go, 900);  // περιμένει 2ο ψηφίο μόνο αν χωράει
+});
 </script>
 </body>
 </html>
