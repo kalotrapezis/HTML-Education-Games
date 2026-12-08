@@ -20,8 +20,10 @@
   .box { background: rgba(0,0,0,.35); border-radius: 16px; padding: 14px 20px; width: 100%; max-width: 860px; }
   .box h2 { color: #ffb347; font-size: 18px; margin-bottom: 10px; }
   .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-  .opts.lv { grid-template-columns: 90px repeat(4, 1fr); }
-  .tier { align-self: center; font-weight: bold; color: #ffd23f; } .tier small { color: #fff; opacity: .75; font-weight: normal; }
+  .opts.lv { grid-template-columns: repeat(4, 1fr); }
+  /* χρώμα δυσκολίας στο πάνω περίγραμμα: πράσινο εύκολο, πορτοκαλί μέτριο, κόκκινο δύσκολο */
+  .opt.t0 { border-top-color: #66bb6a; } .opt.t1 { border-top-color: #ffa726; } .opt.t2 { border-top-color: #ef5350; }
+  .opt .lvt { font-size: 13px; font-weight: bold; }
   .opt { background: rgba(255,255,255,.08); border: 3px solid transparent; border-radius: 14px; padding: 10px; cursor: pointer; text-align: center; }
   .opt:hover { border-color: rgba(255,179,71,.5); }
   .opt.on { border-color: #ffb347; background: rgba(255,179,71,.2); }
@@ -70,6 +72,8 @@
 <script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
+<script>var THEME_SCREEN = '#setup';  // το θέμα της αρχικής (seasons.js) μόνο στην οθόνη ρυθμίσεων</script>
+<script src="seasons.js"></script>
 </head>
 <body>
 <div class="back"><a href="index.html">← Πίσω</a><button id="toSetup" hidden>⚙ Ρυθμίσεις</button></div>
@@ -80,6 +84,7 @@
   <div class="box"><h2>Παιχνίδι</h2><div class="opts" data-k="mode">
     <div class="opt on" data-v="pay"><span class="e">🛒</span><span class="t">Χρήματα</span><br><span class="d">είσαι ο αγοραστής: πλήρωσε ακριβώς την τιμή</span></div>
     <div class="opt" data-v="change"><span class="e">🧾</span><span class="t">Δίνω ρέστα</span><br><span class="d">είσαι ο ταμίας: δώσε στον πελάτη τα ρέστα του</span></div>
+    <div class="opt" data-v="mix"><span class="e">🔀</span><span class="t">Και τα δύο</span><br><span class="d">μια φορά αγοράζεις, μια δίνεις ρέστα, στην τύχη</span></div>
   </div></div>
   <div class="box"><h2>Επίπεδο · εύκολο, μέτριο, δύσκολο · με πόσα προϊόντα</h2><div class="opts lv" data-k="lvl" id="lvls"></div></div>
   <div class="box"><h2>Ρυθμίσεις · τι χρήματα έχουμε</h2><div class="opts" id="money">
@@ -159,12 +164,11 @@ function parts(total, s, want) {
 // ---- ρυθμίσεις
 const cfg = { mode: 'pay', lvl: '1', coins: true, cents: false };
 { const h = (window.START_HASH || location.hash).slice(1); if (h === 'resta') cfg.mode = 'change'; }  // από την αρχική: xrimata.html#plirono / #resta
-// σε σειρές: Εύκολο 1 2 3 · Μέτριο 4 5 6 · Δύσκολο 7 8 9 10 · Άλλο 🎲 📈
-const tile = (v, t, d) => `<div class="opt${v === '1' ? ' on' : ''}" data-v="${v}"><span class="t">${t}</span><br><span class="d">${d}</span></div>`;
-const row = (head, tiles) => `<div class="tier">${head}</div>` + tiles.join('') + '<div></div>'.repeat(4 - tiles.length);
-$('lvls').innerHTML = TIERS.map(([nm, lo, hi], t) => row(`${nm}<br><small>${lo}–${hi} €</small>`,
-  LV.map(([tt, k], i) => tt === t ? tile(String(i + 1), i + 1, `${k} ${k > 1 ? 'προϊόντα' : 'προϊόν'}${i ? '' : ' · μαθαίνω'}`) : '').filter(Boolean))).join('')
-  + row('Άλλο', [tile('rand', '🎲', 'τυχαία · 0–100 €'), tile('all', '📈', 'από την αρχή ως το τέλος · 1→10')]);
+// τέσσερα σε κάθε σειρά: 1 2 3 4 · 5 6 7 8 · 9 10 🎲 📈 — η δυσκολία γραμμένη σε κάθε κουμπί και με χρώμα
+const tile = (v, t, d, cls = '') => `<div class="opt ${cls}" data-v="${v}"><span class="t">${t}</span><br><span class="d">${d}</span></div>`;
+$('lvls').innerHTML = LV.map(([t, k], i) => tile(String(i + 1), i + 1,
+  `<span class="lvt">${TIERS[t][0]}</span> · ${TIERS[t][1]}–${TIERS[t][2]} €<br>${k} ${k > 1 ? 'προϊόντα' : 'προϊόν'}${i ? '' : ' · μαθαίνω'}`, 't' + t)).join('')
+  + tile('rand', '🎲', 'τυχαία<br>0–100 €') + tile('all', '📈', 'από την αρχή<br>ως το τέλος · 1→10');
 document.querySelectorAll('.opts[data-k]').forEach(box => {
   box.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x.dataset.v === cfg[box.dataset.k]));
   box.addEventListener('click', e => {
@@ -197,7 +201,8 @@ function start(lvl, all = false) {
   if (G.demo) demo();
 }
 function round() {
-  const L = G.lvl || 1 + rnd(LEVELS), [t, k] = LV[L - 1], s = step(), lo = TIERS[t][1] * 100, hi = TIERS[t][2] * 100, n = (hi - lo) / s, pay = cfg.mode === 'pay';
+  G.pay = cfg.mode === 'mix' ? Math.random() < .5 : cfg.mode === 'pay';  // «Και τα δύο»: κάθε γύρος στην τύχη
+  const L = G.lvl || 1 + rnd(LEVELS), [t, k] = LV[L - 1], s = step(), lo = TIERS[t][1] * 100, hi = TIERS[t][2] * 100, n = (hi - lo) / s, pay = G.pay;
   const price = Math.max(lo + s * (pay ? 1 + rnd(n) : 1 + rnd(n - 1 || 1)), Math.min(k * s, hi - (pay ? 0 : s)));  // ≥ ένα ελάχιστο ποσό για κάθε προϊόν  // ρέστα: η τιμή μικρότερη από το πιο μεγάλο χαρτονόμισμα που δίνει ο πελάτης
   const ds = denoms();
   G.basket = k > 1; G.easy = t === 0;  // καλάθι: ο μαθητής βρίσκει μόνος του το σύνολο
@@ -244,7 +249,7 @@ function tap(b) {
 $('play').addEventListener('click', e => { const b = e.target.closest('button.m'); if (b && G && !G.lock) tap(b); });
 
 function check() {
-  const s = sum(), m = $('msg'), pay = cfg.mode === 'pay';
+  const s = sum(), m = $('msg'), pay = G.pay;
   if (s === G.target) {
     m.className = 'good'; m.textContent = pay ? '✅ Σωστά! Πλήρωσες ακριβώς ' + fmt(s) : '✅ Σωστά! Τα ρέστα είναι ' + fmt(s);
     snd('correct'); sparks($('tray')); G.lock = true;
@@ -276,7 +281,7 @@ async function point(me, el, text, act) {
   if (G !== me) throw 'stop';
 }
 async function demo() {
-  G.lock = true; const me = G, pay = cfg.mode === 'pay';
+  G.lock = true; const me = G, pay = G.pay;
   try {
     await sleep(600); if (G !== me) throw 'stop';
     await point(me, $('price'), 'Δες την τιμή: ' + fmt(G.price));
@@ -307,7 +312,7 @@ function end() {
   const stars = G.wrong === 0 ? 3 : G.wrong <= (G.all ? 10 : 2) ? 2 : 1, lvl = G.lvl, all = G.all, next = lvl && !all && lvl < LEVELS;
   const o = document.createElement('div'); o.className = 'over';
   o.innerHTML = `<div class="big">🎉 Μπράβο!</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
-    <div style="font-size:22px">${all ? 'Από την αρχή ως το τέλος' : lvl ? `Επίπεδο ${lvl} · ${lvName(lvl)}` : 'Τυχαία'}: ${G.done} ${cfg.mode === 'pay' ? 'αγορές' : 'φορές ρέστα'} · ${G.wrong ? G.wrong + (G.wrong === 1 ? ' λάθος' : ' λάθη') : 'χωρίς λάθος!'}</div>`
+    <div style="font-size:22px">${all ? 'Από την αρχή ως το τέλος' : lvl ? `Επίπεδο ${lvl} · ${lvName(lvl)}` : 'Τυχαία'}: ${G.done} ${{ pay: 'αγορές', change: 'φορές ρέστα' }[cfg.mode] || 'γύροι'} · ${G.wrong ? G.wrong + (G.wrong === 1 ? ' λάθος' : ' λάθη') : 'χωρίς λάθος!'}</div>`
     + (next ? `<button class="go" id="next">▶ Επίπεδο ${lvl + 1}: ${lvName(lvl + 1)}</button>` : lvl === LEVELS ? '<div class="big">🏆 Πέρασες και τα 10 επίπεδα!</div>' : '')
     + `<button class="go" id="again" style="${next ? 'background:#607d8b;box-shadow:0 5px 0 #37474f' : ''}">↺ Ξανά το ίδιο</button>`;
   document.body.appendChild(o);

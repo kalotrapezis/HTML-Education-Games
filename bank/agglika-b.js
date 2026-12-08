@@ -119,7 +119,7 @@ window.registerQuiz({
         { q: "Πώς λέμε «παπαγάλος» στα Αγγλικά;", answers: ["parrot", "rabbit", "horse", "mouse"], correct: 0, d: "medium" },
         { q: "Τι σημαίνει «horse»;", answers: ["άλογο", "αγελάδα", "κατσίκα", "χοίρος"], correct: 0, d: "easy" },
         { q: "Πώς λέμε «χάμστερ» στα Αγγλικά;", answers: ["hamster", "tortoise", "snake", "rat"], correct: 0, d: "easy" },
-        { q: "Τι σημαίνει «mouse»;", answers: ["ποντίκι", "ποντίκι υπολογιστή", "αρουραίος", "σκίουρος"], correct: 0, d: "medium" },
+        { q: "Τι σημαίνει «mouse»;", answers: ["ποντίκι", "γάτα", "αρουραίος", "σκίουρος"], correct: 0, d: "medium" },
         { q: "Πώς λέμε «χελώνα» στα Αγγλικά;", answers: ["tortoise", "hamster", "mouse", "snake"], correct: 0, d: "medium" },
         { q: "Τι σημαίνει «monkey»;", answers: ["μαϊμού", "ελέφαντας", "τίγρης", "καμηλοπάρδαλη"], correct: 0, d: "easy" },
         { q: "Τι σημαίνει «lion»;", answers: ["λιοντάρι", "τίγρης", "λύκος", "αρκούδα"], correct: 0, d: "easy" },

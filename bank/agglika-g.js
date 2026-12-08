@@ -32,7 +32,7 @@ window.registerQuiz({
         { q: "Πού κοιμόμαστε;", answers: ["in the kitchen", "in the bedroom", "in the cellar", "in the bathroom"], correct: 1, d: "easy" },
         { q: "Τι σημαίνει η λέξη «puzzle»;", answers: ["φύλλο", "μήνυμα", "γρίφος", "κλειδί"], correct: 2, d: "medium" },
         { q: "Σε ποια χώρα ζουν τα κοάλα και τα καγκουρό;", answers: ["China", "Crete", "Australia", "England"], correct: 2, d: "medium" },
-        { q: "Σε ποια χώρα ζουν τα πάντα;", answers: ["China", "Australia", "Crete", "Greece"], correct: 0, d: "hard" },
+        { q: "Σε ποια χώρα ζουν οι αρκούδες πάντα (panda);", answers: ["China", "Australia", "Crete", "Greece"], correct: 0, d: "hard" },
         { q: "Τι σημαίνει η λέξη «island»;", answers: ["λίμνη", "θάλασσα", "νησί", "δάσος"], correct: 2, d: "medium" },
         { q: "Τι σημαίνει η φράση «Nice to meet you»;", answers: ["Καλή αντάμωση.", "Χαίρω πολύ.", "Καλή όρεξη.", "Καλή τύχη."], correct: 1, d: "hard" }
       ],
@@ -73,7 +73,7 @@ window.registerQuiz({
         { q: "Συμπλήρωσε: «She ___ read the map.» (μπορεί)", answers: ["can", "cans", "is can", "have can"], correct: 0, d: "easy" },
         { q: "Ποια πρόταση είναι σωστή;", answers: ["Pandas can climb trees.", "Pandas cans climb trees.", "Pandas is can climb trees.", "Pandas are can climb trees."], correct: 0, d: "medium" },
         { q: "Πώς λέμε «Δεν μπορεί να τρέξει»;", answers: ["He can't run.", "He cants run.", "He not can run.", "He is can't run."], correct: 0, d: "medium" },
-        { q: "Ποια είναι η αρνητική απάντηση στο «Can you fly?»", answers: ["No, I can't.", "No, I cannot.", "No, I cann't.", "No, I not can."], correct: 0, d: "easy" },
+        { q: "Ποια είναι η αρνητική απάντηση στο «Can you fly?»", answers: ["No, I can't.", "No, I don't.", "No, I cann't.", "No, I not can."], correct: 0, d: "easy" },
         { q: "Συμπλήρωσε: «Koalas ___ swim but they can't fly.»", answers: ["can't", "can", "are", "have"], correct: 1, d: "medium" },
         { q: "Ποια ερώτηση είναι σωστή;", answers: ["Can the duck swim?", "Does the duck can swim?", "Is the duck can swim?", "The duck can swim?"], correct: 0, d: "medium" },
         { q: "Τι σημαίνει «I can run»;", answers: ["Μπορώ να τρέξω.", "Τρέχω κάθε μέρα.", "Τρέχω τώρα.", "Δεν μπορώ να τρέξω."], correct: 0, d: "easy" },
@@ -141,7 +141,7 @@ window.registerQuiz({
         { q: "«The stone is ___ the pond.» (μέσα στη)", answers: ["in", "on", "under", "at"], correct: 0, d: "medium" },
         { q: "Ποια πρόταση είναι σωστή;", answers: ["There are six flowers in the grass.", "There is six flowers in the grass.", "There are six flowers on the grass.", "There is six flower in the grass."], correct: 0, d: "hard" },
         { q: "Ποιος είναι ο πληθυντικός του «dress»;", answers: ["dresses", "dresss", "dress", "dressies"], correct: 0, d: "hard" },
-        { q: "«Is he ___ the playground?» (στην)", answers: ["in", "on", "under", "at"], correct: 0, d: "medium" },
+        { q: "«Is he ___ the playground?» (στην)", answers: ["in", "on", "under", "behind"], correct: 0, d: "medium" },
         { q: "Ποιος είναι ο πληθυντικός του «shoe»;", answers: ["shoes", "shoees", "shoies", "shoe"], correct: 0, d: "easy" },
         { q: "«The magic key is ___ the tree.» (κάτω από το)", answers: ["under", "in", "on", "between"], correct: 0, d: "easy" },
         { q: "Ποιος είναι ο πληθυντικός του «witch»;", answers: ["witches", "witchs", "witch", "witchies"], correct: 0, d: "hard" }
@@ -173,10 +173,10 @@ window.registerQuiz({
     {
       id: "g-n1", name: "Pre-Unit: Welcome to the Magic Letterland",
       questions: [
-        { q: "Στο τραγούδι της αλφαβήτας: «A is for ___».", answers: ["apple", "ant", "arm", "bag"], correct: 0, d: "easy" },
+        { q: "Στο τραγούδι της αλφαβήτας: «A is for ___».", answers: ["apple", "egg", "cat", "bag"], correct: 0, d: "easy" },
         { q: "Ποια λέξη αρχίζει από το γράμμα Q;", answers: ["cheese", "key", "kite", "queen"], correct: 3, d: "easy" },
         { q: "Τι σημαίνει η λέξη «umbrella»;", answers: ["παράθυρο", "ομπρέλα", "βάζο", "κουβέρτα"], correct: 1, d: "easy" },
-        { q: "Ποια λέξη δίνει το γράμμα X στο αλφάβητο του βιβλίου;", answers: ["box", "fox", "zoo", "six"], correct: 0, d: "medium" },
+        { q: "Ποια λέξη δίνει το γράμμα X στο αλφάβητο του βιβλίου;", answers: ["box", "cat", "zoo", "dog"], correct: 0, d: "medium" },
         { q: "Ποια λέξη έχει τον ήχο «sh»;", answers: ["chips", "seal", "shell", "sea"], correct: 2, d: "medium" },
         { q: "Πώς λέμε «βάζο» στα αγγλικά;", answers: ["jar", "box", "vase", "violet"], correct: 2, d: "medium" },
         { q: "Σε ποια λέξη ακούγεται το «ch» όπως στο «chips»;", answers: ["shoe", "cheese", "ship", "teeth"], correct: 1, d: "hard" },

@@ -54,10 +54,15 @@
   .win { position: absolute; left: 50%; top: 45%; transform: translate(-50%,-50%); background: rgba(0,0,0,.75); padding: 20px 30px; border-radius: 20px; text-align: center; font-size: 26px; font-weight: bold; z-index: 3; }
   .win .big { font-size: 48px; }
   .win button { margin-top: 12px; font-size: 20px; padding: 10px 24px; }
+  /* την ώρα του παιχνιδιού το φόντο του θέματος θολό και ακίνητο, χωρίς το καφέ τραπέζι */
+  html.playing #season { filter: blur(6px); transform: scale(1.05); }
+  html.playing #season i, html.playing #season .wave { display: none; }
 </style>
 <script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
+<script>var THEME_SCREEN = 'body';  // το θέμα της αρχικής (seasons.js) σε όλο το παιχνίδι: ήρεμο, χωρίς κίνηση</script>
+<script src="seasons.js"></script>
 </head>
 <body>
 <div class="back"><a href="index.html">← Πίσω</a><button id="toSetup" hidden>⚙ Ρυθμίσεις</button></div>
@@ -318,9 +323,12 @@ function Board(lane, pic, cols, rows, kind, p, two) {
 
   function draw() {
     ctx.clearRect(0, 0, B.W, B.H);
-    ctx.fillStyle = '#3e2723'; ctx.fillRect(0, 0, B.W, B.H);  // τραπέζι
-    ctx.fillStyle = 'rgba(255,255,255,.04)'; for (let y = 0; y < B.H; y += 18) ctx.fillRect(0, y, B.W, 8);
-    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(B.bx - 6, B.by - 6, B.bw + 12, B.bh + 12);
+    if (!document.documentElement.classList.contains('season')) {  // με θέμα (seasons.js) χωρίς τραπέζι: φαίνεται το φόντο, θολό
+      ctx.fillStyle = '#3e2723'; ctx.fillRect(0, 0, B.W, B.H);  // τραπέζι
+      ctx.fillStyle = 'rgba(255,255,255,.04)'; for (let y = 0; y < B.H; y += 18) ctx.fillRect(0, y, B.W, 8);
+    }
+    // η θέση του παζλ: με θέμα συμπαγής (το φόντο φαίνεται μόνο γύρω), αλλιώς σκούρο πάνω στο τραπέζι
+    ctx.fillStyle = document.documentElement.classList.contains('season') ? '#141a2e' : 'rgba(0,0,0,.45)'; ctx.fillRect(B.bx - 6, B.by - 6, B.bw + 12, B.bh + 12);
     if (kind === 'slide') {
       for (const pc of B.pieces) {
         const tx = (pc.slot % cols), ty = Math.floor(pc.slot / cols);
@@ -453,7 +461,7 @@ async function start() {
   }
   const again = selected.length > n ? '▶ Επόμενη εικόνα' : '▶ Νέο παζλ';
   const arena = $('arena'); arena.innerHTML = '';
-  $('setup').style.display = 'none'; arena.classList.add('on'); $('toSetup').hidden = false;
+  $('setup').style.display = 'none'; arena.classList.add('on'); $('toSetup').hidden = false; document.documentElement.classList.add('playing');
   boards = [];
   // πρώτα όλες οι λωρίδες, μετά οι πίνακες: αλλιώς ο πρώτος μετριέται σε όλο το πλάτος
   const lanes = (two ? [0, 1] : [0]).map(p => {
@@ -511,7 +519,7 @@ document.addEventListener('keydown', e => {
   e.preventDefault(); b.arrow(...d);
 });
 $('go').onclick = () => { round = 0; start(); };
-$('toSetup').onclick = () => { cancelAnimationFrame(raf); boards = []; $('arena').classList.remove('on'); $('arena').innerHTML = ''; $('setup').style.display = ''; $('toSetup').hidden = true; };
+$('toSetup').onclick = () => { cancelAnimationFrame(raf); boards = []; $('arena').classList.remove('on'); $('arena').innerHTML = ''; $('setup').style.display = ''; $('toSetup').hidden = true; document.documentElement.classList.remove('playing'); };
 renderSizes(); renderPics();
 </script>
 </body>

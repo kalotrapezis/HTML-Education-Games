@@ -140,12 +140,49 @@
   .qr { text-decoration: none; color: #fff; text-align: center; font-size: 13px; }
   .qr img { width: 92px; height: 92px; background: #fff; border-radius: 8px; padding: 2px; display: block; }
   .qr span { display: block; margin-top: 4px; opacity: 0.85; }
+  /* Υψηλή αντίθεση (κύκλος «Υψηλή αντίθεση» κάτω κάτω ή F/J): μαύρο φόντο, λευκά γράμματα, κίτρινοι τίτλοι, χωρίς κίνηση και διαφάνειες */
+  html.hc body { background: #000; }
+  html.hc .card, html.hc .catcard, html.hc .intro { background: #000; border: 3px solid #fff; box-shadow: none; }
+  html.hc .card:hover, html.hc .catcard:hover { border-color: #00e5ff; transform: none; }
+  html.hc .category, html.hc .card .name, html.hc .catcard .name, html.hc .subcat, html.hc .card .year { color: #ffff00; }
+  html.hc .category { border-bottom-color: #ffff00; }
+  html.hc .card::before, html.hc .back, html.hc .dl { background: #ffff00; color: #000; }
+  html.hc .card .year { background: none; border: 2px solid #ffff00; }
+  html.hc .subcat, html.hc .card .fact, html.hc .intro { border-left-color: #ffff00; }
+  html.hc .subtitle, html.hc .card .desc, html.hc .card .fact, html.hc .catcard .count, html.hc .howto, html.hc .qr span { opacity: 1; }
+  html.hc .card.blink { animation: none; border-color: #ffff00; }
+  /* οι κάρτες κατηγοριών παίρνουν χρώμα inline από το icons.js: εδώ μένει μόνο το χρωματιστό περίγραμμα */
+  html.hc .catcard { background: #000 !important; border-width: 5px; }
+  html.hc .catcard .name { color: #ffff00 !important; text-shadow: none !important; }
+  html.hc .catcard .count { color: #fff !important; text-shadow: none !important; }
 </style>
+<script src="seasons.js"></script>
 <script src="icons.js"></script>
+<script src="voice.js"></script>
+<script src="voices/home/index.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
 </head>
 <body>
+<script>
+// Νέα διεύθυνση: kalotrapezis.github.io/abc. Η παλιά (HTML-Education-Games) μένει προς το παρόν και δουλεύει κανονικά·
+// μόνο όταν ανοίγει από εκεί, ένα μήνυμα δείχνει τη νέα (ίδια σελίδα, ίδιο #).
+function newHome(loc) {
+  var m = /^\/HTML-Education-Games(\/.*)?$/i.exec(loc.pathname);
+  return loc.hostname === 'kalotrapezis.github.io' && m ? 'https://kalotrapezis.github.io/abc' + (m[1] || '/') + loc.search + loc.hash : '';
+}
+(function () {
+  var to = newHome(location); if (!to) return;
+  var b = document.createElement('a');
+  b.href = to; b.id = 'movedNote';
+  b.innerHTML = '📢 Η σελίδα έχει <b>νέα, πιο σύντομη διεύθυνση</b>: <u>kalotrapezis.github.io/abc</u> — πάτα εδώ';
+  b.style.cssText = 'display:block;background:#ffd23f;color:#1e3c72;text-align:center;font:bold 17px Segoe UI,Arial,sans-serif;padding:8px 12px;text-decoration:none';
+  document.body.insertBefore(b, document.body.firstChild);
+  addEventListener('hashchange', function () { b.href = newHome(location); });
+})();
+console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/HTML-Education-Games/', search: '', hash: '#mathima/2' }) === 'https://kalotrapezis.github.io/abc/#mathima/2', 'newHome');
+console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', search: '', hash: '' }) === '', 'newHome on new');
+</script>
 <h1>🎮 Διαδραστικά Παιχνίδια</h1>
 <div class="subtitle">Διάλεξε κατηγορία</div>
 <div class="catnav" id="catnav">
@@ -171,6 +208,7 @@
       <div class="emoji">🪢</div>
       <div>
         <div class="name">Tug of War: Μαθηματικά</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη</div>
       </div>
     </div>
     <div class="desc">2 παίχτες σε σχοινί — ταυτόχρονα ή εναλλάξ. Πληκτρολόγιο/touch input με πράξεις (+, −, ×, ÷).</div>
@@ -180,22 +218,11 @@
     <div class="header">
       <div class="emoji">💶</div>
       <div>
-        <div class="name">Χρήματα</div>
+        <div class="name">Χρήματα &amp; Ρέστα</div>
         <div class="year">Τάξη Α-Γ</div>
       </div>
     </div>
-    <div class="desc">Είσαι ο αγοραστής: δες την τιμή και πλήρωσε ακριβώς, διαλέγοντας χαρτονομίσματα και κέρματα από το πορτοφόλι σου. Κέρματα και λεπτά στις ρυθμίσεις.</div>
-    <div class="fact">Εύκολο, μέτριο, δύσκολο, με 1 ως 4 προϊόντα μαζί · ως τα 100 €, τυχαία ή όλα από την αρχή ως το τέλος. Το επίπεδο 1 δείχνει πρώτα πώς παίζεται, με ένα χεράκι που πατάει για σένα.</div>
-  </a>
-  <a class="card" href="xrimata.html#resta">
-    <div class="header">
-      <div class="emoji">🧾</div>
-      <div>
-        <div class="name">Δίνω ρέστα</div>
-        <div class="year">Τάξη Α-Γ</div>
-      </div>
-    </div>
-    <div class="desc">Είσαι ο ταμίας: ο πελάτης πληρώνει με χαρτονόμισμα και εσύ του δίνεις σωστά τα ρέστα από το ταμείο.</div>
+    <div class="desc">Πληρώνω: είσαι ο αγοραστής και δίνεις ακριβώς την τιμή από το πορτοφόλι σου. Δίνω ρέστα: είσαι ο ταμίας και δίνεις στον πελάτη τα σωστά ρέστα. Το διαλέγεις στις ρυθμίσεις, μαζί με κέρματα και λεπτά.</div>
     <div class="fact">Εύκολο, μέτριο, δύσκολο, με 1 ως 4 προϊόντα μαζί · ως τα 100 €, τυχαία ή όλα από την αρχή ως το τέλος. Το επίπεδο 1 δείχνει πρώτα πώς παίζεται, με ένα χεράκι που πατάει για σένα.</div>
   </a>
   <a class="card" href="abc.html#count">
@@ -244,7 +271,7 @@
       <div class="emoji">🎗️</div>
       <div>
         <div class="name">Κρεμάλα</div>
-        <div class="year">~1850</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη · ~1850</div>
       </div>
     </div>
     <div class="desc">Μάντεψε τη λέξη γράμμα-γράμμα — γλώσσα & γεωγραφία Ελλάδας σε 5 επίπεδα.</div>
@@ -255,7 +282,7 @@
       <div class="emoji">🔤</div>
       <div>
         <div class="name">Βρες τη Λέξη</div>
-        <div class="year">2021</div>
+        <div class="year">Γ΄–ΣΤ΄ τάξη · 2021</div>
       </div>
     </div>
     <div class="desc">Ελληνικό Wordle — μάντεψε την κρυμμένη λέξη σε 6 προσπάθειες. Λέξεις ανά τάξη & μάθημα (από την τράπεζα του Παντογνώστη) με μεταβλητό μήκος.</div>
@@ -266,6 +293,7 @@
       <div class="emoji">🔎</div>
       <div>
         <div class="name">Κρυμμένες Λέξεις</div>
+        <div class="year">Γ΄–ΣΤ΄ τάξη</div>
       </div>
     </div>
     <div class="desc">Σύρε το δάχτυλο πάνω σε γειτονικά γράμματα — και διαγώνια, με στροφές — για να βρεις τις κρυμμένες λέξεις του μαθήματος.</div>
@@ -317,6 +345,7 @@
       <div class="emoji">🎨</div>
       <div>
         <div class="name">Pixel Art</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη</div>
       </div>
     </div>
     <div class="desc">Ζωγραφική σε τετράγωνα — με έτοιμα σχέδια, φόρτωση εικόνας ως αχνό overlay και βοήθεια χρωμάτων.</div>
@@ -327,7 +356,7 @@
       <div class="emoji">🧩</div>
       <div>
         <div class="name">Παζλ</div>
-        <div class="year">4 έως 70 κομμάτια · 1 ή 2 παίκτες</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη · 4 έως 200 κομμάτια · 1 ή 2 παίκτες</div>
       </div>
     </div>
     <div class="desc">Κλασικό παζλ με «αυτάκια», τετράγωνα κομμάτια ή συρόμενο. Έτοιμες ζωγραφιές ή φόρτωσε δικές σου φωτογραφίες. Δύο παίκτες: ποιος τελειώνει πρώτος — άλλη εικόνα, ίδια κομμάτια.</div>
@@ -337,7 +366,7 @@
       <div class="emoji">🃏</div>
       <div>
         <div class="name">Παιχνίδι Μνήμης</div>
-        <div class="year">Επίπεδα · ομάδες</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη · Επίπεδα · ομάδες</div>
       </div>
     </div>
     <div class="desc">Βρες τα ζευγάρια: εικόνες, λέξεις, γράμματα, πράξεις.</div>
@@ -347,7 +376,7 @@
       <div class="emoji">🔍</div>
       <div>
         <div class="name">Βρες τις Διαφορές</div>
-        <div class="year">Επίπεδα</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη · Επίπεδα</div>
       </div>
     </div>
     <div class="desc">Δύο εικόνες που μοιάζουν — τι άλλαξε; Μέτρα κιόλας!</div>
@@ -357,7 +386,7 @@
       <div class="emoji">⌨️</div>
       <div>
         <div class="name">Γράψε τη λέξη</div>
-        <div class="year">Τυφλό σύστημα</div>
+        <div class="year">Β΄–ΣΤ΄ τάξη · Τυφλό σύστημα</div>
       </div>
     </div>
     <div class="desc">Κοίτα την οθόνη, όχι τα πλήκτρα: κάθε χρώμα είναι ένα δάχτυλο. Στο δύσκολο το πληκτρολόγιο της οθόνης δείχνει το πλήκτρο, αλλά δεν πατιέται.</div>
@@ -367,7 +396,7 @@
       <div class="emoji">📝</div>
       <div>
         <div class="name">Κειμενογράφος</div>
-        <div class="year">Επίπεδα · ταχύτητα</div>
+        <div class="year">Γ΄–ΣΤ΄ τάξη · Επίπεδα · ταχύτητα</div>
       </div>
     </div>
     <div class="desc">Κείμενα που κυλούν σαν τηλεπρομπτερ, από μία σειρά πλήκτρων ως ολόκληρα κείμενα. Αποθηκεύεις και συνεχίζεις.</div>
@@ -377,7 +406,7 @@
       <div class="emoji">🏃</div>
       <div>
         <div class="name">Γράψε και Τρέξε</div>
-        <div class="year">1 ή 2 παίκτες</div>
+        <div class="year">Β΄–ΣΤ΄ τάξη · 1 ή 2 παίκτες</div>
       </div>
     </div>
     <div class="desc">Γράψε τη λέξη: ο ήρωας και τα τέρατα ή αγώνας αυτοκινήτων.</div>
@@ -387,7 +416,7 @@
       <div class="emoji">🌧️</div>
       <div>
         <div class="name">Βροχή από Γράμματα</div>
-        <div class="year">1 ή 2 παίκτες</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη · 1 ή 2 παίκτες</div>
       </div>
     </div>
     <div class="desc">Πιάσε τα σωστά γράμματα, λέξεις ή πράξεις + − × ÷ πριν φτάσουν στο γρασίδι.</div>
@@ -398,6 +427,7 @@
       <div class="emoji">🧠</div>
       <div>
         <div class="name">Παντογνώστης</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη</div>
       </div>
     </div>
     <div class="desc">Quiz πολλαπλής επιλογής 15 ερωτήσεων με λάιφλαϊνς (50:50, ψηφοφορία τάξης, βοήθεια δασκάλου). Φτιάξε δικά σου διαγωνίσματα με τη βοήθεια AI.</div>
@@ -408,7 +438,7 @@
       <div class="emoji">🎡</div>
       <div>
         <div class="name">Ο Τροχός των Γνώσεων</div>
-        <div class="year">2–4 ομάδες</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη · 2–4 ομάδες</div>
       </div>
     </div>
     <div class="desc">Γυρίστε τον μεγάλο τροχό με το χέρι — κουρδίστε τον σαν ελατήριο για ×2, ×3… — πείτε σύμφωνα, αγοράστε φωνήεντα και βρείτε την κρυμμένη φράση! Λεξούλες ανά κατηγορία, απαντήσεις από την ύλη (η ερώτηση είναι το στοιχείο) ή δικές σας φράσεις. Με ❓ ερωτήσεις για έξτρα πόντους.</div>
@@ -418,7 +448,7 @@
       <div class="emoji">🎲</div>
       <div>
         <div class="name">Ο Γύρος των Μαθημάτων</div>
-        <div class="year">2–4 ομάδες</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη · 2–4 ομάδες</div>
       </div>
     </div>
     <div class="desc">Ρίξτε το ζάρι και προχωρήστε γύρω-γύρω στην πίστα: κάθε χρώμα είναι ένα μάθημα της τάξης σας. Στα κουτάκια με ⭐ κερδίζετε το αστέρι του μαθήματος — νικά όποιος μαζέψει πρώτος όλα τα αστέρια. Ερωτήσεις από την ύλη· στην Α΄ και Β΄ τις διαβάζει η φωνή.</div>
@@ -449,7 +479,7 @@
       <div class="emoji">🔐</div>
       <div>
         <div class="name">Κρυπτογραφία Καίσαρα</div>
-        <div class="year">~58 π.Χ.</div>
+        <div class="year">Ε΄–ΣΤ΄ τάξη · ~58 π.Χ.</div>
       </div>
     </div>
     <div class="desc">Κρυπτογράφηση μηνυμάτων με ολίσθηση γραμμάτων.</div>
@@ -460,7 +490,7 @@
       <div class="emoji">🪄</div>
       <div>
         <div class="name">Το Μαγικό Κόλπο των Bit</div>
-        <div class="year">1950</div>
+        <div class="year">Ε΄–ΣΤ΄ τάξη · 1950</div>
       </div>
     </div>
     <div class="desc">Ένας μαθητής γυρίζει κρυφά μία κάρτα από 1 και 0 — κι ο δάσκαλος βρίσκει ποια! Ή ο υπολογιστής «χαλάει» ένα bit και το ψάχνει η τάξη. Πλέγμα από 3×3 έως 8×8.</div>
@@ -471,7 +501,7 @@
       <div class="emoji">🚢</div>
       <div>
         <div class="name">Ναυμαχία</div>
-        <div class="year">~1930</div>
+        <div class="year">Γ΄–ΣΤ΄ τάξη · ~1930</div>
       </div>
     </div>
     <div class="desc">Η τάξη απέναντι στον υπολογιστή! Στήστε τον στόλο σας και ρίξτε με συντεταγμένες — «Γ5!» — μέχρι να βυθίσετε όλα του τα πλοία. Εύκολο ή δύσκολο επίπεδο.</div>
@@ -482,7 +512,7 @@
       <div class="emoji">🎯</div>
       <div>
         <div class="name">Σπαστός Κώδικας</div>
-        <div class="year">1970</div>
+        <div class="year">Δ΄–ΣΤ΄ τάξη · 1970</div>
       </div>
     </div>
     <div class="desc">Mastermind με χρώματα — μάντεψε τον κρυφό κωδικό με λογική και αποκλεισμό. Τρία επίπεδα δυσκολίας.</div>
@@ -497,6 +527,7 @@
       <div class="emoji">🌐</div>
       <div>
         <div class="name">Wordwall</div>
+        <div class="year">Α΄–ΣΤ΄ τάξη</div>
       </div>
     </div>
     <div class="desc">Έτοιμες διαδραστικές δραστηριότητες ανά τάξη &amp; μάθημα. Διάλεξε από το grid και ανοίγει η αντίστοιχη σελίδα του Wordwall σε νέα καρτέλα.</div>
@@ -1241,8 +1272,10 @@ function show(sel, sec) {
   });
   document.querySelectorAll('.card[data-blink]').forEach(e => { e.classList.remove('blink'); if (!e.classList.contains('off') && sel) { void e.offsetWidth; e.classList.add('blink'); } });
   nav.classList.toggle('off', !!sel);
+  const th = document.getElementById('themes'); if (th) th.classList.toggle('off', !!sel);  // κύκλοι θεμάτων μόνο στη λίστα κατηγοριών
   back.classList.toggle('off', !sel);
   back.textContent = sel && sel.secs && sec !== undefined ? `← Πίσω στο ${sel.letter}` : '← Πίσω στις κατηγορίες';
+  back.dataset.say = back.textContent.replace(/^←\s*/, '');
   document.querySelector('.subtitle').textContent = !sel ? 'Διάλεξε κατηγορία · ή πάτα το γράμμα της' : (sel.secs && sec === undefined ? 'Διάλεξε ενότητα' : 'Διάλεξε παιχνίδι') + ' · ή πάτα τον αριθμό · Esc πίσω';
   scrollTo(0, 0);
 }
@@ -1254,6 +1287,7 @@ cats.forEach((c, i) => {
   const [, emoji, label] = c.h.textContent.match(/^(\S+)\s+([\s\S]*)$/);
   const b = document.createElement('button');
   b.className = 'catcard';
+  b.dataset.say = `${'ΑΒΓΔΕΖΗΘΙΚΛΜ'[i]}. ${label}`;  // για τη φωνή (κουμπί-ηχείο, βελάκια, F/J)
   b.innerHTML = `<div class="emoji">${emoji}</div><div class="name">${'ΑΒΓΔΕΖΗΘΙΚΛΜ'[i]}. ${label}</div><div class="count">${c.grid.querySelectorAll('.card').length} ${c.grid.querySelectorAll('.card').length === 1 ? 'κάρτα' : 'κάρτες'}</div>`;
   b.onclick = () => { location.hash = c.slug; };
   nav.insertBefore(b, nav.querySelector('a.catcard'));
@@ -1262,23 +1296,51 @@ cats.forEach((c, i) => {
     const [, em, lbl] = s[0].textContent.match(/^(\S+)\s+([\s\S]*)$/), n = s.length - 1;
     const sb = document.createElement('button');
     sb.className = 'catcard';
+    sb.dataset.say = `${c.letter}${k + 1}. ${lbl}`;
     sb.innerHTML = `<div class="emoji">${em}</div><div class="name">${c.letter}${k + 1}. ${lbl}</div><div class="count">${n} ${n === 1 ? 'κάρτα' : 'κάρτες'}</div>`;
     sb.onclick = () => { location.hash = c.slug + '/' + (k + 1); };
     c.subnav.appendChild(sb);
   });
 });
 back.onclick = () => { const [slug, k] = location.hash.slice(1).split('/'); location.hash = k ? slug : ''; };
+// κάθε κάρτα παιχνιδιού: η φωνή λέει το όνομά της
+document.querySelectorAll('.card .name').forEach(n => { n.closest('.card').dataset.say = n.textContent.replace(/\s+/g, ' ').trim(); });
+// Φωνή (για παιδί που δεν βλέπει): σε κάθε αλλαγή οθόνης λέει πού είμαστε και βάζει το πλαίσιο στο πρώτο στοιχείο
+function announce(c, sec) {
+  if (!(window.SpeakMode && SpeakMode.on() && window.Keys)) return;
+  const vis = el => el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden';
+  const first = [...document.querySelectorAll(c ? (c.secs && sec === undefined ? '.catnav:not(#catnav) .catcard' : '.grid .card') : '#catnav .catcard')].find(vis);
+  const where = !c ? 'Διάλεξε κατηγορία' : sec === undefined ? c.h.dataset.say : c.subnav.children[sec].dataset.say;
+  setTimeout(() => { if (first) Keys.to(first); SpeakMode.say([where, c && c.secs && sec === undefined ? 'Διάλεξε ενότητα' : '', first ? first.dataset.say : ''].filter(Boolean)); }, 0);
+}
 function fromHash() {
   let [slug, k] = location.hash.replace(/^#/, '').split('/');
   if (ALIAS[slug]) { location.replace('#' + ALIAS[slug]); return; }
-  const c = cats.find(x => x.slug === slug) || null;
-  show(c, c && c.secs && k && c.secs[k - 1] ? k - 1 : undefined);
+  const c = cats.find(x => x.slug === slug) || null, sec = c && c.secs && k && c.secs[k - 1] ? k - 1 : undefined;
+  show(c, sec);
+  announce(c, sec);
 }
+Theme.circles();  // κύκλοι θεμάτων στο κάτω μέρος (seasons.js)
+cats.forEach(c => { c.h.dataset.say = c.letter + '. ' + c.h.textContent.replace(/^\S+\s+/, '').trim(); });
 addEventListener('hashchange', fromHash);
 fromHash();
 // Πληκτρολόγιο: γράμμα → κατηγορία (Ζ ή z, ίδιο πλήκτρο σε ελληνικά και αγγλικά), αριθμός → ενότητα ή κάρτα, Esc/Backspace → πίσω.
 const KEYS = ['KeyA', 'KeyB', 'KeyG', 'KeyD', 'KeyE', 'KeyZ', 'KeyH', 'KeyU', 'KeyI', 'KeyK', 'KeyL', 'KeyM'];
 let num = '', numT;
+addEventListener('keydown', e => {  // F ή J (τα πλήκτρα με το ανάγλυφο σημαδάκι): ανοίγει η φωνή, για όποιον δεν βλέπει την οθόνη
+  if ((e.code !== 'KeyF' && e.code !== 'KeyJ') || e.ctrlKey || e.altKey || e.metaKey || !window.SpeakMode || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  e.preventDefault(); if (window.Theme) Theme.set('hc');
+  if (SpeakMode.on()) fromHash(); else SpeakMode.set(true);  // ανοίγει τώρα → καλωσόρισμα (speakon)
+});
+// Καλωσόρισμα όταν ανοίγει η φωνή (F/J, βελάκια ή κουμπί-ηχείο): τι υπάρχει εδώ και πώς κινούμαστε.
+// Οι φράσεις μπαίνουν στο πακέτο φωνής «home» του make-voices.js (διαβάζει το WELCOME από εδώ).
+const WELCOME = ['Καλώς ήρθες στα Διαδραστικά Παιχνίδια!', 'Οι κατηγορίες είναι:', 'Πάτα τα βελάκια για να διαλέξεις κατηγορία και Enter για να μπεις. Με το Escape γυρίζεις πίσω.'];
+addEventListener('speakon', () => {
+  if (location.hash.length > 1) { fromHash(); return; }  // μέσα σε κατηγορία: λέει πού είμαστε
+  const cards = [...document.querySelectorAll('#catnav .catcard')];
+  if (!(window.Keys && Keys.current() && cards.includes(Keys.current()))) Keys.to(cards[0]);
+  SpeakMode.say([WELCOME[0], WELCOME[1], ...cards.map(b => b.dataset.say), WELCOME[2]]);
+});
 addEventListener('keydown', e => {
   const player = document.getElementById('player');  // στο Διαδραστικά.html: παιχνίδι ανοιχτό από πάνω
   if (e.ctrlKey || e.altKey || e.metaKey || (player && !player.hidden) || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;

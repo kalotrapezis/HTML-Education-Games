@@ -31,7 +31,7 @@ window.Voice = (function () {
   }
   return {
     clean: clean, hash: hash, stop: stop,
-    add: function (dir, list) { list.split(' ').forEach(function (h) { files[h] = dir + h + '.mp3'; }); },
+    add: function (dir, list, ext) { list.split(' ').forEach(function (h) { files[h] = dir + h + (ext || '.mp3'); }); },  // ext: '.ogg' (Opus) ή '.mp3'
     has: function (s) { return !!file(s); },
     say: function (texts, each) {  // true αν βρέθηκε ήχος
       stop(); onStep = each || null; step = 0;

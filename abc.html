@@ -95,10 +95,18 @@
   #kb .k .s { position: absolute; top: 3px; left: 7px; font-size: 17px; }
   #kb .k .a { position: absolute; bottom: 3px; right: 7px; font-size: 17px; color: #6a1b9a; }
   #kb:not(.full) .x { display: none; }  /* ψηφία, σύμβολα, Shift, Alt: μόνο στον κειμενογράφο */
+  /* θέμα (seasons.js): με εποχιακό φόντο σκιά στα γράμματα· υψηλή αντίθεση μαύρο φόντο (τα πορτοκαλί κουμπιά έχουν ήδη δυνατή αντίθεση) */
+  html.season #q, html.season #game { text-shadow: 0 2px 6px #000, 0 0 2px #000; }
+  html.season #opts button { text-shadow: none; }
+  html.season .back a, html.season .back button { background: rgba(10,20,48,.85); }
+  html.hc body { background: #000; }
+  html.hc .back a, html.hc .back button, html.hc #q .say { background: #000; border: 2px solid #fff; }
 </style>
 <script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
+<script>var THEME_SCREEN = '#game';  // το θέμα της αρχικής (seasons.js) στα απλά παιχνίδια (Πόσα είναι, Πρόσθεση…), όχι στο πληκτρολόγιο</script>
+<script src="seasons.js"></script>
 </head>
 <body>
 <div class="back"><a href="index.html">← Πίσω</a><button id="toMenu" hidden>☰ Μενού</button><button id="lvl" hidden></button></div>
@@ -259,7 +267,7 @@ function clockSvg(h, m) {
 let cur, round, stars, tries;
 function start(g) {
   cur = g; stars = 0; lvlBtn();
-  $('home').style.display = 'none'; $('game').style.display = 'flex'; $('toMenu').hidden = false;
+  $('home').style.display = 'none'; $('game').style.display = 'flex'; 
   next();
 }
 function next() {
@@ -336,7 +344,7 @@ const flash = (c, cls) => { const k = keyEl(c); if (k) { k.classList.add(cls); s
 let tmode = null, tword = '', tpos = 0, tstars = 0, tmiss = 0, accent = false;
 function startTyping(mode) {
   tmode = mode; tstars = 0; lvlBtn();
-  $('home').style.display = 'none'; $('typing').style.display = 'flex'; $('toMenu').hidden = false;
+  $('home').style.display = 'none'; $('typing').style.display = 'flex'; 
   const free = mode === 'free';
   $('kb').classList.toggle('look', mode === 'hard');  // δείχνει το επόμενο πλήκτρο, δεν δέχεται κλικ
   $('kb').classList.toggle('full', free);
@@ -623,7 +631,9 @@ for (const g in GAMES) for (let i = 0; i < 200; i++) {
 console.assert(WORDS.every(([, w]) => ABC.includes(plain(w[0]))), 'first letters');
 // σύνδεσμος κατευθείαν σε παιχνίδι: abc.html#count, #clock5, #free … (από την αρχική· στο πακέτο εκτός σύνδεσης έρχεται ως START_HASH)
 { const g = (window.START_HASH || location.hash).slice(1);
-  if (GAMES[g]) start(g); else if (['copy', 'hard', 'free'].includes(g)) startTyping(g); }
+  if (GAMES[g]) start(g); else if (['copy', 'hard', 'free'].includes(g)) startTyping(g);
+  // το μενού «Τα Πρώτα μου Παιχνίδια» δεν υπάρχει πια (τα παιχνίδια είναι στο Α της αρχικής): χωρίς παιχνίδι → εκεί
+  else if (window.parent === window) location.replace('index.html#mathima'); }
 // πληκτρολόγιο: γράψε την απάντηση (αριθμό, γράμμα ή λέξη) — ή 1, 2, 3 κατά σειρά
 KeyPick.watch('#opts button');
 </script>
