@@ -728,6 +728,7 @@
   .teachbox .err { color: #ff8a80; font-size: 18px; min-height: 24px; margin-top: 8px; }
   .teachbox .controls { display: flex; gap: 12px; justify-content: center; }
 </style>
+<script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
 </head>
@@ -4372,6 +4373,49 @@ const KIDS = [
   ['👧', 'Ναταλία', ['🟤 καστανά μαλλιά', '👕 ροζ μπλούζα', '👖 μπλε παντελόνι', '👓 γυαλιά']],
   ['👱', 'Πέτρος', ['🟡 ξανθά μαλλιά', '👕 κόκκινη μπλούζα', '🩳 κοντό παντελόνι', '🧢 καπέλο']],
 ];
+// Τα παιδιά ζωγραφίζονται από τα χαρακτηριστικά τους, με τα χρώματα που λέει το κείμενο (τα emoji ρούχων
+// έχουν πάντα ένα δικό τους χρώμα: «κόκκινο φόρεμα» έδειχνε μπλε). Αν κάτι πάει στραβά, μένει το emoji.
+const KID_COL = [['κίτριν', '#facc15'], ['γαλάζι', '#7dd3fc'], ['μπλε', '#2563eb'], ['καφέ', '#92400e'], ['πράσιν', '#16a34a'],
+  ['ροζ', '#f472b6'], ['κόκκιν', '#dc2626'], ['καστανά', '#7c4a1e'], ['ξανθά', '#facc15'], ['μαύρ', '#1f2937']];
+const kidCol = (t, dflt) => (KID_COL.find(([w]) => t.includes(w)) || [, dflt])[1];
+const CLOTH = {  // μικρά εικονίδια ρούχων στο χρώμα c
+  'μπλούζα': c => `<path d="M8 6l6-3h8l6 3 5 7-5 3-2-2v17H10V14l-2 2-5-3z" fill="${c}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>`,
+  'πουκάμισο': c => `<path d="M8 6l6-3h8l6 3 5 7-5 3-2-2v17H10V14l-2 2-5-3z" fill="${c}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3l4 6 4-6" fill="#fff" stroke="#334155" stroke-width="1.2"/><path d="M18 11v18" stroke="#334155" stroke-width="1"/>`,
+  'φόρεμα': c => `<path d="M13 3h10l-1 8 9 21H5l9-21z" fill="${c}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>`,
+  'κοντό': c => `<path d="M7 5h22l2 18h-10l-3-9-3 9H5z" fill="${c}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>`,
+  'παντελόνι': c => `<path d="M9 3h18l2 30h-8l-3-20-3 20H7z" fill="${c}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>`,
+};
+function kidTrait(t) {
+  const k = Object.keys(CLOTH).find(w => t.includes(w));
+  if (!k) return t;
+  const c = kidCol(t, '#64748b');
+  return t.replace(/^\S+/, `<svg viewBox="0 0 36 36" style="width:1.15em;height:1.15em;vertical-align:-.2em">${CLOTH[k](c)}</svg>`);
+}
+function kidFigure(em, traits) {
+  const has = w => traits.find(t => t.includes(w)), girl = /👧|♀/.test(em), skin = '#f1c27d', line = '#334155';
+  const hair = kidCol(has('μαλλιά') || '', '#7c4a1e'), dress = has('φόρεμα'), shorts = has('κοντό'), top = has('μπλούζα') || has('πουκάμισο');
+  const topC = kidCol(dress || top || '', '#94a3b8'), legC = kidCol(has('παντελόνι') || '', '#475569');
+  let g = '';
+  if (girl) g += `<path d="M16 22c-2 12 0 20 3 24h22c3-4 5-12 3-24z" fill="${hair}"/>`;  // μακριά μαλλιά πίσω
+  if (dress) g += `<rect x="24" y="60" width="4.5" height="14" fill="${skin}"/><rect x="31.5" y="60" width="4.5" height="14" fill="${skin}"/>`
+    + `<path d="M24 36h12l8 26H16z" fill="${topC}" stroke="${line}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  else {
+    g += shorts ? `<rect x="23" y="62" width="5" height="12" fill="${skin}"/><rect x="32" y="62" width="5" height="12" fill="${skin}"/><path d="M21 52h18l1 12h-8l-2-5-2 5h-8z" fill="${legC}" stroke="${line}" stroke-width="1.2"/>`
+      : `<path d="M21 52h18l1 22h-8l-2-14-2 14h-8z" fill="${legC}" stroke="${line}" stroke-width="1.2"/>`;
+    g += `<path d="M21 35h18l1 19H20z" fill="${topC}" stroke="${line}" stroke-width="1.5" stroke-linejoin="round"/>`;
+    if (has('πουκάμισο')) g += `<path d="M26 35l4 5 4-5" fill="#fff" stroke="${line}" stroke-width="1"/><path d="M30 40v13" stroke="${line}" stroke-width="1"/>`;
+  }
+  g += `<ellipse cx="25" cy="75" rx="4" ry="2.2" fill="${line}"/><ellipse cx="35" cy="75" rx="4" ry="2.2" fill="${line}"/>`;  // παπούτσια
+  g += `<path d="M21 37l-6 13M39 37l6 13" stroke="${dress ? skin : topC}" stroke-width="5" stroke-linecap="round"/><circle cx="15" cy="51" r="2.6" fill="${skin}"/><circle cx="45" cy="51" r="2.6" fill="${skin}"/>`;  // χέρια
+  g += `<rect x="27.5" y="30" width="5" height="6" fill="${skin}"/><circle cx="30" cy="22" r="10.5" fill="${skin}"/>`;  // λαιμός, κεφάλι
+  g += has('καπέλο') ? `<path d="M19.5 20a10.5 9 0 0 1 21 0z" fill="#2563eb"/><path d="M38 19h9a2 2 0 0 1 0 3h-9z" fill="#1d4ed8"/>`
+    : `<path d="M19.5 22c0-9 5-12.5 10.5-12.5S40.5 13 40.5 22c-3-4-7-5.5-10.5-5.5S22.5 18 19.5 22z" fill="${hair}"/>`;
+  g += `<circle cx="26.3" cy="23" r="1.4" fill="${line}"/><circle cx="33.7" cy="23" r="1.4" fill="${line}"/><path d="M26.5 27q3.5 2.5 7 0" fill="none" stroke="${line}" stroke-width="1.2" stroke-linecap="round"/>`;
+  if (has('γυαλιά')) g += `<circle cx="26.3" cy="23" r="3.3" fill="none" stroke="${line}" stroke-width="1.3"/><circle cx="33.7" cy="23" r="3.3" fill="none" stroke="${line}" stroke-width="1.3"/><path d="M29.6 23h0.8" stroke="${line}" stroke-width="1.3"/>`;
+  if (has('κορδέλα')) g += `<path d="M37 12l6-4v8zM37 12l-6-4v8z" fill="#e11d48"/><circle cx="37" cy="12" r="1.8" fill="#be123c"/>`;
+  return `<svg viewBox="8 4 44 76" style="width:62px;height:96px">${g}</svg>`;
+}
+
 const GODS = [
   ['⚡', 'Δίας', ['👑 βασιλιάς των θεών', '⚡ κεραυνός', '🦅 αετός']],
   ['👑', 'Ήρα', ['💍 σύζυγος του Δία', '🦚 παγώνι']],
@@ -13808,6 +13852,38 @@ function netPath(act, area) {
 // ---- Ντύσε τον Ήρωνα: κανόνες «Αν [καιρός], τότε [ρούχα]» (Γ΄ έκδ. 7.0 σελ. 11)
 const WEATHER = { rain: ['🌧️', 'βρέχει'], cold: ['🥶', 'κάνει κρύο'], wind: ['🌬️', 'έχει αέρα'], sun: ['☀️', 'έχει ήλιο'] };
 const CLOTHES = { umbrella: ['☂️', 'Ομπρέλα'], raincoat: ['🥼', 'Αδιάβροχο'], scarf: ['🧣', 'Κασκόλ'], hat: ['🧶', 'Σκούφος'], windbreaker: ['🧥', 'Αντιανεμικό'], glasses: ['🕶️', 'Γυαλιά ηλίου'] };
+// Δικές μας ζωγραφιές για τα ρούχα του Ήρωνα: τα emoji έδειχναν ποδιά γιατρού για «αδιάβροχο» και κουβάρι για «σκούφο».
+// Ο Ήρωνας ζωγραφίζεται φορώντας ό,τι διάλεξες. Αν κάτι χαλάσει, γυρνάμε στα emoji.
+const DRESS_SVG = {
+  umbrella: '<path d="M6 30a26 22 0 0 1 52 0c-4-3-8-3-13 0-4-3-9-3-13 0-4-3-9-3-13 0-5-3-9-3-13 0z" fill="#e11d48"/><path d="M32 30v24a5 5 0 0 1-10 0" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/><path d="M32 6v3" stroke="#334155" stroke-width="3"/>',
+  raincoat: '<path d="M22 8h20l6 10 6 36H10l6-36z" fill="#facc15" stroke="#a16207" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 8a10 10 0 0 0 20 0" fill="#fde047" stroke="#a16207" stroke-width="2.5"/><path d="M32 18v36" stroke="#a16207" stroke-width="2"/><circle cx="35" cy="26" r="1.8" fill="#a16207"/><circle cx="35" cy="36" r="1.8" fill="#a16207"/><path d="M16 20L8 44M48 20l8 24" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>',
+  scarf: '<path d="M12 18c10 6 30 6 40 0v10c-10 6-30 6-40 0z" fill="#dc2626"/><path d="M38 26l4 28h-10l-2-26z" fill="#dc2626"/><path d="M33 50h8M34 54v4M38 54v4" stroke="#fff" stroke-width="2"/><path d="M14 20v6M22 22v6M30 23v6M42 22v6M50 20v6" stroke="#fca5a5" stroke-width="2"/>',
+  hat: '<path d="M10 42a22 26 0 0 1 44 0z" fill="#2563eb"/><rect x="8" y="40" width="48" height="11" rx="4" fill="#1e40af"/><circle cx="32" cy="13" r="7" fill="#f8fafc"/><path d="M20 30v8M28 26v12M36 26v12M44 30v8" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>',
+  windbreaker: '<path d="M22 10h20l8 8 6 34H8l6-34z" fill="#f97316" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 10v42" stroke="#9a3412" stroke-width="2.5"/><path d="M22 10l10 8 10-8" fill="#fdba74" stroke="#9a3412" stroke-width="2"/><path d="M14 18L6 46M50 18l8 28" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><path d="M8 30l6-4M50 26l6 4" stroke="#fff" stroke-width="2.5"/>',
+  glasses: '<path d="M6 26h52" stroke="#334155" stroke-width="3"/><path d="M8 26h20l-2 12a8 8 0 0 1-16 0zM36 26h20l-2 12a8 8 0 0 1-16 0z" fill="#1e293b"/><path d="M12 30l6 6M40 30l6 6" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>',
+};
+const dressIcon = k => `<svg viewBox="0 0 64 64" style="width:1em;height:1em">${DRESS_SVG[k]}</svg>`;
+function heroFigure(on) {  // ο Ήρωνας με ό,τι φοράει· σειρά: ομπρέλα πίσω, σώμα, μπουφάν, κασκόλ, κεφάλι, σκούφος, γυαλιά
+  const skin = '#f1c27d', line = '#334155';
+  let g = '';
+  if (on.has('umbrella')) g += '<path d="M50 4a20 16 0 0 1 40 0c-3-2-7-2-10 0-3-2-7-2-10 0-3-2-7-2-10 0-3-2-7-2-10 0z" fill="#e11d48" transform="translate(-14 10)"/><path d="M56 14v40" stroke="#334155" stroke-width="2.5"/>';
+  g += `<path d="M27 56h14l1 24h-7l-1-14-1 14h-7z" fill="#1e3a8a"/><ellipse cx="30" cy="81" rx="4.5" ry="2.4" fill="${line}"/><ellipse cx="38" cy="81" rx="4.5" ry="2.4" fill="${line}"/>`;
+  g += `<path d="M25 36h18l2 22H23z" fill="#60a5fa" stroke="${line}" stroke-width="1.5"/><path d="M25 38l-6 15M43 38l6 15" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>`;
+  const coat = on.has('raincoat') ? ['#facc15', '#a16207'] : on.has('windbreaker') ? ['#f97316', '#9a3412'] : null;
+  if (coat) g += `<path d="M24 35h20l3 26H21z" fill="${coat[0]}" stroke="${coat[1]}" stroke-width="1.5" stroke-linejoin="round"/><path d="M34 35v26" stroke="${coat[1]}" stroke-width="1.2"/><path d="M24 37l-6 16M44 37l6 16" stroke="${coat[0]}" stroke-width="6" stroke-linecap="round"/>`;
+  g += `<circle cx="18" cy="54" r="2.8" fill="${skin}"/><circle cx="50" cy="54" r="2.8" fill="${skin}"/>`;
+  if (on.has('umbrella')) g += '<path d="M50 54h6" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>';
+  g += `<rect x="31.5" y="30" width="5" height="6" fill="${skin}"/>`;
+  if (on.has('scarf')) g += '<path d="M27 31h14v5H27z" fill="#dc2626"/><path d="M37 35l2 11h-5l-1-11z" fill="#dc2626"/>';
+  if (coat && on.has('raincoat')) g += `<path d="M23 24a11 11 0 0 1 22 0v8H23z" fill="#fde047" stroke="#a16207" stroke-width="1.5"/>`;  // κουκούλα
+  g += `<circle cx="34" cy="22" r="10.5" fill="${skin}"/>`;
+  g += on.has('hat') ? '<path d="M23.5 21a10.5 11 0 0 1 21 0z" fill="#2563eb"/><rect x="23" y="19" width="22" height="4" rx="2" fill="#1e40af"/><circle cx="34" cy="9" r="3" fill="#f8fafc"/>'
+    : '<path d="M23.5 21c0-8 5-11.5 10.5-11.5S44.5 13 44.5 21c-3-3.5-7-5-10.5-5s-7.5 1.5-10.5 5z" fill="#7c4a1e"/>';
+  g += on.has('glasses') ? `<path d="M26.5 22h15" stroke="${line}" stroke-width="1.2"/><rect x="27" y="21" width="6" height="4.5" rx="2" fill="#1e293b"/><rect x="35" y="21" width="6" height="4.5" rx="2" fill="#1e293b"/>`
+    : `<circle cx="30.3" cy="23" r="1.4" fill="${line}"/><circle cx="37.7" cy="23" r="1.4" fill="${line}"/>`;
+  g += `<path d="M30.5 27q3.5 2.5 7 0" fill="none" stroke="${line}" stroke-width="1.2" stroke-linecap="round"/>`;
+  return `<svg viewBox="10 0 60 86" style="width:1.2em;height:1.7em;vertical-align:middle">${g}</svg>`;
+}
 const DRESS_RULES = {
   rain: { any: ['umbrella', 'raincoat'], text: 'Αν <b>βρέχει</b>, τότε πάρε ομπρέλα ή αδιάβροχο.' },
   cold: { all: ['scarf', 'hat'], text: 'Αν <b>κάνει κρύο</b>, τότε φόρεσε κασκόλ και σκούφο.' },
@@ -13822,11 +13898,11 @@ RENDER.dress = (act, area) => {
   function draw() {
     const w = act.rounds[ri];
     left.innerHTML = `<div class="count">Καιρός ${ri + 1} από ${act.rounds.length}</div><div class="weather">${w.map(k => WEATHER[k][0]).join(' ')}</div>` +
-      `<div class="today">Σήμερα ${w.map(k => WEATHER[k][1]).join(' και ')}!</div><div class="heron">🧒${[...chosen].map(c => CLOTHES[c][0]).join('')}</div>`;
+      `<div class="today">Σήμερα ${w.map(k => WEATHER[k][1]).join(' και ')}!</div><div class="heron">${(() => { try { return heroFigure(chosen); } catch (e) { return '🧒' + [...chosen].map(c => CLOTHES[c][0]).join(''); } })()}</div>`;
     right.innerHTML = '';
     const grid = el('div', 'clothes');
     for (const [k, [em, name]] of Object.entries(CLOTHES)) {
-      const b = el('button', 'cloth' + (chosen.has(k) ? ' on' : ''), `<span>${em}</span>${name}`);
+      const b = el('button', 'cloth' + (chosen.has(k) ? ' on' : ''), `<span>${DRESS_SVG[k] ? dressIcon(k) : em}</span>${name}`);
       b.onclick = () => { if (solved) return; chosen.has(k) ? chosen.delete(k) : chosen.add(k); say(''); draw(); };
       grid.appendChild(b);
     }
@@ -16735,7 +16811,9 @@ RENDER.whois = (act, area) => {
   wrap.append(clue, grid, ctr);
   area.appendChild(wrap);
   const cards = act.cards.map(([em, name, traits], i) => {
-    const c = el('button', 'wcard', `<div class="wem">${em}</div><div class="wname">${name}</div>` + traits.map(t => `<div class="wt">${t}</div>`).join(''));
+    let pic = em, tl = traits;  // παιδιά: ζωγραφιά από τα ρούχα τους· αλλιώς (θεοί) ή αν κάτι χαλάσει, το emoji
+    if (act.cards === KIDS) try { pic = kidFigure(em, traits); tl = traits.map(kidTrait); } catch (e) { pic = em; tl = traits; }
+    const c = el('button', 'wcard', `<div class="wem">${pic}</div><div class="wname">${name}</div>` + tl.map(t => `<div class="wt">${t}</div>`).join(''));
     c.onclick = () => pick(i);
     grid.appendChild(c);
     return c;

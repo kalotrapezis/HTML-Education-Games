@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Χρήματα & Ρέστα</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; color: #fff; user-select: none; -webkit-user-select: none; overflow: hidden;
+    background: linear-gradient(135deg, #1e3c72, #2a5298 50%, #6b2a8a); -webkit-tap-highlight-color: transparent; }
+  .back { position: absolute; top: 10px; left: 10px; z-index: 20; display: flex; gap: 8px; }
+  .back a, .back button { color: #fff; text-decoration: none; background: rgba(0,0,0,0.35); padding: 8px 14px; border-radius: 8px; border: 0; font: inherit; cursor: pointer; }
+
+  #setup { height: 100%; overflow: auto; padding: 60px 16px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  h1 { font-size: 42px; text-align: center; }
+  .sub { opacity: .85; text-align: center; max-width: 720px; }
+  .box { background: rgba(0,0,0,.35); border-radius: 16px; padding: 14px 20px; width: 100%; max-width: 860px; }
+  .box h2 { color: #ffb347; font-size: 18px; margin-bottom: 10px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .opts.lv { grid-template-columns: 90px repeat(4, 1fr); }
+  .tier { align-self: center; font-weight: bold; color: #ffd23f; } .tier small { color: #fff; opacity: .75; font-weight: normal; }
+  .opt { background: rgba(255,255,255,.08); border: 3px solid transparent; border-radius: 14px; padding: 10px; cursor: pointer; text-align: center; }
+  .opt:hover { border-color: rgba(255,179,71,.5); }
+  .opt.on { border-color: #ffb347; background: rgba(255,179,71,.2); }
+  .opt .e { font-size: 32px; display: block; } .opt .t { font-weight: bold; } .opt .d { font-size: 12px; opacity: .75; }
+  .lv .opt .t { font-size: 22px; }
+  .go { padding: 16px 50px; font-size: 26px; font-weight: bold; border: 0; border-radius: 14px; background: #ff9500; color: #fff; box-shadow: 0 5px 0 #c46c00; cursor: pointer; font-family: inherit; }
+  .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #c46c00; }
+  .go.ok { background: #43a047; box-shadow: 0 5px 0 #2e7d32; font-size: max(18px, 2.8vmin); padding: 1vmin 3vmin; white-space: nowrap; }
+
+  /* οθόνη σε 3: πάνω το ταμείο, στη μέση το προϊόν, κάτω ο αγοραστής */
+  #play { display: none; height: 100%; flex-direction: column; padding: 52px 10px 10px; gap: 8px; }
+  #play.on { display: flex; }
+  .band { background: rgba(0,0,0,.3); border-radius: 16px; padding: 8px 12px; display: flex; flex-direction: column; min-height: 0; gap: 6px; }
+  #reg, #me { flex: 1 1 0; }
+  #reg { background: rgba(120,72,30,.45); border: 3px solid rgba(255,179,71,.5); }
+  .band h3 { font-size: max(16px, 2.6vmin); color: #ffb347; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .band h3 .sum { color: #fff; }
+  .row { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 0; }
+  .pile { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: 1.2vmin; overflow: auto; min-height: 0; height: 100%; padding: 4px; }
+  #tray { border: 3px dashed rgba(255,255,255,.35); border-radius: 14px; }
+  button.m { background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; border-radius: 8px; transition: transform .15s; }
+  button.m:hover { transform: translateY(-4px); }
+  button.m svg { display: block; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+
+  #shop { flex-direction: row; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2vmin 4vmin; }
+  #prod { display: flex; align-items: center; gap: 1.5vmin; font-size: max(20px, 3.4vmin); font-weight: bold; }
+  #prod .em { font-size: 12vmin; line-height: 1; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: .6vmin; font-size: max(15px, 2.4vmin); }
+  .item .em { font-size: 7vmin; line-height: 1; }
+  .tag.sm { font-size: max(18px, 3.6vmin); }
+  .plus { font-size: 6vmin; font-weight: 900; }
+  .tag { background: #ffd23f; color: #1e3c72; font-weight: 900; font-size: max(26px, 6vmin); padding: .5vmin 2.4vmin; border-radius: 12px; box-shadow: 0 4px 0 #c79a00; }
+  #given { display: flex; align-items: center; gap: 1.5vmin; font-size: max(16px, 2.6vmin); }
+  #msg { font-size: max(18px, 3vmin); font-weight: bold; min-width: 30vmin; text-align: center; }
+  #msg.good { color: #9cff9c; } #msg.bad { color: #ffab91; }
+  .stat { font-size: max(14px, 2vmin); opacity: .85; }
+
+  #hand { position: fixed; z-index: 50; font-size: 9vmin; pointer-events: none; transition: left .7s ease, top .7s ease; left: 50%; top: 110%; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)); }
+  .lit { outline: 5px solid #ffd23f; outline-offset: 4px; border-radius: 10px; }
+  .spark { position: fixed; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; z-index: 30; }
+  .over { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 40; text-align: center; padding: 10px; }
+  .over .big { font-size: 52px; font-weight: bold; }
+  .over .stars { font-size: 60px; }
+  .over .go { font-size: 22px; padding: 12px 30px; }
+</style>
+<script src="icons.js"></script>
+<script src="emoji.js"></script>
+<script src="keys.js"></script>
+</head>
+<body>
+<div class="back"><a href="index.html">← Πίσω</a><button id="toSetup" hidden>⚙ Ρυθμίσεις</button></div>
+
+<div id="setup">
+  <h1>💶 Χρήματα & Ρέστα</h1>
+  <div class="sub">Αγόρασε πληρώνοντας ακριβώς την τιμή, ή γίνε ταμίας και δώσε σωστά ρέστα. Πατάς τα χαρτονομίσματα και τα κέρματα για να τα δώσεις· ξαναπατάς για να τα πάρεις πίσω.</div>
+  <div class="box"><h2>Παιχνίδι</h2><div class="opts" data-k="mode">
+    <div class="opt on" data-v="pay"><span class="e">🛒</span><span class="t">Χρήματα</span><br><span class="d">είσαι ο αγοραστής: πλήρωσε ακριβώς την τιμή</span></div>
+    <div class="opt" data-v="change"><span class="e">🧾</span><span class="t">Δίνω ρέστα</span><br><span class="d">είσαι ο ταμίας: δώσε στον πελάτη τα ρέστα του</span></div>
+  </div></div>
+  <div class="box"><h2>Επίπεδο · εύκολο, μέτριο, δύσκολο · με πόσα προϊόντα</h2><div class="opts lv" data-k="lvl" id="lvls"></div></div>
+  <div class="box"><h2>Ρυθμίσεις · τι χρήματα έχουμε</h2><div class="opts" id="money">
+    <div class="opt on" data-t="coins"><span class="e">🪙</span><span class="t">Κέρματα ευρώ</span><br><span class="d">1 € και 2 € · χωρίς αυτά μόνο χαρτονομίσματα</span></div>
+    <div class="opt" data-t="cents"><span class="e">🟤</span><span class="t">Λεπτά</span><br><span class="d">10, 20 και 50 λεπτά · τιμές όπως 3,40 €</span></div>
+  </div></div>
+  <button class="go" id="go">▶ Πάμε!</button>
+</div>
+
+<div id="play">
+  <div class="band" id="reg"></div>
+  <div class="band" id="shop"></div>
+  <div class="band" id="me"></div>
+</div>
+<div id="hand" hidden>👆</div>
+
+<script src="sounds.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const snd = (k, a) => { try { GameSounds[k](a); } catch (e) {} };
+
+// ποσά σε λεπτά, ώστε να μη χάνονται δεκαδικά
+const NOTES = [10000, 5000, 2000, 1000, 500], COINS = [200, 100], CENTS = [50, 20, 10];
+const ROUNDS = 5;
+// επίπεδο = [δυσκολία, πόσα προϊόντα]: Εύκολο → Εύκολο με 2 → με 3 → Μέτριο … → Δύσκολο με 4
+const TIERS = [['Εύκολο', 0, 10], ['Μέτριο', 10, 50], ['Δύσκολο', 50, 100]];  // [όνομα, από €, ως €] για το σύνολο
+const LV = [[0, 1], [0, 2], [0, 3], [1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3], [2, 4]], LEVELS = LV.length;
+const lvName = l => TIERS[LV[l - 1][0]][0] + (LV[l - 1][1] > 1 ? ' με ' + LV[l - 1][1] : '');
+const fmt = c => (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : c / 100) + ' €';
+const name = v => v < 100 ? v + ' λεπτά' : fmt(v);
+
+// ---- τα χρήματα σε SVG (μεγέθη στην αναλογία των πραγματικών: χαρτονόμισμα 120–147 mm, κέρμα 20–26 mm)
+const NOTE = { 500: ['#8d9a8f', 120], 1000: ['#d0544b', 127], 2000: ['#3f6fc0', 133], 5000: ['#e8913a', 140], 10000: ['#3e9a5a', 147] };
+const COIN = { 200: 25.75, 100: 23.25, 50: 24.25, 20: 22.25, 10: 19.75 };
+function svg(v) {
+  if (NOTE[v]) {
+    const [c, mm] = NOTE[v], n = v / 100;
+    return `<svg viewBox="0 0 200 104" style="width:calc(var(--k, 1) * ${mm * .19}vmin)"><rect width="200" height="104" rx="8" fill="${c}"/>
+      <rect x="6" y="6" width="188" height="92" rx="5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+      <circle cx="142" cy="52" r="34" fill="#fff" fill-opacity=".18"/><circle cx="142" cy="52" r="22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="3 6"/>
+      <text x="16" y="52" font-size="44" font-weight="900" fill="#fff" font-family="Arial,sans-serif">${n}</text>
+      <text x="16" y="86" font-size="17" font-weight="bold" fill="#fff" fill-opacity=".85" font-family="Arial,sans-serif">ΕΥΡΩ</text>
+      <text x="142" y="62" font-size="28" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">€</text>
+      <text x="186" y="92" font-size="16" font-weight="bold" fill="#fff" text-anchor="end" font-family="Arial,sans-serif">${n}</text></svg>`;
+  }
+  const silver = '#d5dae0', gold = '#e2b947', euro = v >= 100;
+  const [out, inn] = v === 200 ? [silver, gold] : v === 100 ? [gold, silver] : ['#d8a53a', '#e7bd55'];
+  return `<svg viewBox="0 0 100 100" style="width:calc(var(--k, 1) * ${COIN[v] * .42}vmin)"><circle cx="50" cy="50" r="48" fill="${out}" stroke="#7d6a3a" stroke-width="2"/>
+    <circle cx="50" cy="50" r="${euro ? 33 : 40}" fill="${inn}" stroke="#000" stroke-opacity=".15" stroke-width="2"/>
+    <text x="50" y="${euro ? 62 : 58}" font-size="${euro ? 40 : 36}" font-weight="900" fill="#4a3b12" text-anchor="middle" font-family="Arial,sans-serif">${euro ? v / 100 : v}</text>
+    <text x="50" y="${euro ? 84 : 76}" font-size="${euro ? 12 : 13}" font-weight="bold" fill="#4a3b12" text-anchor="middle" font-family="Arial,sans-serif">${euro ? 'ΕΥΡΩ' : 'ΛΕΠΤΑ'}</text></svg>`;
+}
+const piece = v => `<button class="m" data-v="${v}" title="${name(v)}">${svg(v)}</button>`;
+
+// ---- προϊόντα: [εικόνα, όνομα, από €, ως €] — διαλέγεται κάτι που ταιριάζει στην τιμή
+const PRODUCTS = [
+  ['✏️', 'μολύβι', 0, 3], ['🧃', 'χυμός', 0, 3], ['🥐', 'κρουασάν', 0, 4], ['🍦', 'παγωτό', 1, 5], ['🍫', 'σοκολάτα', 1, 5], ['🍞', 'ψωμί', 1, 4],
+  ['📓', 'τετράδιο', 1, 6], ['🎈', 'μπαλόνια', 2, 8], ['🖍️', 'κηρομπογιές', 3, 10], ['🍌', 'μπανάνες', 1, 5], ['🥕', 'καρότα', 0, 2], ['🍬', 'καραμέλες', 0, 2], ['🥛', 'γάλα', 1, 3], ['🍎', 'μήλα', 1, 6],
+  ['📚', 'βιβλίο', 8, 25], ['⚽', 'μπάλα', 10, 30], ['🧸', 'αρκουδάκι', 10, 30], ['🎲', 'επιτραπέζιο', 15, 40], ['🧢', 'καπέλο', 8, 20],
+  ['🍕', 'πίτσα', 8, 20], ['🪁', 'χαρταετός', 6, 20], ['🧦', 'κάλτσες', 4, 12], ['🖌️', 'σετ ζωγραφικής', 10, 30],
+  ['👟', 'παπούτσια', 30, 80], ['🎒', 'σχολική τσάντα', 25, 60], ['🧥', 'μπουφάν', 40, 100], ['🎧', 'ακουστικά', 20, 70], ['🛹', 'σκέιτ', 30, 80],
+  ['🧩', 'μεγάλο παζλ', 15, 40], ['🛴', 'πατίνι', 50, 100], ['⌚', 'ρολόι', 30, 100], ['⛺', 'σκηνή', 50, 100], ['🎸', 'κιθάρα', 60, 100], ['🏀', 'μπάλα μπάσκετ', 15, 40],
+];
+const product = (c, not = []) => { const e = c / 100, ok = PRODUCTS.filter(p => e > p[2] && e <= p[3] && !not.includes(p)); return pick(ok.length ? ok : PRODUCTS.filter(p => !not.includes(p))); };
+// καλάθι: το ποσό σε 2–3 τιμές (πολλαπλάσια του s), μία για κάθε προϊόν
+function parts(total, s, want) {
+  const m = total / s, k = Math.min(want, m);  // με μόνο χαρτονομίσματα μπορεί να χωράνε λιγότερα
+  if (k < 2) return [total];
+  const cuts = new Set(); while (cuts.size < k - 1) cuts.add(1 + rnd(m - 1));
+  const c = [0, ...[...cuts].sort((a, b) => a - b), m];
+  return c.slice(1).map((x, i) => (x - c[i]) * s);
+}
+
+// ---- ρυθμίσεις
+const cfg = { mode: 'pay', lvl: '1', coins: true, cents: false };
+{ const h = (window.START_HASH || location.hash).slice(1); if (h === 'resta') cfg.mode = 'change'; }  // από την αρχική: xrimata.html#plirono / #resta
+// σε σειρές: Εύκολο 1 2 3 · Μέτριο 4 5 6 · Δύσκολο 7 8 9 10 · Άλλο 🎲 📈
+const tile = (v, t, d) => `<div class="opt${v === '1' ? ' on' : ''}" data-v="${v}"><span class="t">${t}</span><br><span class="d">${d}</span></div>`;
+const row = (head, tiles) => `<div class="tier">${head}</div>` + tiles.join('') + '<div></div>'.repeat(4 - tiles.length);
+$('lvls').innerHTML = TIERS.map(([nm, lo, hi], t) => row(`${nm}<br><small>${lo}–${hi} €</small>`,
+  LV.map(([tt, k], i) => tt === t ? tile(String(i + 1), i + 1, `${k} ${k > 1 ? 'προϊόντα' : 'προϊόν'}${i ? '' : ' · μαθαίνω'}`) : '').filter(Boolean))).join('')
+  + row('Άλλο', [tile('rand', '🎲', 'τυχαία · 0–100 €'), tile('all', '📈', 'από την αρχή ως το τέλος · 1→10')]);
+document.querySelectorAll('.opts[data-k]').forEach(box => {
+  box.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x.dataset.v === cfg[box.dataset.k]));
+  box.addEventListener('click', e => {
+    const o = e.target.closest('.opt'); if (!o) return;
+    box.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o));
+    cfg[box.dataset.k] = o.dataset.v;
+  });
+});
+$('money').addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; cfg[o.dataset.t] = !cfg[o.dataset.t]; o.classList.toggle('on', cfg[o.dataset.t]); });
+
+const denoms = () => [...NOTES, ...(cfg.coins ? COINS : []), ...(cfg.cents ? CENTS : [])];  // από το μεγαλύτερο
+const step = () => cfg.cents ? 10 : cfg.coins ? 100 : 500;  // το μικρότερο ποσό που μπορεί να δοθεί
+// ένα ποσό σε κομμάτια· greedy: όσο λιγότερα κομμάτια γίνεται (το ευρώ το επιτρέπει)
+function split(a, ds, greedy) {
+  const out = [];
+  while (a > 0) { const ok = ds.filter(d => d <= a); const d = greedy || Math.random() < .8 ? ok[0] : pick(ok); out.push(d); a -= d; }
+  return out;
+}
+
+// ---- παιχνίδι
+let G = null;
+// lvl 0 = τυχαία (κάθε αγορά από άλλο επίπεδο)· all = 1→10 στη σειρά, χωρίς στάση ανάμεσα
+const rounds = () => G.lvl ? ROUNDS : 10;
+function start(lvl, all = false) {
+  snd('unlock');
+  G = { lvl, all, round: 0, wrong: 0, done: 0, lock: false, demo: lvl === 1 };
+  $('hand').hidden = true;
+  $('setup').style.display = 'none'; $('play').classList.add('on'); $('toSetup').hidden = false;
+  round();
+  if (G.demo) demo();
+}
+function round() {
+  const L = G.lvl || 1 + rnd(LEVELS), [t, k] = LV[L - 1], s = step(), lo = TIERS[t][1] * 100, hi = TIERS[t][2] * 100, n = (hi - lo) / s, pay = cfg.mode === 'pay';
+  const price = Math.max(lo + s * (pay ? 1 + rnd(n) : 1 + rnd(n - 1 || 1)), Math.min(k * s, hi - (pay ? 0 : s)));  // ≥ ένα ελάχιστο ποσό για κάθε προϊόν  // ρέστα: η τιμή μικρότερη από το πιο μεγάλο χαρτονόμισμα που δίνει ο πελάτης
+  const ds = denoms();
+  G.basket = k > 1; G.easy = t === 0;  // καλάθι: ο μαθητής βρίσκει μόνος του το σύνολο
+  const got = [], items = (G.basket ? parts(price, s, k) : [price]).map(c => { const p = product(c, got); got.push(p); return [p, c]; });
+  const goods = G.basket
+    ? `<div id="prod">${items.map(([[em, nm], c]) => `<div class="item"><span class="em">${em}</span>${nm}<span class="tag sm">${fmt(c)}</span></div>`).join('<span class="plus">+</span>')}</div>`
+      + `<span class="plus">=</span><div class="tag" id="price">❓</div>`
+    : `<div id="prod"><span class="em">${items[0][0][0]}</span>${items[0][0][1]}</div><div class="tag" id="price">${fmt(price)}</div>`;
+  Object.assign(G, { price, lock: false });
+  const head = (t, extra = '') => `<h3><span>${t}</span><span class="sum" id="sum"></span>${extra}</h3>`;
+  const stat = `<span class="stat">${G.lvl ? `📈 ${G.lvl}${G.all ? '/' + LEVELS : ''}. ${lvName(G.lvl)}` : '🎲 Τυχαία'} · ${G.demo ? 'δες πώς παίζεται' : `αγορά ${G.round + 1}/${rounds()}`}</span>`;
+  if (pay) {
+    G.target = price;
+    G.exact = split(price, ds, false);
+    const wallet = [...G.exact, ...Array.from({ length: 2 + rnd(2) }, () => pick(ds.filter(d => d <= Math.max(hi, 500))))].sort((a, b) => b - a);
+    $('reg').innerHTML = head('🏪 Ταμείο · δώσε ακριβώς την τιμή') + `<div class="row"><div class="pile" id="tray"></div><button class="go ok" id="ok">✔ Πληρώνω</button></div>`;
+    $('shop').innerHTML = goods + `<div id="msg"></div>${stat}`;
+    $('me').innerHTML = head('👛 Το πορτοφόλι σου') + `<div class="pile" id="wallet" style="--k:${G.basket ? (wallet.length > 6 ? .6 : .75) : wallet.length > 9 ? .72 : 1}">${wallet.map(piece).join('')}</div>`;  // γεμάτο πορτοφόλι: μικρότερα χρήματα, να χωράνε
+  } else {
+    const big = NOTES.filter(d => d > price).reverse();  // από το μικρότερο
+    const paid = big.length > 1 && Math.random() < .3 ? big[1] : big[0];
+    Object.assign(G, { paid, target: paid - price });
+    $('reg').innerHTML = head('🗄️ Το ταμείο σου · πάρε από εδώ τα ρέστα') + `<div class="pile" id="drawer" style="--k:${G.basket ? .62 : .8}">${ds.filter(d => d < paid).map(piece).join('')}</div>`;  // το καλάθι πιάνει χώρο στη μέση
+    $('shop').innerHTML = goods + `
+      <div id="given" style="--k:${G.basket ? .6 : .8}">Ο πελάτης σου έδωσε ${svg(paid)}</div><div id="msg">Πόσα ρέστα θα του δώσεις;</div>${stat}`;
+    $('me').innerHTML = head('🤲 Ρέστα για τον πελάτη') + `<div class="row"><div class="pile" id="tray"></div><button class="go ok" id="ok">✔ Δίνω ρέστα</button></div>`;
+  }
+  $('ok').onclick = () => !G.lock && check();
+  total();
+}
+const sum = () => [...$('tray').children].reduce((a, b) => a + +b.dataset.v, 0);
+function total() {  // στο επίπεδο 1 (μαθαίνω) φαίνεται πόσα έδωσες
+  if (G.easy) $('sum').textContent = 'Έδωσες: ' + fmt(sum());
+}
+// πάτημα σε κομμάτι: πορτοφόλι → ταμείο → πορτοφόλι, ή συρτάρι → ρέστα → έξω
+function tap(b) {
+  const box = b.parentElement.id;
+  if (box === 'wallet') $('tray').appendChild(b);
+  else if (box === 'drawer') $('tray').insertAdjacentHTML('beforeend', piece(b.dataset.v));
+  else if (box === 'tray' && $('wallet')) { const w = $('wallet'); w.insertBefore(b, [...w.children].find(x => +x.dataset.v <= +b.dataset.v) || null); }
+  else if (box === 'tray') b.remove();
+  snd('pop', 3); total();
+}
+$('play').addEventListener('click', e => { const b = e.target.closest('button.m'); if (b && G && !G.lock) tap(b); });
+
+function check() {
+  const s = sum(), m = $('msg'), pay = cfg.mode === 'pay';
+  if (s === G.target) {
+    m.className = 'good'; m.textContent = pay ? '✅ Σωστά! Πλήρωσες ακριβώς ' + fmt(s) : '✅ Σωστά! Τα ρέστα είναι ' + fmt(s);
+    snd('correct'); sparks($('tray')); G.lock = true;
+    if (G.demo) return;
+    G.round++; G.done++;
+    setTimeout(() => {
+      if (G.round < rounds()) round();
+      else if (G.all && G.lvl < LEVELS) { G.lvl++; G.round = 0; round(); $('msg').className = 'good'; $('msg').textContent = `📈 Επίπεδο ${G.lvl}: ${lvName(G.lvl)}!`; snd('bigCorrect'); }
+      else end();
+    }, 1500);
+    return;
+  }
+  G.wrong++; snd('wrong'); m.className = 'bad';
+  if (!s) m.textContent = pay ? 'Δεν έδωσες ακόμα χρήματα!' : 'Δεν έδωσες ακόμα ρέστα!';
+  else if (pay) m.textContent = s > G.target ? `Πολλά! Έδωσες ${fmt(s)}, ${G.basket ? 'όλα μαζί κάνουν' : 'η τιμή είναι'} ${fmt(G.target)}` : `Δεν φτάνουν! Έδωσες ${fmt(s)}, ${G.basket ? 'όλα μαζί κάνουν' : 'η τιμή είναι'} ${fmt(G.target)}`;
+  else m.textContent = s > G.target ? `Πολλά ρέστα! Έδωσες ${fmt(s)}` : `Λίγα ρέστα! Έδωσες ${fmt(s)}`;
+}
+
+// ---- επίπεδο 1: πρώτα δείχνει πώς παίζεται, με ένα χεράκι
+// κάθε start() φτιάχνει νέο G: αν άλλαξε, το παλιό demo σταματά (αλλιώς θα έδειχνε τις απαντήσεις στη νέα οθόνη)
+async function point(me, el, text, act) {
+  const h = $('hand'), r = el.getBoundingClientRect();
+  h.hidden = false; h.style.left = r.left + r.width / 2 - 20 + 'px'; h.style.top = r.top + r.height / 2 + 'px';
+  $('msg').className = ''; $('msg').textContent = text;
+  await sleep(900); el.classList.add('lit'); await sleep(700); el.classList.remove('lit');
+  if (G !== me) throw 'stop';
+  if (act) act();
+  await sleep(500);
+  if (G !== me) throw 'stop';
+}
+async function demo() {
+  G.lock = true; const me = G, pay = cfg.mode === 'pay';
+  try {
+    await sleep(600); if (G !== me) throw 'stop';
+    await point(me, $('price'), 'Δες την τιμή: ' + fmt(G.price));
+    if (!pay) await point(me, $('given'), `Ο πελάτης έδωσε ${fmt(G.paid)}. Τα ρέστα είναι ${fmt(G.paid)} − ${fmt(G.price)} = ${fmt(G.target)}`);
+    for (const v of pay ? G.exact : split(G.target, denoms(), true)) {
+      const b = [...$(pay ? 'wallet' : 'drawer').children].find(x => +x.dataset.v === v);
+      await point(me, b, 'Πατάω ' + name(v), () => tap(b));
+    }
+    await point(me, $('ok'), `Έδωσα ${fmt(G.target)}. Πατάω ✔`, check);
+    await sleep(1400); if (G !== me) throw 'stop';
+  } catch (e) { if (e === 'stop') return; throw e; }
+  $('hand').hidden = true;
+  G.demo = false; round(); $('msg').className = 'good'; $('msg').textContent = 'Τώρα εσύ! 👍';
+}
+
+function sparks(el) {
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('div'), a = Math.random() * 6.28, d = 40 + Math.random() * 80;
+    s.className = 'spark'; s.style.background = pick(['#4caf50', '#ffeb3b', '#fff', '#ff9800']);
+    s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+    document.body.appendChild(s);
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.2)`, opacity: 0 }], 700 + Math.random() * 300).onfinish = () => s.remove();
+  }
+}
+function end() {
+  snd('bigCorrect');
+  const stars = G.wrong === 0 ? 3 : G.wrong <= (G.all ? 10 : 2) ? 2 : 1, lvl = G.lvl, all = G.all, next = lvl && !all && lvl < LEVELS;
+  const o = document.createElement('div'); o.className = 'over';
+  o.innerHTML = `<div class="big">🎉 Μπράβο!</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+    <div style="font-size:22px">${all ? 'Από την αρχή ως το τέλος' : lvl ? `Επίπεδο ${lvl} · ${lvName(lvl)}` : 'Τυχαία'}: ${G.done} ${cfg.mode === 'pay' ? 'αγορές' : 'φορές ρέστα'} · ${G.wrong ? G.wrong + (G.wrong === 1 ? ' λάθος' : ' λάθη') : 'χωρίς λάθος!'}</div>`
+    + (next ? `<button class="go" id="next">▶ Επίπεδο ${lvl + 1}: ${lvName(lvl + 1)}</button>` : lvl === LEVELS ? '<div class="big">🏆 Πέρασες και τα 10 επίπεδα!</div>' : '')
+    + `<button class="go" id="again" style="${next ? 'background:#607d8b;box-shadow:0 5px 0 #37474f' : ''}">↺ Ξανά το ίδιο</button>`;
+  document.body.appendChild(o);
+  $('again').onclick = () => { o.remove(); start(all ? 1 : lvl, all); };
+  if (next) $('next').onclick = () => { o.remove(); start(lvl + 1); };
+}
+$('go').onclick = () => cfg.lvl === 'rand' ? start(0) : cfg.lvl === 'all' ? start(1, true) : start(+cfg.lvl);
+$('toSetup').onclick = () => { G = null; $('hand').hidden = true; document.querySelectorAll('.over').forEach(o => o.remove()); $('play').classList.remove('on'); $('setup').style.display = ''; $('toSetup').hidden = true; };
+
+// αυτοέλεγχος: κάθε ποσό σπάει σωστά σε κομμάτια, με όλους τους συνδυασμούς ρυθμίσεων
+for (const [c, ce] of [[true, false], [false, false], [true, true], [false, true]]) {
+  cfg.coins = c; cfg.cents = ce;
+  for (let a = step(); a <= 10000; a += step()) {
+    console.assert(split(a, denoms(), false).reduce((x, y) => x + y, 0) === a, 'split', a);
+    console.assert(split(a, denoms(), true).reduce((x, y) => x + y, 0) === a, 'greedy', a);
+  }
+}
+for (let i = 0; i < 2000; i++) { const s = pick([10, 100, 500]), t = s * (1 + rnd(200)), k = 2 + rnd(3), p = parts(t, s, k); console.assert(p.reduce((a, b) => a + b, 0) === t && p.every(x => x > 0 && x % s === 0) && p.length === Math.min(k, t / s), 'parts', t, p); }
+cfg.coins = true; cfg.cents = false;
+</script>
+</body>
+</html>

@@ -107,4 +107,5 @@
   var raf; function redraw() { if ((on || cur) && !raf) raf = requestAnimationFrame(function () { raf = 0; if (on) draw(); if (cur) place(); }); }
   addEventListener('scroll', redraw, true);
   addEventListener('resize', redraw);
+  addEventListener('hashchange', function () { setTimeout(redraw, 50); });  // η αρχική αλλάζει οθόνη με το #: το πλαίσιο να μη μείνει πάνω σε κρυμμένη κάρτα
 })();

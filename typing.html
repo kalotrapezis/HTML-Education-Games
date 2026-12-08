@@ -175,6 +175,7 @@
   .over .big { font-size: 48px; font-weight: bold; }
   .over .go { font-size: 22px; padding: 12px 30px; }
 </style>
+<script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
 </head>
@@ -228,7 +229,7 @@
     <div class="opt" data-v="hide"><span class="e">🙈</span><span class="t">Ποτέ</span><br><span class="d">στους δύο παίκτες φαίνεται πάντα</span></div>
   </div></div>
   <div class="box"><h2>Βοήθεια</h2><div class="opts" data-k="hint">
-    <div class="opt on" data-v="1"><span class="e">💡</span><span class="t">Φωτίζει το πλήκτρο</span></div>
+    <div class="opt on" data-v="1"><span class="e">💡</span><span class="t">Φωτίζει το πλήκτρο</span><br><span class="d">στο πληκτρολόγιο της οθόνης· όταν αυτό δεν φαίνεται, λέει σειρά και θέση</span></div>
     <div class="opt" data-v="pos"><span class="e">🔢</span><span class="t">Λέει σειρά και θέση</span><br><span class="d">δεν φωτίζει· γράφει π.χ. «1η σειρά · 3ο πλήκτρο» — ψάξ' το μόνος σου</span></div>
     <div class="opt" data-v="0"><span class="e">🙈</span><span class="t">Χωρίς βοήθεια</span></div>
   </div></div>
@@ -391,9 +392,11 @@ function showWord(L) {
   const t = plain(item.t), k = f ? f.hits : L.pos;
   w.style.fontSize = t.length > 16 ? '30px' : t.length > 9 ? '40px' : '';
   w.innerHTML = [...item.t].map((ch, i) => `<span class="${i < k ? 'ok' : i === k ? 'nx' : ''}${ch === ' ' ? ' spc' : ''}">${ch === ' ' ? (i === k ? '␣' : '&nbsp;') : ch}</span>`).join('');
-  const want = item.t[k] === 'ς' && cfg.kb === 'qw' ? 'ς' : t[k];  // τελικό ς: στο QWERTY είναι άλλο πλήκτρο
-  L.el.querySelectorAll('.kb button').forEach(b => b.classList.toggle('hl', cfg.hint === '1' && running && b.dataset.id === want));
-  L.el.querySelector('.kh').textContent = cfg.hint === 'pos' && running && want ? keyPlace(want) : '';
+  const kb = L.el.querySelector('.kb'), shown = kb && !kb.hidden;
+  const want = item.t[k] === 'ς' && (cfg.kb === 'qw' || !shown) ? 'ς' : t[k];  // τελικό ς: στο κανονικό πληκτρολόγιο είναι άλλο πλήκτρο
+  const hint = cfg.hint === '1' && !shown ? 'pos' : cfg.hint;  // χωρίς πληκτρολόγιο στην οθόνη δεν έχει τι να φωτίσει: λέει τη θέση
+  L.el.querySelectorAll('.kb button').forEach(b => b.classList.toggle('hl', hint === '1' && running && b.dataset.id === want));
+  L.el.querySelector('.kh').textContent = hint === 'pos' && running && want ? keyPlace(want) : '';
 }
 function paint(L) {
   L.el.querySelector('.cnt').textContent = `✓ ${L.letters}  ✗ ${L.mistakes}`;  // σωστά / λάθος πατήματα
@@ -931,7 +934,7 @@ function scoreOf(L) {
 document.addEventListener('keydown', e => {
   if (!running || !lanes.length) return;
   if (!physKeys && lanes.length === 1 && cfg.osk === 'auto') {  // κανονικό πληκτρολόγιο: κρύψε της οθόνης
-    physKeys = true; lanes[0].el.querySelector('.kb').hidden = true;
+    physKeys = true; lanes[0].el.querySelector('.kb').hidden = true; showWord(lanes[0]);
   }
   if (e.code === 'Space') { type(lanes[0], ' '); e.preventDefault(); return; }
   let ch = e.key.length === 1 ? plain(e.key) : '';

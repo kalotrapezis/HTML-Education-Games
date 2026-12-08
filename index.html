@@ -141,6 +141,7 @@
   .qr img { width: 92px; height: 92px; background: #fff; border-radius: 8px; padding: 2px; display: block; }
   .qr span { display: block; margin-top: 4px; opacity: 0.85; }
 </style>
+<script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
 </head>
@@ -150,15 +151,16 @@
 <div class="catnav" id="catnav">
   <!-- εκτός κατηγοριών: ανοίγει κατευθείαν· οι κατηγορίες μπαίνουν πριν από αυτό -->
 </div>
-<button class="back off" id="back">⬅ Πίσω στις κατηγορίες</button>
+<button class="back off" id="back">← Πίσω στις κατηγορίες</button>
 
 <h2 class="category">📚 Για το μάθημα</h2>
-<div class="grid">
+<div class="grid subs" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
+  <div class="subcat">🔢 Μαθηματικά &amp; αριθμητική</div>
   <a class="card" href="MathGame.html">
     <div class="header">
       <div class="emoji">🔢</div>
       <div>
-        <div class="name">Μαθηματικά</div>
+        <div class="name">Απλές πράξεις</div>
         <div class="year">Τάξη Α-Β-Γ</div>
       </div>
     </div>
@@ -174,26 +176,69 @@
     <div class="desc">2 παίχτες σε σχοινί — ταυτόχρονα ή εναλλάξ. Πληκτρολόγιο/touch input με πράξεις (+, −, ×, ÷).</div>
     <div class="fact">Ιδανικό για διαδραστικό πίνακα στην τάξη — οι δύο μαθητές παίζουν δίπλα-δίπλα τραβώντας το σχοινί με σωστές απαντήσεις.</div>
   </a>
-  <a class="card" href="ypologistis.html">
+  <a class="card" href="xrimata.html#plirono">
     <div class="header">
-      <div class="emoji">🖥️</div>
+      <div class="emoji">💶</div>
       <div>
-        <div class="name">Γνωρίζω τον υπολογιστή</div>
-        <div class="year">Πληροφορική Β-ΣΤ</div>
+        <div class="name">Χρήματα</div>
+        <div class="year">Τάξη Α-Γ</div>
       </div>
     </div>
-    <div class="desc">Quiz: συσκευές εισόδου/εξόδου, μέσα αποθήκευσης και τι κάνει κάθε εξάρτημα μέσα στον υπολογιστή.</div>
+    <div class="desc">Είσαι ο αγοραστής: δες την τιμή και πλήρωσε ακριβώς, διαλέγοντας χαρτονομίσματα και κέρματα από το πορτοφόλι σου. Κέρματα και λεπτά στις ρυθμίσεις.</div>
+    <div class="fact">Εύκολο, μέτριο, δύσκολο, με 1 ως 4 προϊόντα μαζί · ως τα 100 €, τυχαία ή όλα από την αρχή ως το τέλος. Το επίπεδο 1 δείχνει πρώτα πώς παίζεται, με ένα χεράκι που πατάει για σένα.</div>
   </a>
-  <a class="card" href="pliroforiki.html">
+  <a class="card" href="xrimata.html#resta">
     <div class="header">
-      <div class="emoji">📚</div>
+      <div class="emoji">🧾</div>
       <div>
-        <div class="name">Πληροφορική — Διαδραστικό βιβλίο</div>
-        <div class="year">Πληροφορική Α-ΣΤ</div>
+        <div class="name">Δίνω ρέστα</div>
+        <div class="year">Τάξη Α-Γ</div>
       </div>
     </div>
-    <div class="desc">Τα βιβλία σε δραστηριότητες: Α΄ αλγόριθμοι & ρομπότ, Β΄ επαναλήψεις & δυαδικό, Γ΄ συνθήκες, Δ΄ ο γρίφος του βαρκάρη, Ε΄ ο Καίσαρας, ΣΤ΄ μεταβλητές βήμα-βήμα.</div>
+    <div class="desc">Είσαι ο ταμίας: ο πελάτης πληρώνει με χαρτονόμισμα και εσύ του δίνεις σωστά τα ρέστα από το ταμείο.</div>
+    <div class="fact">Εύκολο, μέτριο, δύσκολο, με 1 ως 4 προϊόντα μαζί · ως τα 100 €, τυχαία ή όλα από την αρχή ως το τέλος. Το επίπεδο 1 δείχνει πρώτα πώς παίζεται, με ένα χεράκι που πατάει για σένα.</div>
   </a>
+  <a class="card" href="abc.html#count">
+    <div class="header">
+      <div class="emoji">🍎</div>
+      <div>
+        <div class="name">Πόσα είναι;</div>
+        <div class="year">Α΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Μέτρα τα πράγματα από 1 ως 10 — η φωνή μετράει μαζί σου.</div>
+  </a>
+  <a class="card" href="abc.html#add">
+    <div class="header">
+      <div class="emoji">🐥</div>
+      <div>
+        <div class="name">Πρόσθεση</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Μέχρι το 10, με εικόνες.</div>
+  </a>
+  <a class="card" href="abc.html#sub">
+    <div class="header">
+      <div class="emoji">🎈</div>
+      <div>
+        <div class="name">Αφαίρεση</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Μέχρι το 10, με εικόνες.</div>
+  </a>
+  <a class="card" href="abc.html#clock">
+    <div class="header">
+      <div class="emoji">🕒</div>
+      <div>
+        <div class="name">Τι ώρα είναι;</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Εύκολο: ακριβώς και μισή. Δύσκολο: και τέταρτο, παρά είκοσι… κάθε 5 λεπτά. Το αλλάζεις μέσα στο παιχνίδι.</div>
+  </a>
+  <div class="subcat">🔤 Γλώσσα &amp; γραμματισμός</div>
   <a class="card" href="kremala.html">
     <div class="header">
       <div class="emoji">🎗️</div>
@@ -204,37 +249,6 @@
     </div>
     <div class="desc">Μάντεψε τη λέξη γράμμα-γράμμα — γλώσσα & γεωγραφία Ελλάδας σε 5 επίπεδα.</div>
     <div class="fact">Πρωτοεμφανίστηκε στη Βικτωριανή Αγγλία γύρω στο 1850. Αρχικά κάθε λάθος αντιστοιχούσε σε ένα μέρος του «κρεμασμένου» στη φουρκάλα — από τότε έγινε κλασικό παιχνίδι όλων των γλωσσών.</div>
-  </a>
-  <a class="card" href="pixelart.html">
-    <div class="header">
-      <div class="emoji">🎨</div>
-      <div>
-        <div class="name">Pixel Art</div>
-      </div>
-    </div>
-    <div class="desc">Ζωγραφική σε τετράγωνα — με έτοιμα σχέδια, φόρτωση εικόνας ως αχνό overlay και βοήθεια χρωμάτων.</div>
-    <div class="fact">Ιδανικό για παιδιά που δυσκολεύονται να ακολουθήσουν pixel art σχέδια — φορτώνεις εικόνα από πάνω και το παιδί την ακολουθεί τετράγωνο-τετράγωνο.</div>
-  </a>
-  <a class="card" href="milioner.html">
-    <div class="header">
-      <div class="emoji">🧠</div>
-      <div>
-        <div class="name">Παντογνώστης</div>
-      </div>
-    </div>
-    <div class="desc">Quiz πολλαπλής επιλογής 15 ερωτήσεων με λάιφλαϊνς (50:50, ψηφοφορία τάξης, βοήθεια δασκάλου). Φτιάξε δικά σου διαγωνίσματα με τη βοήθεια AI.</div>
-    <div class="fact">Φτιαγμένο πάνω στο μοτίβο του «Who Wants to Be a Millionaire?» (Βρετανία, 1998) — αλλά με σκοπό την εκπαίδευση: ο δάσκαλος φορτώνει την ύλη μέσω JSON και η τάξη παίζει.</div>
-  </a>
-  <a class="card" href="kaisaras_kryptografia.html">
-    <div class="header">
-      <div class="emoji">🔐</div>
-      <div>
-        <div class="name">Κρυπτογραφία Καίσαρα</div>
-        <div class="year">~58 π.Χ.</div>
-      </div>
-    </div>
-    <div class="desc">Κρυπτογράφηση μηνυμάτων με ολίσθηση γραμμάτων.</div>
-    <div class="fact">Ο Ιούλιος Καίσαρας τη χρησιμοποιούσε για να στέλνει κρυφά στρατιωτικά μηνύματα — κάθε γράμμα μετακινούνταν 3 θέσεις στο αλφάβητο.</div>
   </a>
   <a class="card" href="wordle.html">
     <div class="header">
@@ -257,16 +271,189 @@
     <div class="desc">Σύρε το δάχτυλο πάνω σε γειτονικά γράμματα — και διαγώνια, με στροφές — για να βρεις τις κρυμμένες λέξεις του μαθήματος.</div>
     <div class="fact">Στήνεται από την ίδια τράπεζα λέξεων: διαλέγεις τάξη/μάθημα ή θεματικό πακέτο (ζώα, γεωγραφία, χώρες…) και κάθε φορά φτιάχνεται νέο πλέγμα.</div>
   </a>
-  <a class="card" href="mastermind.html">
+  <a class="card" href="abc.html#first">
     <div class="header">
-      <div class="emoji">🎯</div>
+      <div class="emoji">🐱</div>
       <div>
-        <div class="name">Σπαστός Κώδικας</div>
-        <div class="year">1970</div>
+        <div class="name">Πρώτο γράμμα</div>
+        <div class="year">Α΄ τάξη</div>
       </div>
     </div>
-    <div class="desc">Mastermind με χρώματα — μάντεψε τον κρυφό κωδικό με λογική και αποκλεισμό. Τρία επίπεδα δυσκολίας.</div>
-    <div class="fact">Το Mastermind κυκλοφόρησε το 1970 και πούλησε εκατομμύρια. Εξασκεί τη λογική σκέψη και τη συστηματική αναζήτηση — μαύρο πιόνι: σωστό χρώμα & θέση, λευκό: σωστό χρώμα σε λάθος θέση.</div>
+    <div class="desc">Με ποιο γράμμα αρχίζει η λέξη της εικόνας;</div>
+  </a>
+  <a class="card" href="abc.html#word">
+    <div class="header">
+      <div class="emoji">🔤</div>
+      <div>
+        <div class="name">Ποια λέξη είναι;</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Ποια λέξη ταιριάζει στην εικόνα;</div>
+  </a>
+  <a class="card" href="abc.html#pair">
+    <div class="header">
+      <div class="emoji">🔠</div>
+      <div>
+        <div class="name">Βρες το γράμμα</div>
+        <div class="year">Α΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Κεφαλαίο και μικρό: Α ↔ α.</div>
+  </a>
+  <a class="card" href="lexeis.html">
+    <div class="header">
+      <div class="emoji">✂️</div>
+      <div>
+        <div class="name">Παίζω με τις Λέξεις</div>
+        <div class="year">Α΄–Β΄ τάξη</div>
+      </div>
+    </div>
+    <div class="desc">Συλλαβές · Ανακατεμένα · Ποια λείπει; · Τυφλοπόντικας.</div>
+  </a>
+  <div class="subcat">✋ Λεπτή κινητικότητα &amp; μνήμη</div>
+  <a class="card" href="pixelart.html">
+    <div class="header">
+      <div class="emoji">🎨</div>
+      <div>
+        <div class="name">Pixel Art</div>
+      </div>
+    </div>
+    <div class="desc">Ζωγραφική σε τετράγωνα — με έτοιμα σχέδια, φόρτωση εικόνας ως αχνό overlay και βοήθεια χρωμάτων.</div>
+    <div class="fact">Ιδανικό για παιδιά που δυσκολεύονται να ακολουθήσουν pixel art σχέδια — φορτώνεις εικόνα από πάνω και το παιδί την ακολουθεί τετράγωνο-τετράγωνο.</div>
+  </a>
+  <a class="card" href="puzzle.html">
+    <div class="header">
+      <div class="emoji">🧩</div>
+      <div>
+        <div class="name">Παζλ</div>
+        <div class="year">4 έως 70 κομμάτια · 1 ή 2 παίκτες</div>
+      </div>
+    </div>
+    <div class="desc">Κλασικό παζλ με «αυτάκια», τετράγωνα κομμάτια ή συρόμενο. Έτοιμες ζωγραφιές ή φόρτωσε δικές σου φωτογραφίες. Δύο παίκτες: ποιος τελειώνει πρώτος — άλλη εικόνα, ίδια κομμάτια.</div>
+  </a>
+  <a class="card" href="mnimi.html">
+    <div class="header">
+      <div class="emoji">🃏</div>
+      <div>
+        <div class="name">Παιχνίδι Μνήμης</div>
+        <div class="year">Επίπεδα · ομάδες</div>
+      </div>
+    </div>
+    <div class="desc">Βρες τα ζευγάρια: εικόνες, λέξεις, γράμματα, πράξεις.</div>
+  </a>
+  <a class="card" href="diafores.html">
+    <div class="header">
+      <div class="emoji">🔍</div>
+      <div>
+        <div class="name">Βρες τις Διαφορές</div>
+        <div class="year">Επίπεδα</div>
+      </div>
+    </div>
+    <div class="desc">Δύο εικόνες που μοιάζουν — τι άλλαξε; Μέτρα κιόλας!</div>
+  </a>
+  <a class="card" href="abc.html#copy">
+    <div class="header">
+      <div class="emoji">⌨️</div>
+      <div>
+        <div class="name">Γράψε τη λέξη</div>
+        <div class="year">Τυφλό σύστημα</div>
+      </div>
+    </div>
+    <div class="desc">Κοίτα την οθόνη, όχι τα πλήκτρα: κάθε χρώμα είναι ένα δάχτυλο. Στο δύσκολο το πληκτρολόγιο της οθόνης δείχνει το πλήκτρο, αλλά δεν πατιέται.</div>
+  </a>
+  <a class="card" href="abc.html#free">
+    <div class="header">
+      <div class="emoji">📝</div>
+      <div>
+        <div class="name">Κειμενογράφος</div>
+        <div class="year">Επίπεδα · ταχύτητα</div>
+      </div>
+    </div>
+    <div class="desc">Κείμενα που κυλούν σαν τηλεπρομπτερ, από μία σειρά πλήκτρων ως ολόκληρα κείμενα. Αποθηκεύεις και συνεχίζεις.</div>
+  </a>
+  <a class="card" href="typing.html">
+    <div class="header">
+      <div class="emoji">🏃</div>
+      <div>
+        <div class="name">Γράψε και Τρέξε</div>
+        <div class="year">1 ή 2 παίκτες</div>
+      </div>
+    </div>
+    <div class="desc">Γράψε τη λέξη: ο ήρωας και τα τέρατα ή αγώνας αυτοκινήτων.</div>
+  </a>
+  <a class="card" href="falling.html">
+    <div class="header">
+      <div class="emoji">🌧️</div>
+      <div>
+        <div class="name">Βροχή από Γράμματα</div>
+        <div class="year">1 ή 2 παίκτες</div>
+      </div>
+    </div>
+    <div class="desc">Πιάσε τα σωστά γράμματα, λέξεις ή πράξεις + − × ÷ πριν φτάσουν στο γρασίδι.</div>
+  </a>
+  <div class="subcat">🎲 Παιχνιδοποίηση &amp; επανάληψη</div>
+  <a class="card" href="milioner.html">
+    <div class="header">
+      <div class="emoji">🧠</div>
+      <div>
+        <div class="name">Παντογνώστης</div>
+      </div>
+    </div>
+    <div class="desc">Quiz πολλαπλής επιλογής 15 ερωτήσεων με λάιφλαϊνς (50:50, ψηφοφορία τάξης, βοήθεια δασκάλου). Φτιάξε δικά σου διαγωνίσματα με τη βοήθεια AI.</div>
+    <div class="fact">Φτιαγμένο πάνω στο μοτίβο του «Who Wants to Be a Millionaire?» (Βρετανία, 1998) — αλλά με σκοπό την εκπαίδευση: ο δάσκαλος φορτώνει την ύλη μέσω JSON και η τάξη παίζει.</div>
+  </a>
+  <a class="card" href="wheel.html">
+    <div class="header">
+      <div class="emoji">🎡</div>
+      <div>
+        <div class="name">Ο Τροχός των Γνώσεων</div>
+        <div class="year">2–4 ομάδες</div>
+      </div>
+    </div>
+    <div class="desc">Γυρίστε τον μεγάλο τροχό με το χέρι — κουρδίστε τον σαν ελατήριο για ×2, ×3… — πείτε σύμφωνα, αγοράστε φωνήεντα και βρείτε την κρυμμένη φράση! Λεξούλες ανά κατηγορία, απαντήσεις από την ύλη (η ερώτηση είναι το στοιχείο) ή δικές σας φράσεις. Με ❓ ερωτήσεις για έξτρα πόντους.</div>
+  </a>
+  <a class="card" href="gyros.html">
+    <div class="header">
+      <div class="emoji">🎲</div>
+      <div>
+        <div class="name">Ο Γύρος των Μαθημάτων</div>
+        <div class="year">2–4 ομάδες</div>
+      </div>
+    </div>
+    <div class="desc">Ρίξτε το ζάρι και προχωρήστε γύρω-γύρω στην πίστα: κάθε χρώμα είναι ένα μάθημα της τάξης σας. Στα κουτάκια με ⭐ κερδίζετε το αστέρι του μαθήματος — νικά όποιος μαζέψει πρώτος όλα τα αστέρια. Ερωτήσεις από την ύλη· στην Α΄ και Β΄ τις διαβάζει η φωνή.</div>
+  </a>
+  <div class="subcat">💻 Πληροφορική &amp; αλγοριθμική σκέψη</div>
+  <a class="card" href="pliroforiki.html">
+    <div class="header">
+      <div class="emoji">📚</div>
+      <div>
+        <div class="name">Πληροφορική Διαδραστικό βιβλίο</div>
+        <div class="year">Πληροφορική Α-ΣΤ</div>
+      </div>
+    </div>
+    <div class="desc">Τα βιβλία σε δραστηριότητες: Α΄ αλγόριθμοι & ρομπότ, Β΄ επαναλήψεις & δυαδικό, Γ΄ συνθήκες, Δ΄ ο γρίφος του βαρκάρη, Ε΄ ο Καίσαρας, ΣΤ΄ μεταβλητές βήμα-βήμα.</div>
+  </a>
+  <a class="card" href="ypologistis.html">
+    <div class="header">
+      <div class="emoji">🖥️</div>
+      <div>
+        <div class="name">Γνωρίζω τον υπολογιστή</div>
+        <div class="year">Πληροφορική Β-ΣΤ</div>
+      </div>
+    </div>
+    <div class="desc">Quiz: συσκευές εισόδου/εξόδου, μέσα αποθήκευσης και τι κάνει κάθε εξάρτημα μέσα στον υπολογιστή.</div>
+  </a>
+  <a class="card" href="kaisaras_kryptografia.html">
+    <div class="header">
+      <div class="emoji">🔐</div>
+      <div>
+        <div class="name">Κρυπτογραφία Καίσαρα</div>
+        <div class="year">~58 π.Χ.</div>
+      </div>
+    </div>
+    <div class="desc">Κρυπτογράφηση μηνυμάτων με ολίσθηση γραμμάτων.</div>
+    <div class="fact">Ο Ιούλιος Καίσαρας τη χρησιμοποιούσε για να στέλνει κρυφά στρατιωτικά μηνύματα — κάθε γράμμα μετακινούνταν 3 θέσεις στο αλφάβητο.</div>
   </a>
   <a class="card" href="parity.html">
     <div class="header">
@@ -290,46 +477,16 @@
     <div class="desc">Η τάξη απέναντι στον υπολογιστή! Στήστε τον στόλο σας και ρίξτε με συντεταγμένες — «Γ5!» — μέχρι να βυθίσετε όλα του τα πλοία. Εύκολο ή δύσκολο επίπεδο.</div>
     <div class="fact">Παιζόταν με χαρτί και μολύβι πολύ πριν γίνει επιτραπέζιο. Εξασκεί τις συντεταγμένες (γραμμή–στήλη), όπως στους χάρτες και στα κελιά ενός λογιστικού φύλλου.</div>
   </a>
-  <a class="card" href="abc.html">
+  <a class="card" href="mastermind.html">
     <div class="header">
-      <div class="emoji">🧸</div>
+      <div class="emoji">🎯</div>
       <div>
-        <div class="name">Τα Πρώτα μου Παιχνίδια</div>
-        <div class="year">Α΄–Γ΄ τάξη</div>
+        <div class="name">Σπαστός Κώδικας</div>
+        <div class="year">1970</div>
       </div>
     </div>
-    <div class="desc">Πόσα είναι; · Πρώτο γράμμα · Βρες τη λέξη · Κεφαλαία και μικρά · Πρόσθεση και αφαίρεση με εικόνες · Τι ώρα είναι; (και δύσκολο, κάθε 5 λεπτά) · Τυφλό σύστημα πληκτρολόγησης · Απλός κειμενογράφος · Βροχή από Γράμματα · Παίζω με τις Λέξεις · Γράψε και Τρέξε · Μνήμη · Βρες τις Διαφορές. Μεγάλα κουμπιά για τον πίνακα.</div>
-    <div class="fact">Στο πνεύμα των παλιών εκπαιδευτικών προγραμμάτων για μικρά παιδιά, που δεν τρέχουν πια καλά στα Windows 11 — εδώ ανοίγουν σε κάθε φυλλομετρητή.</div>
-  </a>
-  <a class="card" href="puzzle.html">
-    <div class="header">
-      <div class="emoji">🧩</div>
-      <div>
-        <div class="name">Παζλ</div>
-        <div class="year">4 έως 70 κομμάτια · 1 ή 2 παίκτες</div>
-      </div>
-    </div>
-    <div class="desc">Κλασικό παζλ με «αυτάκια», τετράγωνα κομμάτια ή συρόμενο. Έτοιμες ζωγραφιές ή φόρτωσε δικές σου φωτογραφίες. Δύο παίκτες: ποιος τελειώνει πρώτος — άλλη εικόνα, ίδια κομμάτια.</div>
-  </a>
-  <a class="card" href="wheel.html">
-    <div class="header">
-      <div class="emoji">🎡</div>
-      <div>
-        <div class="name">Ο Τροχός των Γνώσεων</div>
-        <div class="year">2–4 ομάδες</div>
-      </div>
-    </div>
-    <div class="desc">Γυρίστε τον μεγάλο τροχό με το χέρι — κουρδίστε τον σαν ελατήριο για ×2, ×3… — πείτε σύμφωνα, αγοράστε φωνήεντα και βρείτε την κρυμμένη φράση! Λεξούλες ανά κατηγορία, απαντήσεις από την ύλη (η ερώτηση είναι το στοιχείο) ή δικές σας φράσεις. Με ❓ ερωτήσεις για έξτρα πόντους.</div>
-  </a>
-  <a class="card" href="gyros.html">
-    <div class="header">
-      <div class="emoji">🎲</div>
-      <div>
-        <div class="name">Ο Γύρος των Μαθημάτων</div>
-        <div class="year">2–4 ομάδες</div>
-      </div>
-    </div>
-    <div class="desc">Ρίξτε το ζάρι και προχωρήστε γύρω-γύρω στην πίστα: κάθε χρώμα είναι ένα μάθημα της τάξης σας. Στα κουτάκια με ⭐ κερδίζετε το αστέρι του μαθήματος — νικά όποιος μαζέψει πρώτος όλα τα αστέρια. Ερωτήσεις από την ύλη· στην Α΄ και Β΄ τις διαβάζει η φωνή.</div>
+    <div class="desc">Mastermind με χρώματα — μάντεψε τον κρυφό κωδικό με λογική και αποκλεισμό. Τρία επίπεδα δυσκολίας.</div>
+    <div class="fact">Το Mastermind κυκλοφόρησε το 1970 και πούλησε εκατομμύρια. Εξασκεί τη λογική σκέψη και τη συστηματική αναζήτηση — μαύρο πιόνι: σωστό χρώμα & θέση, λευκό: σωστό χρώμα σε λάθος θέση.</div>
   </a>
 </div>
 
@@ -453,6 +610,28 @@
     <div class="desc">Ξεκινάμε το μάθημα στο Canva: γράφουμε τον κωδικό που δίνει ο/η εκπαιδευτικός ή συνδεόμαστε με το όνομα χρήστη μας. Ανοίγει σε νέα καρτέλα.</div>
     <div class="fact"><b>Για τον/την εκπαιδευτικό:</b> πρώτα ξεκινάς <b>εκπαιδευτική συνεδρία</b> από τον δικό σου λογαριασμό στο Canva για την Εκπαίδευση· αυτή δίνει τον κωδικό που γράφουν τα παιδιά.</div>
     <div class="fact">Μετά φτιάχνουμε παρουσιάσεις, αφίσες και κάρτες με έτοιμα πρότυπα: αλλάζουμε κείμενο, βάζουμε εικόνες και σχήματα.</div>
+  </a>
+  <a class="card" href="https://skribbl.io/" target="_blank" rel="noopener noreferrer">
+    <div class="header">
+      <div class="emoji">✏️</div>
+      <div>
+        <div class="name">Skribbl.io</div>
+        <div class="year">Online · πολλοί παίκτες</div>
+      </div>
+    </div>
+    <div class="desc">Ένας ζωγραφίζει και οι άλλοι μαντεύουν τη λέξη, ο καθένας από τον υπολογιστή του. Ανοίγει σε νέα καρτέλα.</div>
+    <div class="fact"><b>Για τον/την εκπαιδευτικό:</b> φτιάξε <b>ιδιωτικό δωμάτιο</b> (Create Private Room) και δώσε τον σύνδεσμο στα παιδιά, για να μη μπαίνουν άγνωστοι στο παιχνίδι και στη συνομιλία. Εκεί βάζεις και δικές σας λέξεις: έτοιμες ελληνικές ανά θέμα βγάζει η κάρτα «Λέξεις για Skribbl» στα Εργαλεία (Ζ).</div>
+  </a>
+  <a class="card" href="https://makeitmeme.com/" target="_blank" rel="noopener noreferrer">
+    <div class="header">
+      <div class="emoji">😂</div>
+      <div>
+        <div class="name">Make it Meme</div>
+        <div class="year">Online · πολλοί παίκτες</div>
+      </div>
+    </div>
+    <div class="desc">Γράφουμε αστείες λεζάντες σε εικόνες και ψηφίζουμε το καλύτερο meme. Ανοίγει σε νέα καρτέλα.</div>
+    <div class="fact"><b>Για τον/την εκπαιδευτικό:</b> παίξτε σε <b>ιδιωτικό δωμάτιο</b> με σύνδεσμο μόνο για την τάξη, και ρίξε πρώτα μια ματιά στις εικόνες, γιατί το παιχνίδι δεν είναι φτιαγμένο ειδικά για παιδιά.</div>
   </a>
 </div>
 
@@ -1013,169 +1192,6 @@
     </div>
   </div>
 </div>
-<h2 class="category">🧸 Τα Πρώτα μου Παιχνίδια · Α΄–Γ΄ τάξη</h2>
-<div class="grid">
-  <a class="card" href="abc.html#count">
-    <div class="header">
-      <div class="emoji">🍎</div>
-      <div>
-        <div class="name">Πόσα είναι;</div>
-        <div class="year">Α΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Μέτρα τα πράγματα από 1 ως 10 — η φωνή μετράει μαζί σου.</div>
-  </a>
-  <a class="card" href="abc.html#first">
-    <div class="header">
-      <div class="emoji">🐱</div>
-      <div>
-        <div class="name">Πρώτο γράμμα</div>
-        <div class="year">Α΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Με ποιο γράμμα αρχίζει η λέξη της εικόνας;</div>
-  </a>
-  <a class="card" href="abc.html#word">
-    <div class="header">
-      <div class="emoji">🔤</div>
-      <div>
-        <div class="name">Βρες τη λέξη</div>
-        <div class="year">Α΄–Β΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Ποια λέξη ταιριάζει στην εικόνα;</div>
-  </a>
-  <a class="card" href="abc.html#pair">
-    <div class="header">
-      <div class="emoji">🔠</div>
-      <div>
-        <div class="name">Βρες το γράμμα</div>
-        <div class="year">Α΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Κεφαλαίο και μικρό: Α ↔ α.</div>
-  </a>
-  <a class="card" href="abc.html#add">
-    <div class="header">
-      <div class="emoji">🐥</div>
-      <div>
-        <div class="name">Πρόσθεση</div>
-        <div class="year">Α΄–Β΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Μέχρι το 10, με εικόνες.</div>
-  </a>
-  <a class="card" href="abc.html#sub">
-    <div class="header">
-      <div class="emoji">🎈</div>
-      <div>
-        <div class="name">Αφαίρεση</div>
-        <div class="year">Α΄–Β΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Μέχρι το 10, με εικόνες.</div>
-  </a>
-  <a class="card" href="abc.html#clock">
-    <div class="header">
-      <div class="emoji">🕒</div>
-      <div>
-        <div class="name">Τι ώρα είναι;</div>
-        <div class="year">Α΄–Β΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Ακριβώς και μισή.</div>
-  </a>
-  <a class="card" href="abc.html#clock5">
-    <div class="header">
-      <div class="emoji">🕓</div>
-      <div>
-        <div class="name">Τι ώρα είναι; — δύσκολο</div>
-        <div class="year">Β΄–Γ΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Και τέταρτο, παρά είκοσι… κάθε 5 λεπτά.</div>
-  </a>
-  <a class="card" href="abc.html#copy">
-    <div class="header">
-      <div class="emoji">⌨️</div>
-      <div>
-        <div class="name">Γράψε τη λέξη</div>
-        <div class="year">Τυφλό σύστημα</div>
-      </div>
-    </div>
-    <div class="desc">Κοίτα την οθόνη, όχι τα πλήκτρα: κάθε χρώμα είναι ένα δάχτυλο.</div>
-  </a>
-  <a class="card" href="abc.html#hard">
-    <div class="header">
-      <div class="emoji">🚫</div>
-      <div>
-        <div class="name">Γράψε τη λέξη — δύσκολο</div>
-        <div class="year">Τυφλό σύστημα</div>
-      </div>
-    </div>
-    <div class="desc">Το πληκτρολόγιο της οθόνης δείχνει το πλήκτρο, αλλά δεν πατιέται.</div>
-  </a>
-  <a class="card" href="abc.html#free">
-    <div class="header">
-      <div class="emoji">📝</div>
-      <div>
-        <div class="name">Κειμενογράφος</div>
-        <div class="year">Επίπεδα · ταχύτητα</div>
-      </div>
-    </div>
-    <div class="desc">Κείμενα που κυλούν σαν τηλεπρομπτερ, από μία σειρά πλήκτρων ως ολόκληρα κείμενα. Αποθηκεύεις και συνεχίζεις.</div>
-  </a>
-  <a class="card" href="falling.html">
-    <div class="header">
-      <div class="emoji">🌧️</div>
-      <div>
-        <div class="name">Βροχή από Γράμματα</div>
-        <div class="year">1 ή 2 παίκτες</div>
-      </div>
-    </div>
-    <div class="desc">Πιάσε τα σωστά γράμματα, λέξεις ή πράξεις + − × ÷ πριν φτάσουν στο γρασίδι.</div>
-  </a>
-  <a class="card" href="lexeis.html">
-    <div class="header">
-      <div class="emoji">✂️</div>
-      <div>
-        <div class="name">Παίζω με τις Λέξεις</div>
-        <div class="year">Α΄–Β΄ τάξη</div>
-      </div>
-    </div>
-    <div class="desc">Συλλαβές · Ανακατεμένα · Ποια λείπει; · Τυφλοπόντικας.</div>
-  </a>
-  <a class="card" href="typing.html">
-    <div class="header">
-      <div class="emoji">🏃</div>
-      <div>
-        <div class="name">Γράψε και Τρέξε</div>
-        <div class="year">1 ή 2 παίκτες</div>
-      </div>
-    </div>
-    <div class="desc">Γράψε τη λέξη: ο ήρωας και τα τέρατα ή αγώνας αυτοκινήτων.</div>
-  </a>
-  <a class="card" href="mnimi.html">
-    <div class="header">
-      <div class="emoji">🃏</div>
-      <div>
-        <div class="name">Παιχνίδι Μνήμης</div>
-        <div class="year">Επίπεδα · ομάδες</div>
-      </div>
-    </div>
-    <div class="desc">Βρες τα ζευγάρια: εικόνες, λέξεις, γράμματα, πράξεις.</div>
-  </a>
-  <a class="card" href="diafores.html">
-    <div class="header">
-      <div class="emoji">🔍</div>
-      <div>
-        <div class="name">Βρες τις Διαφορές</div>
-        <div class="year">Επίπεδα</div>
-      </div>
-    </div>
-    <div class="desc">Δύο εικόνες που μοιάζουν — τι άλλαξε; Μέτρα κιόλας!</div>
-  </a>
-</div>
 <h2 class="category">🧰 Εργαλεία</h2>
 <div class="grid">
   <a class="card" href="klirotida.html">
@@ -1226,12 +1242,13 @@ function show(sel, sec) {
   document.querySelectorAll('.card[data-blink]').forEach(e => { e.classList.remove('blink'); if (!e.classList.contains('off') && sel) { void e.offsetWidth; e.classList.add('blink'); } });
   nav.classList.toggle('off', !!sel);
   back.classList.toggle('off', !sel);
-  back.textContent = sel && sel.secs && sec !== undefined ? `⬅ Πίσω στο ${sel.letter}` : '⬅ Πίσω στις κατηγορίες';
+  back.textContent = sel && sel.secs && sec !== undefined ? `← Πίσω στο ${sel.letter}` : '← Πίσω στις κατηγορίες';
   document.querySelector('.subtitle').textContent = !sel ? 'Διάλεξε κατηγορία · ή πάτα το γράμμα της' : (sel.secs && sec === undefined ? 'Διάλεξε ενότητα' : 'Διάλεξε παιχνίδι') + ' · ή πάτα τον αριθμό · Esc πίσω';
   scrollTo(0, 0);
 }
 // κάθε κατηγορία έχει δικό της σύνδεσμο (#programs, #b …) ώστε να ανοίγει κατευθείαν από QR
-const SLUG = ['mathima', 'syndesmoi', 'diaskedasi', 'parousiaseis', 'programmata', 'prota', 'ergaleia'];
+const SLUG = ['mathima', 'syndesmoi', 'diaskedasi', 'parousiaseis', 'programmata', 'ergaleia'];
+const ALIAS = { prota: 'mathima' };  // «Τα Πρώτα μου Παιχνίδια» ενώθηκαν με το «Για το μάθημα» (8/12/2026)
 cats.forEach((c, i) => {
   c.slug = SLUG[i] || 'k' + (i + 1);
   const [, emoji, label] = c.h.textContent.match(/^(\S+)\s+([\s\S]*)$/);
@@ -1252,7 +1269,9 @@ cats.forEach((c, i) => {
 });
 back.onclick = () => { const [slug, k] = location.hash.slice(1).split('/'); location.hash = k ? slug : ''; };
 function fromHash() {
-  const [slug, k] = location.hash.replace(/^#/, '').split('/'), c = cats.find(x => x.slug === slug) || null;
+  let [slug, k] = location.hash.replace(/^#/, '').split('/');
+  if (ALIAS[slug]) { location.replace('#' + ALIAS[slug]); return; }
+  const c = cats.find(x => x.slug === slug) || null;
   show(c, c && c.secs && k && c.secs[k - 1] ? k - 1 : undefined);
 }
 addEventListener('hashchange', fromHash);

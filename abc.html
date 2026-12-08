@@ -96,25 +96,24 @@
   #kb .k .a { position: absolute; bottom: 3px; right: 7px; font-size: 17px; color: #6a1b9a; }
   #kb:not(.full) .x { display: none; }  /* ψηφία, σύμβολα, Shift, Alt: μόνο στον κειμενογράφο */
 </style>
+<script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
 </head>
 <body>
-<div class="back"><a href="index.html">← Πίσω</a><button id="toMenu" hidden>☰ Μενού</button></div>
+<div class="back"><a href="index.html">← Πίσω</a><button id="toMenu" hidden>☰ Μενού</button><button id="lvl" hidden></button></div>
 
 <div id="home">
   <h1>🧸 Τα Πρώτα μου Παιχνίδια</h1>
   <div class="menu">
     <button data-g="count"><span class="em">🍎🍎🍎</span><span class="nm">Πόσα είναι;</span><span class="ds">Μέτρα τα πράγματα (1–10)</span></button>
     <button data-g="first"><span class="em">🐱 _άτα</span><span class="nm">Πρώτο γράμμα</span><span class="ds">Με ποιο γράμμα αρχίζει η λέξη;</span></button>
-    <button data-g="word"><span class="em">🐱 → ;</span><span class="nm">Βρες τη λέξη</span><span class="ds">Ποια λέξη ταιριάζει στην εικόνα;</span></button>
+    <button data-g="word"><span class="em">🐱 → ;</span><span class="nm">Ποια λέξη είναι;</span><span class="ds">Ποια λέξη ταιριάζει στην εικόνα;</span></button>
     <button data-g="pair"><span class="em">Α ↔ α</span><span class="nm">Βρες το γράμμα</span><span class="ds">Κεφαλαίο και μικρό γράμμα</span></button>
     <button data-g="add"><span class="em">🐥🐥 + 🐥</span><span class="nm">Πρόσθεση</span><span class="ds">Μέχρι το 10, με εικόνες</span></button>
     <button data-g="sub"><span class="em">🎈🎈🎈 − 🎈</span><span class="nm">Αφαίρεση</span><span class="ds">Μέχρι το 10, με εικόνες</span></button>
-    <button data-g="clock"><span class="em">🕒</span><span class="nm">Τι ώρα είναι;</span><span class="ds">Ακριβώς και μισή</span></button>
-    <button data-g="clock5"><span class="em">🕓</span><span class="nm">Τι ώρα είναι; — δύσκολο</span><span class="ds">Και τέταρτο, παρά είκοσι… κάθε 5 λεπτά</span></button>
-    <button data-t="copy"><span class="em">⌨️</span><span class="nm">Γράψε τη λέξη</span><span class="ds">Τυφλό σύστημα: κοίτα την οθόνη, όχι τα πλήκτρα</span></button>
-    <button data-t="hard"><span class="em">🚫⌨️</span><span class="nm">Γράψε τη λέξη — δύσκολο</span><span class="ds">Το πληκτρολόγιο της οθόνης δείχνει το πλήκτρο, αλλά δεν πατιέται</span></button>
+    <button data-g="clock"><span class="em">🕒</span><span class="nm">Τι ώρα είναι;</span><span class="ds">Εύκολο: ακριβώς και μισή · Δύσκολο: κάθε 5 λεπτά</span></button>
+    <button data-t="copy"><span class="em">⌨️</span><span class="nm">Γράψε τη λέξη</span><span class="ds">Τυφλό σύστημα · Δύσκολο: το πληκτρολόγιο της οθόνης δείχνει το πλήκτρο, αλλά δεν πατιέται</span></button>
     <button data-t="free"><span class="em">📝</span><span class="nm">Κειμενογράφος</span><span class="ds">Γράψε κείμενα των μαθημάτων σαν τηλεπρομπτερ — ή ό,τι θέλεις</span></button>
     <a href="falling.html"><span class="em">🌧️</span><span class="nm">Βροχή από Γράμματα</span><span class="ds">Πιάσε τα σωστά γράμματα, λέξεις ή πράξεις + − × ÷ · 1 ή 2 παίκτες</span></a>
     <a href="lexeis.html"><span class="em">✂️</span><span class="nm">Παίζω με τις Λέξεις</span><span class="ds">Συλλαβές · Ανακατεμένα · Ποια λείπει; · Τυφλοπόντικας</span></a>
@@ -259,7 +258,7 @@ function clockSvg(h, m) {
 
 let cur, round, stars, tries;
 function start(g) {
-  cur = g; stars = 0;
+  cur = g; stars = 0; lvlBtn();
   $('home').style.display = 'none'; $('game').style.display = 'flex'; $('toMenu').hidden = false;
   next();
 }
@@ -299,7 +298,15 @@ function answer(b, o) {
   setTimeout(() => { delete $('opts').dataset.lock; next(); }, ten ? 2600 : 1500);
 }
 document.querySelectorAll('.menu button').forEach(b => b.onclick = () => { if (window.GameSounds) GameSounds.unlock(); start(b.dataset.g); });
-$('toMenu').onclick = () => { $('game').style.display = $('typing').style.display = 'none'; $('home').style.display = 'block'; $('toMenu').hidden = true; tmode = null; };
+$('toMenu').onclick = () => { $('game').style.display = $('typing').style.display = 'none'; $('home').style.display = 'block'; $('toMenu').hidden = true; tmode = null; cur = null; lvlBtn(); };
+// Εύκολο / Δύσκολο: ένα κουμπί μέσα στο παιχνίδι αντί για δύο κάρτες (#clock5 και #hard ανοίγουν κατευθείαν το δύσκολο)
+const LVL = { clock: ['clock5', 0], clock5: ['clock', 1], copy: ['hard', 0], hard: ['copy', 1] };  // [το άλλο, είναι δύσκολο;]
+function lvlBtn() {
+  const k = tmode || cur, l = LVL[k];
+  $('lvl').hidden = !l;
+  if (l) $('lvl').textContent = l[1] ? '🔴 Δύσκολο · πάτα για εύκολο' : '🟢 Εύκολο · πάτα για δύσκολο';
+}
+$('lvl').onclick = () => { const k = tmode || cur; tmode ? startTyping(LVL[k][0]) : start(LVL[k][0]); };
 
 // ---- Πληκτρολόγηση: ελληνική διάταξη ανά φυσικό πλήκτρο (e.code), ώστε να γράφει ελληνικά ακόμα κι αν τα Windows είναι στα αγγλικά
 // 4ο στοιχείο = 1: μόνο για τον κειμενογράφο (ψηφία, σύμβολα, Shift, Alt) — δεν μετρά στις ασκήσεις λέξεων
@@ -328,7 +335,7 @@ const flash = (c, cls) => { const k = keyEl(c); if (k) { k.classList.add(cls); s
 
 let tmode = null, tword = '', tpos = 0, tstars = 0, tmiss = 0, accent = false;
 function startTyping(mode) {
-  tmode = mode; tstars = 0;
+  tmode = mode; tstars = 0; lvlBtn();
   $('home').style.display = 'none'; $('typing').style.display = 'flex'; $('toMenu').hidden = false;
   const free = mode === 'free';
   $('kb').classList.toggle('look', mode === 'hard');  // δείχνει το επόμενο πλήκτρο, δεν δέχεται κλικ
