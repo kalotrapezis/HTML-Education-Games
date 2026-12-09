@@ -65,6 +65,7 @@
   #kb .k.hit { transform: translateY(4px); box-shadow: none; }
   #kb .k.bad { background: #e53935 !important; color: #fff; }
   #kb.look .k { pointer-events: none; opacity: .72; }  /* δύσκολο: φαίνεται και δείχνει, αλλά δεν πατιέται */
+  #kb.look .k.next, #kb.look .k.glow, #kb.look .k.hit, #kb.look .k.bad { opacity: 1; }  /* η βοήθεια (το πλήκτρο που θέλουμε) φαίνεται καθαρά */
   .f0 { background: #f48fb1; } .f1 { background: #ffcc80; } .f2 { background: #fff59d; } .f3 { background: #a5d6a7; }
   .f4 { background: #90caf9; } .f5 { background: #ce93d8; } .f6 { background: #80cbc4; } .f7 { background: #bcaaa4; } .f8 { background: #e0e0e0; }
   #tfile { display: flex; gap: 14px; justify-content: center; }
@@ -144,7 +145,7 @@
   <div id="tstars" style="font-size:34px;min-height:44px"></div>
   <div id="tpic"></div>
   <div id="tword"></div>
-  <div id="tbar"><select id="tsel"></select><button id="tnew">🔄 Άλλο κείμενο</button><button id="tnext" hidden>➡ Επόμενο επίπεδο</button></div>
+  <div id="tbar"><select id="tsel"></select><button id="tnew">🔄 Άλλο κείμενο</button><button id="tnext" hidden>➡ Επόμενο επίπεδο</button><button id="tosk" title="Αυτόματα: με κανονικό πληκτρολόγιο τα πλήκτρα της οθόνης μόνο δείχνουν (βοήθεια) και δεν πατιούνται· σε οθόνη αφής πατιούνται. Αλλάζει με κωδικό δασκάλου."></button></div>
   <div id="tele"><div id="tstrip"></div></div>
   <textarea id="ttext" spellcheck="false" placeholder="Γράψε εδώ…"></textarea>
   <div id="tfile"><button id="saveTxt">💾 Αποθήκευση (.txt)</button><button id="loadTxt">📂 Άνοιγμα (.txt)</button><input type="file" id="txtFile" accept=".txt,text/plain" hidden></div>
@@ -342,11 +343,35 @@ const keyEl = c => document.querySelector(`#kb .k[data-c="${c}"]`);
 const flash = (c, cls) => { const k = keyEl(c); if (k) { k.classList.add(cls); setTimeout(() => k.classList.remove(cls), 180); } };
 
 let tmode = null, tword = '', tpos = 0, tstars = 0, tmiss = 0, accent = false;
+// πληκτρολόγιο οθόνης στον κειμενογράφο: με κανονικό πληκτρολόγιο μόνο βοήθεια (φωτίζει, δεν πατιέται), όπως στα άλλα παιχνίδια
+// χωρίς πληκτρολόγιο = μόνο αφή, χωρίς ποντίκι/touchpad (tablet, πίνακας αφής)· οθόνη αφής με ποντίκι μετρά ως υπολογιστής
+const NOKB = (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0) && !matchMedia('(any-pointer: fine)').matches;
+const OSK = { auto: '🤖 Αυτόματα', click: '👆 Πατιέται', look: '💡 Μόνο βοήθεια' };
+let physKeys = false, osk = 'auto';
+try { osk = OSK[localStorage.getItem('abc-osk')] ? localStorage.getItem('abc-osk') : 'auto'; } catch (e) {}
+function oskLook() {  // look = δείχνει το επόμενο πλήκτρο, δεν δέχεται κλικ (και στο «δύσκολο»)
+  const look = osk === 'look' || (osk === 'auto' && (!NOKB || physKeys));  // αυτόματα: μόνο βοήθεια, εκτός αν δεν υπάρχει πληκτρολόγιο
+  $('kb').classList.toggle('look', tmode === 'hard' || (tmode === 'free' && look));
+  $('tosk').textContent = '⌨ Οθόνη: ' + (osk === 'auto' ? (look ? '💡 Μόνο βοήθεια' : '👆 Πατιέται (χωρίς πληκτρολόγιο)') + ' · αυτόματα' : OSK[osk]);
+}
+const TEACHER_CODE = '0286';  // ίδιος με τη λειτουργία δασκάλου της Πληροφορικής
+$('tosk').onclick = () => {  // την αλλαγή την κάνει μόνο ο δάσκαλος (μία φορά ο κωδικός σε κάθε άνοιγμα του φυλλομετρητή)
+  let ok = false; try { ok = sessionStorage.getItem('abc-teacher') === '1'; } catch (e) {}
+  if (!ok) {
+    const c = prompt('🔑 Κωδικός δασκάλου για να αλλάξει το πληκτρολόγιο της οθόνης:');
+    if (c === null) return $('ttext').focus();
+    if (c.trim() !== TEACHER_CODE) { alert('Λάθος κωδικός.'); return $('ttext').focus(); }
+    try { sessionStorage.setItem('abc-teacher', '1'); } catch (e) {}
+  }
+  const k = Object.keys(OSK); osk = k[(k.indexOf(osk) + 1) % k.length];
+  try { localStorage.setItem('abc-osk', osk); } catch (e) {}
+  oskLook(); $('ttext').focus();
+};
 function startTyping(mode) {
   tmode = mode; tstars = 0; lvlBtn();
   $('home').style.display = 'none'; $('typing').style.display = 'flex'; 
   const free = mode === 'free';
-  $('kb').classList.toggle('look', mode === 'hard');  // δείχνει το επόμενο πλήκτρο, δεν δέχεται κλικ
+  oskLook();
   $('kb').classList.toggle('full', free);
   $('ttext').style.display = $('tele').style.display = $('tip').style.display = free ? '' : 'none';
   $('tbar').style.display = free ? 'flex' : 'none';
@@ -398,6 +423,7 @@ function press(code, shift) {
   return true;
 }
 document.addEventListener('keydown', e => {
+  if (tmode === 'free' && !physKeys && keyEl(e.code)) { physKeys = true; oskLook(); }  // γράφει σε κανονικό πληκτρολόγιο
   if (tmode === 'free' && !CH[e.code] && keyEl(e.code)) flash(e.code, 'hit');  // σύμβολα, Shift, Alt: ο υπολογιστής γράφει, εμείς φωτίζουμε
   if (!tmode || e.ctrlKey || e.altKey || e.metaKey) return;
   // Ελληνικά στα Windows: ο υπολογιστής γράφει μόνος του (και τόνο με νεκρό πλήκτρο ΄).
@@ -443,7 +469,7 @@ $('txtFile').onchange = e => {
 };
 const mods = {};  // Shift / AltGr στην οθόνη: πατιούνται μία φορά και ισχύουν για το επόμενο πλήκτρο
 $('kb').onclick = e => {                     // πάτημα στα πλήκτρα της οθόνης (για τον πίνακα)
-  const k = e.target.closest('.k'); if (!k || !tmode) return;
+  const k = e.target.closest('.k'); if (!k || !tmode || $('kb').classList.contains('look')) return;
   const c = k.dataset.c, t = $('ttext');
   if (MODS.includes(c)) { if (c !== 'AltLeft') { mods[c] = !mods[c]; k.classList.toggle('on', mods[c]); } flash(c, 'hit'); return; }
   if (tmode === 'free' && c === 'Enter') { t.setRangeText('\n', t.selectionStart, t.selectionEnd, 'end'); flash(c, 'hit'); drawTele(); }

@@ -13499,8 +13499,8 @@ function readingQuestion(area, mine, extra, my) {
     /\p{L}|\p{Extended_Pictographic}/u.test(i.label) && // όχι σκέτο σημείο στίξης («.», «|», «΄»)
     !others.some(o => o !== i && o.text.includes(i.label)) && // να μην προδίδεται η απάντηση
     !i.text.includes(i.label);
-  // δύο ερωτήσεις (από διαφορετικές ενότητες της σελίδας) · οι απαντήσεις αλλάζουν θέση κάθε φορά
-  const subjects = shuffle(mine.filter(ok)).slice(0, 2);
+  // δύο ερωτήσεις (από διαφορετικές ενότητες της σελίδας), στην Α΄ και Β΄ μία · οι απαντήσεις αλλάζουν θέση κάθε φορά
+  const subjects = shuffle(mine.filter(ok)).slice(0, gradeIdx < 2 ? 1 : 2);
   if (!subjects.length) return complete('👍 Πάμε παρακάτω!');
   (function ask(n) {
     if (my !== runId) return;
@@ -13515,7 +13515,7 @@ function readingQuestion(area, mine, extra, my) {
     const opts = shuffle([subject.text, ...wrong]);
     area.innerHTML = '';
     const wrap = el('div', 'q-wrap');
-    wrap.appendChild(el('div', 'count', `📖 Ερώτηση ${n + 1} από ${subjects.length} πάνω σε αυτά που διάβασες`));
+    wrap.appendChild(el('div', 'count', subjects.length > 1 ? `📖 Ερώτηση ${n + 1} από ${subjects.length} πάνω σε αυτά που διάβασες` : '📖 Μια ερώτηση πάνω σε αυτά που διάβασες'));
     const qText = subject.type === 'theory' ? `Τι έλεγε η ενότητα «${subject.label}»;` : `Τι έλεγε η κάρτα ${subject.label};`, qEl = el('div', 'q', qText);
     wrap.appendChild(qEl);
     const list = el('div', 'choices');

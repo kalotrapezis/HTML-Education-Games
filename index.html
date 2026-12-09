@@ -69,6 +69,8 @@
   .card .header { display: flex; align-items: center; gap: 12px; }
   .card .header > div { min-width: 0; overflow-wrap: anywhere; }
   .card .emoji { font-size: 40px; }
+  .card .emoji img.site { width: 104px; height: 104px; display: block; box-sizing: border-box; padding: 9px; border-radius: 18px; background: #fff; object-fit: contain; box-shadow: 0 3px 8px rgba(0,0,0,.35); }  /* εξωτερικές σελίδες: το δικό τους εικονίδιο */
+  .card .emoji img.site.px { image-rendering: pixelated; padding: 20px; }
   .card .name { font-size: 21px; font-weight: bold; color: #ffb347; }
   .card .year {
     display: inline-block; font-size: 13px; padding: 3px 10px;
@@ -524,7 +526,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
 <div class="grid">
   <a class="card" href="wordwall.html">
     <div class="header">
-      <div class="emoji">🌐</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/wordwall.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Wordwall</div>
         <div class="year">Α΄–ΣΤ΄ τάξη</div>
@@ -535,7 +537,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://plhroforikh.gr/games/tpe-game/paixnidi.html" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🌲</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/dasos.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Ο Κώδικας του Δάσους</div>
         <div class="year">Α′–ΣΤ′</div>
@@ -546,7 +548,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://beebot.terrapinlogo.com/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🐝</div>
+      <div class="emoji"><img class="site px" src="thumbs/sites/beebot.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Bee-Bot</div>
         <div class="year">Γ′–Δ′</div>
@@ -557,7 +559,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://codejr.org/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🐥</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/codejr.svg" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">CodeJr</div>
         <div class="year">Α′–Β′</div>
@@ -568,7 +570,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🐱</div>
+      <div class="emoji"><img class="site px" src="thumbs/sites/scratch.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Scratch</div>
         <div class="year">Ε′–ΣΤ′</div>
@@ -579,7 +581,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://makecode.microbit.org/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🔌</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/microbit.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">micro:bit</div>
         <div class="year">Ε′–ΣΤ′</div>
@@ -590,7 +592,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://ptyxiouxos.gr/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🎓</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/ptyxiouxos.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Ποιος θέλει να γίνει Πτυχιούχος;</div>
         <div class="year">Α′–ΣΤ′</div>
@@ -601,7 +603,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://www.typerush.com/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🏎️</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/typerush.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">TypeRush</div>
         <div class="year">Πληκτρολόγηση · αγγλικά</div>
@@ -611,7 +613,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://www.turtlediary.com/game/typing-ninja.html" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🥷</div>
+      <div class="emoji"><img class="site px" src="thumbs/sites/typingninja.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Typing Ninja</div>
         <div class="year">Πληκτρολόγηση · αγγλικά</div>
@@ -621,7 +623,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://toonytool.com/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">💬</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/toonytool.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">ToonyTool</div>
         <div class="year">Γ′–ΣΤ′</div>
@@ -632,7 +634,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://www.canva.com/abc" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">🎨</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/canva.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Canva</div>
         <div class="year">Δ′–ΣΤ′</div>
@@ -644,7 +646,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://skribbl.io/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">✏️</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/skribbl.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Skribbl.io</div>
         <div class="year">Online · πολλοί παίκτες</div>
@@ -655,7 +657,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
   </a>
   <a class="card" href="https://makeitmeme.com/" target="_blank" rel="noopener noreferrer">
     <div class="header">
-      <div class="emoji">😂</div>
+      <div class="emoji"><img class="site" src="thumbs/sites/makeitmeme.png" alt="" title="Το εικονίδιο της σελίδας"></div>
       <div>
         <div class="name">Make it Meme</div>
         <div class="year">Online · πολλοί παίκτες</div>
@@ -1246,6 +1248,31 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
     <div class="desc">Διάλεξε θέματα, αντέγραψε τις λέξεις και βάλ' τες στο «Custom words» του skribbl.io (ιδιωτικό δωμάτιο) για να ζωγραφίζει η τάξη.</div>
   </a>
 </div>
+<h2 class="category">🎒 Για το μάθημα και διασκέδαση</h2>
+<div class="grid">
+  <a class="card" href="https://myoctocat.com/" target="_blank" rel="noopener noreferrer">
+    <div class="header">
+      <div class="emoji"><img class="site" src="thumbs/sites/myoctocat.png" alt="" title="Το εικονίδιο της σελίδας"></div>
+      <div>
+        <div class="name">My Octocat</div>
+        <div class="year">Α′–ΣΤ′</div>
+      </div>
+    </div>
+    <div class="desc">Φτιάξε το δικό σου Octocat — τη γάτα-χταπόδι, μασκότ του GitHub: διάλεξε πρόσωπο, μαλλιά, ρούχα και χρώματα, και κατέβασε την εικόνα. Ανοίγει σε νέα καρτέλα.</div>
+    <div class="fact">Το GitHub είναι η «αποθήκη» όπου προγραμματιστές απ’ όλο τον κόσμο κρατούν και μοιράζονται τον κώδικά τους — εκεί είναι και αυτή η σελίδα με τα παιχνίδια μας.</div>
+  </a>
+  <a class="card" href="https://santatracker.google.com/" target="_blank" rel="noopener noreferrer">
+    <div class="header">
+      <div class="emoji"><img class="site" src="thumbs/sites/santatracker.png" alt="" title="Το εικονίδιο της σελίδας"></div>
+      <div>
+        <div class="name">Santa Tracker</div>
+        <div class="year">Α′–ΣΤ′</div>
+      </div>
+    </div>
+    <div class="desc">Το χωριό του Άη Βασίλη από τη Google: παιχνίδια, γρίφοι, ζωγραφική και μικρά παιχνίδια κώδικα. Στις 24 Δεκεμβρίου ακολουθείς το ταξίδι του στον χάρτη. Ανοίγει σε νέα καρτέλα.</div>
+    <div class="fact">Καλό για τις τελευταίες μέρες πριν από τα Χριστούγεννα: διασκέδαση, αλλά και γεωγραφία (πόλεις και χώρες στον χάρτη) και σκέψη σαν προγραμματιστής.</div>
+  </a>
+</div>
 <script>
 // Αρχική: grid κατηγοριών· με το κλικ εμφανίζονται οι κάρτες της κατηγορίας.
 const cats = [...document.querySelectorAll('h2.category')].map(h => {
@@ -1280,7 +1307,7 @@ function show(sel, sec) {
   scrollTo(0, 0);
 }
 // κάθε κατηγορία έχει δικό της σύνδεσμο (#programs, #b …) ώστε να ανοίγει κατευθείαν από QR
-const SLUG = ['mathima', 'syndesmoi', 'diaskedasi', 'parousiaseis', 'programmata', 'ergaleia'];
+const SLUG = ['mathima', 'syndesmoi', 'diaskedasi', 'parousiaseis', 'programmata', 'ergaleia', 'mathima-diaskedasi'];
 const ALIAS = { prota: 'mathima' };  // «Τα Πρώτα μου Παιχνίδια» ενώθηκαν με το «Για το μάθημα» (8/12/2026)
 cats.forEach((c, i) => {
   c.slug = SLUG[i] || 'k' + (i + 1);
