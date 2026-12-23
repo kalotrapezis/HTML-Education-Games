@@ -8,6 +8,21 @@
   var keys = Object.keys(D.k).sort(function (a, b) { return b.length - a.length; });
   var RE = new RegExp(keys.map(function (k) { return k.replace(/[*#]/g, '\\$&'); }).join('|'), 'g');
   var url = {};
+  // Προεπιλογή τα emoji των Windows 11 (Microsoft Fluent, φάκελος emoji/) αντί για SVG, που σε παλιούς υπολογιστές έβγαιναν μουτζούρες.
+  // Διακόπτης στην αρχική, δίπλα στο ηχείο → localStorage['emoji-style'] = 'svg'. Όσα δεν είναι στο D.f, ή αν λείπει ο φάκελος: η δική μας εικόνα.
+  // Ο καμβάς (πιο κάτω) μένει πάντα με τις δικές μας: ζωγραφίζει αμέσως και διαβάζει πίσω τα χρώματα, δεν περιμένει αρχείο.
+  var win11 = true; try { win11 = localStorage.getItem('emoji-style') !== 'svg'; } catch (e) {}
+  function pic(s) {
+    return win11 && (D.f || []).indexOf(s) >= 0 ? 'emoji/' + Array.from(s.replace(/\uFE0F/g, '')).map(function (c) { return c.codePointAt(0).toString(16); }).join('-') + '.webp' : src(D.k[s]);
+  }
+  if (win11) {
+    var probe = new Image();
+    probe.onerror = function () {
+      win11 = false;
+      [].forEach.call(document.getElementsByTagName('emoji-svg'), function (e) { e.style.backgroundImage = 'url("' + pic(e.textContent) + '")'; });
+    };
+    probe.src = 'emoji/1f600.webp';
+  }
   function src(i) { return url[i] || (url[i] = 'data:image/svg+xml,' + encodeURIComponent(D.p[i])); }
 
   var css = document.createElement('style');
@@ -26,7 +41,7 @@
     while ((m = RE.exec(s))) {
       if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
       var e = document.createElement('emoji-svg');  // δικό του όνομα: κανένας κανόνας «.x span» της σελίδας δεν το πιάνει
-      e.style.backgroundImage = 'url("' + src(D.k[m[0]]) + '")';
+      e.style.backgroundImage = 'url("' + pic(m[0]) + '")';
       e.textContent = m[0];
       frag.appendChild(e);
       last = RE.lastIndex;

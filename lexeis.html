@@ -66,6 +66,9 @@
   .opts button:active { transform: translateY(4px); box-shadow: 0 2px 0 #c47f1c; }
   .opts button.no { background: #888; box-shadow: 0 6px 0 #555; opacity: .5; }
   .opts button.yes { background: #4caf50; color: #fff; box-shadow: 0 6px 0 #2e7d32; }
+  #oddOpts u { text-decoration-thickness: 5px; text-underline-offset: 6px; }
+  #oddOpts { display: grid; grid-template-columns: 1fr 1fr; } #oddOpts button.now { outline: 6px solid #fff; }
+  @media (max-width: 700px) { #oddOpts { width: 100%; gap: 14px 10px; } #oddOpts button { font-size: 26px; padding: 14px 4px; min-width: 0; } }
   .slots { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; min-height: 90px; }
   .slot { min-width: 70px; height: 84px; padding: 0 10px; border-radius: 14px; border: 3px dashed rgba(255,255,255,.5); display: flex; align-items: center; justify-content: center; font-size: 50px; font-weight: bold; cursor: pointer; }
   .slot.full { border: 3px solid #ffd23f; background: rgba(255,210,63,.2); }
@@ -127,6 +130,7 @@
     <button data-s="ana"><span class="em">🔀</span><span class="nm">Ανακατεμένα</span><span class="ds">Βάλε τα γράμματα (ή τις συλλαβές) στη σειρά</span></button>
     <button data-s="miss"><span class="em">🧩</span><span class="nm">Ποιο λείπει;</span><span class="ds">Άκου τη λέξη και βρες το γράμμα ή τη συλλαβή: γ_τα → ά</span></button>
     <button data-s="mole"><span class="em">🔨</span><span class="nm">Τυφλοπόντικας</span><span class="ds">Χτύπα όποιον κρατά το σωστό: γράμμα, συλλαβές ή πράξη</span></button>
+    <button data-s="odd"><span class="em">🔎</span><span class="nm">Η αταίριαστη λέξη</span><span class="ds">Τρεις ακούγονται ίδια: σχολείο, νοσοκομείο, συνεργείο… Ποια δεν ταιριάζει;</span></button>
   </div>
 </div>
 
@@ -189,6 +193,21 @@
   <button class="btn" id="mStart">▶ Ξεκίνα</button>
 </div>
 
+<!-- Η αταίριαστη λέξη -->
+<div id="odd" class="screen">
+  <div class="top">
+    <button class="chip on" data-o="sound">👂 Στον ήχο</button>
+    <button class="chip" data-o="mean">💭 Στο νόημα</button>
+  </div>
+  <div class="dlg" style="max-width:1000px">
+    <div class="q" id="oddQ"></div>
+    <button class="btn ghost hear" id="oddSay">🔊 Άκου</button>
+    <div class="opts" id="oddOpts"></div>
+    <div class="msg" id="oddMsg"></div>
+    <button class="btn" id="oddNext" hidden>Επόμενο ▶</button>
+  </div>
+</div>
+
 <script src="lexilogio.js"></script>
 <script src="voice.js"></script>
 <script src="voices/words/index.js"></script>
@@ -208,7 +227,7 @@ let stopMole = () => {};
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   $('toMenu').hidden = id === 'home';
-  stopMole();
+  stopMole(); Voice.stop();
 }
 document.querySelectorAll('#home [data-s]').forEach(b => b.onclick = () => { snd('unlock'); show(b.dataset.s); INIT[b.dataset.s](); });
 $('toMenu').onclick = () => show('home');
@@ -369,6 +388,81 @@ function missNext() {
   });
 }
 
+/* ---------- Η αταίριαστη λέξη ---------- */
+// κάθε φορά τρεις από τις ίδιες και μία αταίριαστη — φράσεις και λέξεις μπαίνουν στη φωνή «words» του make-voices.js
+const ODD_Q = { sound: 'Ποια λέξη δεν ακούγεται σαν τις άλλες;', mean: 'Ποια λέξη δεν ταιριάζει με τις άλλες;' };
+const ODD_END = 'Οι άλλες τελειώνουν ίδια!', ODD_START = 'Οι άλλες αρχίζουν ίδια!';
+// στον ήχο: [«-κατάληξη» ή «αρχή-», οι ίδιες, οι αταίριαστες]
+const ODD_SOUND = [
+  ['-είο', ['νοσοκομείο', 'σχολείο', 'συνεργείο', 'φαρμακείο', 'ταχυδρομείο'], ['καλύβα', 'σπίτι', 'σκηνή']],
+  ['-άκι', ['αρνάκι', 'γατάκι', 'σπιτάκι', 'παιδάκι'], ['σκύλος', 'μαμά', 'βιβλίο']],
+  ['-ούλα', ['βαρκούλα', 'γατούλα', 'μανούλα', 'πορτούλα'], ['παιδί', 'ψωμί', 'δέντρο']],
+  ['-όνι', ['λεμόνι', 'μπαλόνι', 'παντελόνι', 'τιμόνι', 'πεπόνι'], ['μήλο', 'σκούφος', 'ρόδα']],
+  ['-άρι', ['λιοντάρι', 'φεγγάρι', 'μαξιλάρι', 'μανιτάρι'], ['ήλιος', 'κουβέρτα', 'ελέφαντας']],
+  ['-έλα', ['καραμέλα', 'ομπρέλα', 'κοπέλα', 'φανέλα'], ['παγωτό', 'βροχή', 'μπουφάν']],
+  ['-ίτσα', ['πίτσα', 'κουκλίτσα', 'βαρκίτσα', 'φουστίτσα'], ['ρολόι', 'τυρί', 'δρόμος']],
+  ['-ούδι', ['τραγούδι', 'λουλούδι', 'αγγελούδι'], ['δέντρο', 'χορός', 'μουσική']],
+  ['-άτα', ['σαλάτα', 'πατάτα', 'σοκολάτα', 'ντομάτα'], ['τυρί', 'ψωμί', 'αυγό']],
+  ['κα-', ['καρότο', 'καπέλο', 'καράβι', 'κανάτα', 'καμήλα'], ['μήλο', 'σκούφος', 'ποτήρι']],
+  ['πα-', ['παπούτσι', 'παγωτό', 'παράθυρο', 'πατάτα'], ['κάλτσα', 'γάλα', 'φεγγάρι']],
+  ['μα-', ['μαξιλάρι', 'μαμά', 'μαθητής', 'μαχαίρι'], ['κρεβάτι', 'πιρούνι', 'δάσκαλος']],
+  ['κου-', ['κουτάλι', 'κουνέλι', 'κουτί', 'κουβάς'], ['λαγός', 'ποτήρι', 'σακούλα']],
+  ['σα-', ['σαλάτα', 'σαλιγκάρι', 'σακούλα', 'σαλόνι'], ['χελώνα', 'νερό', 'κουζίνα']],
+  ['πο-', ['ποτήρι', 'ποδήλατο', 'ποντίκι', 'πορτοκάλι'], ['γάτα', 'αυτοκίνητο', 'λεμόνι']],
+  ['τρα-', ['τραπέζι', 'τραγούδι', 'τρακτέρ', 'τραμπάλα'], ['καρέκλα', 'χορός', 'κούνια']],
+];
+// κάθε λέξη έχει τον ήχο της ομάδας της και καμία αταίριαστη δεν τον έχει
+for (const [p, same, odd] of ODD_SOUND) {
+  const t = p.replace('-', ''), has = w => p[0] === '-' ? w.endsWith(t) : w.startsWith(t);
+  console.assert(same.every(has) && !odd.some(w => has(w) || (p[0] === '-' && w.at(-1) === t.at(-1))), 'ODD_SOUND ' + p);
+}
+// στο νόημα: [οι ίδιες, οι αταίριαστες, γιατί]
+const ODD_MEAN = [
+  [['αγελάδα', 'πρόβατο', 'κατσίκα', 'άλογο', 'γουρούνι'], ['τίγρη', 'λιοντάρι', 'ελέφαντας'], 'Τα άλλα ζώα ζουν στη φάρμα.'],
+  [['μήλο', 'μπανάνα', 'αχλάδι', 'κεράσι', 'πορτοκάλι'], ['ψωμί', 'τυρί', 'αυγό'], 'Τα άλλα είναι φρούτα.'],
+  [['μπλούζα', 'φόρεμα', 'κάλτσα', 'παντελόνι', 'φούστα'], ['κουτάλι', 'καρέκλα', 'μολύβι'], 'Τα άλλα είναι ρούχα.'],
+  [['αυτοκίνητο', 'λεωφορείο', 'φορτηγό', 'ταξί'], ['πλοίο', 'αεροπλάνο', 'βάρκα'], 'Τα άλλα πηγαίνουν στον δρόμο.'],
+  [['αετός', 'παπαγάλος', 'περιστέρι', 'χελιδόνι'], ['σκύλος', 'φίδι', 'ψάρι'], 'Τα άλλα είναι πουλιά.'],
+  [['ψάρι', 'χταπόδι', 'δελφίνι', 'φάλαινα'], ['αρκούδα', 'σκύλος', 'κότα'], 'Τα άλλα ζουν στη θάλασσα.'],
+  [['μολύβι', 'τετράδιο', 'βιβλίο', 'γόμα', 'ξύστρα'], ['πιρούνι', 'μαξιλάρι', 'κατσαρόλα'], 'Τα άλλα είναι στη σχολική τσάντα.'],
+  [['κουτάλι', 'πιρούνι', 'πιάτο', 'ποτήρι', 'κατσαρόλα'], ['κρεβάτι', 'μπάλα', 'ομπρέλα'], 'Τα άλλα είναι στην κουζίνα.'],
+  [['μάτι', 'μύτη', 'στόμα', 'αυτί'], ['πόδι', 'χέρι', 'γόνατο'], 'Τα άλλα είναι στο κεφάλι.'],
+  [['κόκκινο', 'πράσινο', 'κίτρινο', 'μπλε'], ['μεγάλο', 'γρήγορο', 'ζεστό'], 'Τα άλλα είναι χρώματα.'],
+  [['Δευτέρα', 'Τρίτη', 'Πέμπτη', 'Παρασκευή'], ['Ιανουάριος', 'Μάιος', 'καλοκαίρι'], 'Οι άλλες είναι μέρες της εβδομάδας.'],
+  [['μαμά', 'μπαμπάς', 'γιαγιά', 'παππούς'], ['γιατρός', 'φούρναρης', 'αστυνομικός'], 'Οι άλλοι είναι η οικογένειά μας.'],
+  [['βροχή', 'χιόνι', 'χαλάζι', 'συννεφιά'], ['βουνό', 'σπίτι', 'δέντρο'], 'Τα άλλα είναι ο καιρός.'],
+  [['καρέκλα', 'τραπέζι', 'κρεβάτι', 'ντουλάπα', 'καναπές'], ['μήλο', 'παπούτσι', 'γάτα'], 'Τα άλλα είναι έπιπλα.'],
+  [['κιθάρα', 'τύμπανο', 'βιολί', 'πιάνο'], ['μπάλα', 'ρολόι', 'ομπρέλα'], 'Τα άλλα παίζουν μουσική.'],
+];
+let oddDeck = [], oddBy = 'sound';
+document.querySelectorAll('#odd [data-o]').forEach(b => b.onclick = () => {
+  oddBy = b.dataset.o; oddDeck = [];
+  document.querySelectorAll('#odd [data-o]').forEach(x => x.classList.toggle('on', x === b)); oddNext();
+});
+function oddNext() {
+  // καμία ομάδα δεν ξαναβγαίνει πριν βγουν όλες
+  if (!oddDeck.length) oddDeck = shuffle(oddBy === 'mean' ? ODD_MEAN.slice() : ODD_SOUND.map(([p, a, b]) => [a, b, p[0] === '-' ? ODD_END : ODD_START, p]));
+  const [same, odd, why, part] = oddDeck.pop(), right = pick(odd), q = ODD_Q[oddBy];
+  const three = shuffle(same.slice()).slice(0, 3), words = shuffle([...three, right]);
+  $('oddQ').textContent = q; $('oddMsg').textContent = ''; $('oddNext').hidden = true;
+  $('oddOpts').innerHTML = words.map(w => `<button>${w}</button>`).join('');
+  const btns = [...$('oddOpts').children], light = k => btns.forEach((b, i) => b.classList.toggle('now', i === k));
+  const read = () => Voice.say([q, ...words], i => light(i - 1));  // φωτίζεται η λέξη που ακούγεται
+  btns.forEach(b => b.onclick = () => {
+    if (!$('oddNext').hidden) return;
+    light(-1);
+    if (b.textContent !== right) { b.classList.add('no'); snd('wrong'); Voice.say(b.textContent); return; }
+    b.classList.add('yes'); snd('correct');
+    $('oddMsg').textContent = '🎉 ' + why + (part ? ' ' + part : '');
+    if (part) btns.forEach(x => { const t = part.replace('-', ''); if (x !== b) x.innerHTML = x.textContent.replace(part[0] === '-' ? new RegExp(t + '$') : new RegExp('^' + t), '<u>$&</u>'); });
+    Voice.say(part ? [why, ...three] : [right, why]);  // στον ήχο ξανακούγονται οι τρεις μαζί
+    $('oddNext').hidden = false; $('oddNext').focus();
+  });
+  $('oddSay').onclick = read;
+  read();
+}
+$('oddNext').onclick = oddNext;
+
 /* ---------- Τυφλοπόντικας ---------- */
 const UP = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ', LOW = 'αβγδεζηθικλμνξοπρστυφχψω';
 const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
@@ -487,7 +581,8 @@ $('mStart').onclick = () => {
   };
 };
 
-const INIT = { syl: dealCards, ana: anaNext, miss: missNext, mole: moleIdle };
+const INIT = { syl: dealCards, ana: anaNext, miss: missNext, mole: moleIdle, odd: oddNext };
+if ((window.START_HASH || location.hash) === '#odd') { show('odd'); oddNext(); }  // κάρτα της αρχικής
 /* ---------- πληκτρολόγιο ---------- */
 // επιλογές, γράμματα/συλλαβές στα Ανακατεμένα και ο αριθμός της κάρτας (όταν δεν είναι ανοιχτή καμία)
 KeyPick.watch('.opts button');

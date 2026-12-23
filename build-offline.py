@@ -168,6 +168,7 @@ def main():
         print(f'{dst}  {sum(f.stat().st_size for f in dst.glob("*.pdf")) / 1e6:.0f} MB  ({n} βιβλία)')
     print(f'{OUT}  {OUT.stat().st_size / 1e6:.1f} MB  ({len(pages) - len(stories)} games, {len(stories)} stories)')
     print(f'+ φάκελος voices/ ({sum(f.stat().st_size for f in (ROOT / "voices").rglob("*") if f.is_file()) / 1e6:.0f} MB): αντιγράφεται μαζί, δίπλα στο Διαδραστικά.html, για τη φωνή')
+    print('+ φάκελος emoji/ (5 MB): αντιγράφεται κι αυτός δίπλα, για τα emoji των Windows 11 (χωρίς αυτόν μένουν τα δικά μας)')
 
 
 if __name__ == '__main__':

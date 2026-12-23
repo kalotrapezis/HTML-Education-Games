@@ -57,6 +57,8 @@ function words() {
     ...pairs([read('abc.html').match(/const LETS_COUNT = '([^']+)'/)[1]]),
     ...pairs([...read('lexeis.html').match(/const TOUR = \[([\s\S]*?)\];/)[1].matchAll(/, '([^']+)'\]/g)].map(m => m[1])),  // lexeis «Όλες με τη σειρά»
     ...pairs([read('lexeis.html').match(/const TOUR_DONE = '([^']+)'/)[1]]),
+    // lexeis «Η αταίριαστη λέξη»: ερώτηση, λέξεις, γιατί
+    ...[...read('lexeis.html').match(/const ODD_Q = [\s\S]*?\n(?=let oddDeck)/)[0].replace(/\nfor \(const[\s\S]*?\n}/, '').matchAll(/'([^']+)'/g)].map(m => m[1]).filter(t => !/^-|-$/.test(t) && !ws.has(t)).map(t => [t, /[.;!]$/.test(t) ? t : t + '.']),
   ];
 }
 
@@ -101,18 +103,17 @@ function pliroforiki() {
 // ---- «bank»: ερωτήσεις και απαντήσεις της τράπεζας για τις τάξεις BANK
 // ---- «home»: η αρχική σελίδα (index.html) για τη φωνή με F/J: κατηγορίες, ενότητες, ονόματα καρτών
 function home() {
-  const h = read('index.html'), L = 'ΑΒΓΔΕΖΗΘΙΚΛΜ', out = ['Διάλεξε κατηγορία', 'Διάλεξε ενότητα', 'Πίσω στις κατηγορίες'];
+  const h = read('index.html'), L = 'ΑΒΓΔΕΖΗΘΙΚΛΜ', out = ['Διάλεξε κατηγορία', 'Διάλεξε ενότητα', 'Πίσω στις κατηγορίες', 'Πίσω στις ενότητες'];
   out.push(...[...h.match(/const WELCOME = \[(.*)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));  // καλωσόρισμα
   out.push(...[...read('seasons.js').match(/var SITE_THEMES = \[(.*)\];/)[1].matchAll(/, '([^']+)'\]/g)].map(m => m[1]));  // κύκλοι θεμάτων
   const label = t => plainText(t).replace(/^\S+\s+/, '');  // χωρίς το emoji μπροστά
-  h.split('<h2 class="category">').slice(1).forEach((part, i) => {
-    out.push(`${L[i]}. ${label(part.slice(0, part.indexOf('</h2>')))}`, `Πίσω στο ${L[i]}`);
-    [...part.matchAll(/<div class="subcat">([\s\S]*?)<\/div>/g)].forEach((m, k) => out.push(`${L[i]}${k + 1}. ${label(m[1])}`));
+  h.split('<h2 class="category">').slice(1).forEach(part => {
+    out.push(label(part.slice(0, part.indexOf('</h2>'))));
+    [...part.matchAll(/<div class="subcat">([\s\S]*?)<\/div>/g)].forEach((m, k) => out.push(`${L[k]}. ${label(m[1])}`));
     [...part.matchAll(/class="name">([\s\S]*?)<\/(?:div|span|h3)>/g)].forEach(m => out.push(plainText(m[1])));
   });
-  // «Α3.» → «Άλφα τρία.», «Πίσω στο Β» → «Πίσω στο βήτα»: αλλιώς το μοντέλο διαβάζει λατινικά ή σκέτο φθόγγο
-  const spell = t => t.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '').replace(/ & /g, ' και ').replace(/^([Α-Ω])(\d*)\./, (m, l, d) => { const n = NAMES[l.toLowerCase()]; return n[0].toUpperCase() + n.slice(1) + (d ? ' ' + greekNum(+d) : '') + '.'; })
-    .replace(/ στο ([Α-Ω])$/, (m, l) => ' στο ' + NAMES[l.toLowerCase()] + '.');
+  // «Α. Μαθηματικά» → «Άλφα. Μαθηματικά»: αλλιώς το μοντέλο διαβάζει λατινικά ή σκέτο φθόγγο
+  const spell = t => t.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '').replace(/ & /g, ' και ').replace(/^([Α-Ω])\./, (m, l) => { const n = NAMES[l.toLowerCase()]; return n[0].toUpperCase() + n.slice(1) + '.'; });
   return [...new Set(out)].filter(t => clean(t)).map(t => [t, spell(t)]);
 }
 

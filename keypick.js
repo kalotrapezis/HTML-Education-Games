@@ -10,17 +10,17 @@
   function norm(s) {  // χωρίς τόνους, κεφαλαία, μόνο γράμματα/ψηφία (το 3:30 γράφεται 330)
     return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^0-9A-ZΑ-Ω]/g, '');
   }
-  function usable(el) {
+  function usable(el, tried) {  // tried: μετράει και τα κουμπιά που πατήθηκαν λάθος (.no)
     if (el.offsetParent === null || el.disabled) return false;
-    if (el.classList.contains('no') || el.classList.contains('used')) return false;
+    if ((!tried && el.classList.contains('no')) || el.classList.contains('used')) return false;
     return getComputedStyle(el).visibility !== 'hidden';
   }
   var watchers = [], buf = '', timer = 0, pending = null;
-  function collect() {
+  function collect(tried) {
     var items = [];
     watchers.forEach(function (w) {
       document.querySelectorAll(w.sel).forEach(function (el) {
-        if (usable(el)) items.push({ el: el, lab: norm(w.label ? w.label(el) : el.textContent) });
+        if (usable(el, tried)) items.push({ el: el, lab: norm(w.label ? w.label(el) : el.textContent) });
       });
     });
     return items.filter(function (it) { return it.lab; });
@@ -45,8 +45,8 @@
     }
     if (!starts.length) {
       if (/^[1-9]$/.test(ch) && !items.some(function (it) { return /^[0-9]/.test(it.lab); })) {  // κατά σειρά
-        var it = items[+ch - 1];
-        if (it) { e.preventDefault(); fire(it.el); }
+        var it = collect(true)[+ch - 1];  // η θέση που φαίνεται, και μετά από λάθος
+        if (it && usable(it.el)) { e.preventDefault(); fire(it.el); }
         return;
       }
       next = ch; starts = startsWith(next);

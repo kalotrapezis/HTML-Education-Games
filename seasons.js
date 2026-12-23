@@ -32,7 +32,70 @@ var SITE_THEMES = [['auto', 'Αυτόματα'], ['plain', 'Απλό'], ['christ
   // άνοιξη: η λιβαδιά του Πάσχα (με τα λουλούδια) με αμυγδαλιές και χωρίς τα αυγά (ομάδες <g clip-path="url(#eN)">)
   SEASON_BG.spring = SEASON_BG.easter.replace(/<g clip-path="url\(#e\d\)">[\s\S]*?<\/g>/g, '').replace('<g id="fl">', SEASON_ALMOND + '<g id="fl">');  // + ανθισμένες αμυγδαλιές
   console.assert(!/clip-path="url\(#e/.test(SEASON_BG.spring), 'spring without eggs');
-  for (k in SEASON_BG) IMG[k] = 'url("data:image/svg+xml,' + encodeURIComponent(SEASON_BG[k]) + '")';
+  // Μέρα και νύχτα (διακόπτης ☀️/🌙 της αρχικής → html.dark, icons.js): η ίδια ζωγραφιά με άλλον ουρανό. Τη μέρα παίζουν παιδιά, τη νύχτα έχει φεγγάρι και αστέρια.
+  var SKY = /(<linearGradient id="g"[^>]*>)[\s\S]*?(<\/linearGradient>)/, SKYRECT = '<rect width="1920" height="1080" fill="url(#g)"/>', SUN = /<circle cx="1[46]\d0" cy="2[15]0" r="1[12]0"[^>]*>/, light = !!window.EMOJI_MENU;
+  try { light = light && localStorage.getItem('emoji-style') !== 'svg'; } catch (e) {}
+  function isNight() { return root.classList.contains('dark') && cur !== 'hc'; }
+  function stops(a, b, c) { return '$1<stop offset="0" stop-color="' + a + '"/><stop offset=".6" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/>$2'; }
+  function scene(name, night) {
+    var v = SEASON_BG[name];
+    if (light) v = v.replace(/ filter="url\(#glow\)"/g, '');  // παλιοί υπολογιστές: χωρίς θόλωμα
+    if (name === 'christmas') return night ? v : v.replace(SKY, stops('#6fb7ee', '#b9def7', '#eaf6ff')).replace(SKYRECT, SKYRECT + '<circle cx="1390" cy="200" r="85" fill="#fff3b8"/>');
+    if (!night) return v;
+    for (var st = '', i = 0; i < 70; i++) st += '<circle cx="' + i * 797 % 1920 + '" cy="' + i * 353 % 520 + '" r="' + (1.5 + i % 4) + '" fill="#fff"/>';
+    return v.replace(SKY, stops('#0a1433', '#1d3366', '#3a5a8f')).replace(SUN, '').replace(SKYRECT, SKYRECT + st).replace(/<\/svg>$/,
+      '<rect width="1920" height="1080" fill="#060d2b" opacity=".55"/><circle cx="1460" cy="190" r="80" fill="#fdf6d8"/><circle cx="1435" cy="170" r="14" fill="#e6dcb4"/><circle cx="1485" cy="215" r="20" fill="#e6dcb4"/><circle cx="1490" cy="160" r="9" fill="#e6dcb4"/></svg>');
+  }
+  function img(name) {
+    if (!SEASON_BG[name]) return '';
+    var id = name + (isNight() ? '-night' : '-day');
+    return IMG[id] || (IMG[id] = 'url("data:image/svg+xml,' + encodeURIComponent(scene(name, isNight())) + '")');
+  }
+  for (k in SEASON_BG) console.assert(scene(k, true) !== scene(k, false) && /#0a1433/.test(scene(k, true)) && !/#0a1433/.test(scene(k, false)), 'day/night ' + k);
+
+  // ---- παιδιά που παίζουν (τη μέρα): απλά σχήματα χωρίς φίλτρα. Τα πόδια πατούν στο (x, y)· p = [αριστερό χέρι, δεξί χέρι, αριστερό πόδι, δεξί πόδι]
+  var UP = [[-34, -112], [34, -112], [-14, 0], [14, 0]], RUN = [[-34, -58], [32, -84], [-28, -6], [24, 0]], HOLD = [[-26, -58], [38, -92], [-10, 0], [12, 0]], SIT = [[-30, -56], [30, -56], [34, -22], [40, -12]];
+  function kid(x, y, p, skin, hair, shirt, pants, o) {
+    o = o || {};
+    var limb = function (a, b, c, w) { return '<path d="M' + a + ' L' + b + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>'; };
+    var dot = function (a, b, r, c) { return '<circle cx="' + a + '" cy="' + b + '" r="' + r + '" fill="' + c + '"/>'; };
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (o.flip ? -1.6 : 1.6) + ' 1.6)"><g class="' + (o.hop ? 'hop' : 'sway') + '" style="animation-delay:-' + (x % 13) / 10 + 's">' +
+      limb([-6, -46], p[2], pants, 11) + limb([6, -46], p[3], pants, 11) + dot(p[2][0] + 3, p[2][1], 7, '#5b3a29') + dot(p[3][0] + 3, p[3][1], 7, '#5b3a29') +
+      limb([-10, -76], p[0], shirt, 9) + limb([10, -76], p[1], shirt, 9) + dot(p[0][0], p[0][1], 5.5, skin) + dot(p[1][0], p[1][1], 5.5, skin) +
+      '<rect x="-15" y="-85" width="30" height="45" rx="11" fill="' + shirt + '"/>' + (o.girl ? dot(-20, -98, 8, hair) + dot(20, -98, 8, hair) : '') + dot(0, -105, 20, skin) +
+      '<path d="M-20.5 -104 A20.5 20.5 0 0 1 20.5 -104 Q8 -116 -6 -113 Q-15 -111 -20.5 -104z" fill="' + hair + '"/>' + dot(-7, -102, 2.4, '#2b2b2b') + dot(7, -102, 2.4, '#2b2b2b') +
+      '<path d="M-6 -95 Q0 -88 6 -95" stroke="#a23b3b" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      (o.hat ? '<path d="M-21 -108 Q-19 -132 0 -132 Q19 -132 21 -108z" fill="' + o.hat + '"/><rect x="-23" y="-113" width="46" height="9" rx="4.5" fill="#fff"/>' + dot(0, -134, 6, '#fff') + '<rect x="-14" y="-88" width="28" height="9" rx="4.5" fill="' + o.hat + '"/>' : '') + '</g></g>';
+  }
+  var S1 = '#ffd9b3', S2 = '#c68642', S3 = '#f1c27d', KIDS = {
+    christmas: function () {
+      return '<g fill="#fff" stroke="#c9d9ea" stroke-width="3"><circle cx="330" cy="345" r="62"/><circle cx="330" cy="255" r="46"/><circle cx="330" cy="183" r="34"/></g><rect x="303" y="118" width="54" height="36" fill="#333"/><rect x="288" y="150" width="84" height="9" rx="4" fill="#333"/>' +
+        '<circle cx="319" cy="178" r="4.5"/><circle cx="341" cy="178" r="4.5"/><path d="M330 186 L366 194 L330 197z" fill="#f77f00"/><path d="M288 250 L225 215 M372 250 L435 215" stroke="#6b4226" stroke-width="7" stroke-linecap="round"/><circle cx="330" cy="245" r="5"/><circle cx="330" cy="268" r="5"/>' +
+        kid(170, 400, HOLD, S1, '#6b3e1f', '#e63946', '#2b4c7e', { hat: '#2a9d8f', hop: 1 }) + kid(510, 405, UP, S2, '#2b1a10', '#ffb703', '#5a3d8a', { hat: '#d62828', girl: 1 }) +
+        '<circle class="ball" cx="1580" cy="235" r="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>' + kid(1440, 400, HOLD, S3, '#1f1f1f', '#4361ee', '#333', { hat: '#ff70a6' }) + kid(1750, 405, UP, S1, '#c68a2e', '#2a9d8f', '#7b2d26', { hat: '#4361ee', girl: 1, hop: 1 });
+    },
+    spring: function () {
+      return '<path d="M262 253 Q330 160 420 80" stroke="#fff" stroke-width="2.5" fill="none"/><g class="sway"><path d="M420 10 L465 65 L420 130 L375 65z" fill="#ff4d6d"/><path d="M420 10 L465 65 L420 65z M420 65 L420 130 L375 65z" fill="#ffd60a"/><path d="M420 130 q-14 22 4 40 t0 40" stroke="#ff4d6d" stroke-width="4" fill="none"/></g>' +
+        kid(200, 400, HOLD, S1, '#6b3e1f', '#3a86ff', '#264653') + kid(480, 405, RUN, S2, '#2b1a10', '#ffbe0b', '#d1495b', { girl: 1, hop: 1 }) +
+        '<g class="ball"><circle cx="1590" cy="250" r="30" fill="#fff"/><path d="M1560 250 a30 30 0 0 1 60 0z" fill="#ef233c"/><circle cx="1590" cy="250" r="7" fill="#ffd60a"/></g>' + kid(1430, 400, UP, S3, '#1f1f1f', '#8ac926', '#3d405b') + kid(1750, 405, UP, S1, '#c68a2e', '#ff70a6', '#6a4c93', { girl: 1, hop: 1 });
+    },
+    easter: function () {
+      var egg = function (x, y, a, b) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="17" ry="23" fill="' + a + '"/><path d="M' + (x - 16) + ' ' + y + ' q8 -8 16 0 t16 0" stroke="' + b + '" stroke-width="5" fill="none"/>'; };
+      var basket = function (x, y) { return egg(x - 14, y - 34, '#ff8fab', '#fff') + egg(x + 14, y - 36, '#7fd1e8', '#ffd166') + '<path d="M' + (x - 38) + ' ' + (y - 34) + ' h76 l-10 36 h-56z" fill="#b5793a"/><path d="M' + (x - 36) + ' ' + (y - 34) + ' q36 -84 72 0" stroke="#8a5a2b" stroke-width="6" fill="none"/>'; };
+      return kid(180, 400, UP, S1, '#6b3e1f', '#ff70a6', '#3a86ff', { girl: 1, hop: 1 }) + basket(320, 398) + kid(470, 405, HOLD, S2, '#2b1a10', '#8ac926', '#5f0f40') + egg(538, 245, '#ffd166', '#ff4d6d') +
+        kid(1430, 400, RUN, S3, '#1f1f1f', '#ffbe0b', '#264653') + basket(1590, 402) + kid(1750, 405, UP, S1, '#c68a2e', '#4cc9f0', '#6a4c93', { girl: 1, hop: 1 });
+    },
+    summer: function () {
+      return kid(170, 400, HOLD, S1, '#6b3e1f', '#ef476f', '#118ab2', { hop: 1 }) + '<path d="M270 404 V330 h22 v18 h20 v-46 h22 v18 h22 v-18 h22 v46 h20 v-18 h22 v74z" fill="#e2b45c"/><path d="M345 302 v-52" stroke="#6b4226" stroke-width="4"/><path d="M345 250 l36 12 l-36 14z" fill="#ef476f"/><path d="M332 404 v-26 a14 14 0 0 1 28 0 v26z" fill="#a97a2f"/>' + kid(530, 405, UP, S2, '#2b1a10', '#ffd166', '#06d6a0', { girl: 1 }) +
+        '<g class="ball"><circle cx="1590" cy="240" r="36" fill="#fff"/><path d="M1590 204 a36 36 0 0 1 31 18 L1590 240z M1621 258 a36 36 0 0 1 -31 18 L1590 240z" fill="#ef476f"/><path d="M1559 222 a36 36 0 0 0 0 36 L1590 240z" fill="#118ab2"/></g>' + kid(1430, 400, UP, S3, '#1f1f1f', '#06d6a0', '#073b4c', { hop: 1 }) + kid(1750, 405, UP, S1, '#c68a2e', '#ff70a6', '#ffd166', { girl: 1 });
+    },
+    autumn: function () {
+      for (var o = '', i = 0, C = ['#e85d04', '#faa307', '#dc2f02', '#ffba08', '#9c6644']; i < 46; i++) o += '<ellipse cx="' + (225 + i * 53 % 230) + '" cy="' + (400 - i * 31 % (18 + 62 * (1 - Math.abs(i * 53 % 230 - 115) / 115))) + '" rx="17" ry="10" transform="rotate(' + i * 47 % 180 + ' ' + (225 + i * 53 % 230) + ' 385)" fill="' + C[i % 5] + '"/>';
+      return kid(340, 345, UP, S1, '#6b3e1f', '#2a9d8f', '#264653', { hop: 1 }) + o + kid(120, 400, UP, S2, '#2b1a10', '#ffd166', '#6a4c93', { girl: 1 }) +
+        '<path d="M1492 253 Q1560 160 1640 80" stroke="#fff" stroke-width="2.5" fill="none"/><g class="sway"><path d="M1640 10 L1685 65 L1640 130 L1595 65z" fill="#4361ee"/><path d="M1640 10 L1685 65 L1640 65z M1640 65 L1640 130 L1595 65z" fill="#ffd60a"/><path d="M1640 130 q-14 22 4 40 t0 40" stroke="#4361ee" stroke-width="4" fill="none"/></g>' +
+        kid(1430, 400, HOLD, S3, '#1f1f1f', '#e63946', '#3d405b') + kid(1760, 405, RUN, S1, '#c68a2e', '#4cc9f0', '#7b2d26', { girl: 1, hop: 1, flip: 1 });
+    },
+  };
   var q = /[?&]season=(\w+)/.exec(location.search), saved = null;
   try { saved = localStorage.getItem('theme') || (localStorage.getItem('hc') === '1' ? 'hc' : null); } catch (e) {}
   var cur = q ? (q[1] === 'none' ? 'plain' : q[1]) : saved || 'auto';
@@ -62,24 +125,32 @@ var SITE_THEMES = [['auto', 'Αυτόματα'], ['plain', 'Απλό'], ['christ
     '#season .bee{position:absolute;left:-4vw;z-index:1;animation:buzz linear infinite}' +
     '#season .bee .bw{animation:buzzw .08s linear infinite alternate}' +
     '@keyframes buzz{0%{transform:translate(0,0)}15%{transform:translate(15vw,-4vh)}30%{transform:translate(30vw,3vh)}45%{transform:translate(45vw,-5vh)}60%{transform:translate(60vw,2vh)}80%{transform:translate(85vw,-3vh)}100%{transform:translate(108vw,1vh)}}' +
-    '@keyframes buzzw{from{opacity:.9}to{opacity:.3}}';
+    '@keyframes buzzw{from{opacity:.9}to{opacity:.3}}' +
+    '#season .kids{position:absolute;left:0;bottom:0;width:100%;z-index:2;overflow:visible}' +
+    '#season .hop{animation:hop .55s ease-out infinite alternate}#season .sway{animation:sway 1.3s ease-in-out infinite alternate}#season .ball{animation:ball 1.1s ease-in-out infinite alternate}' +
+    '@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-22px)}}@keyframes sway{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}' +
+    '@keyframes ball{from{transform:translate(-70px,20px)}50%{transform:translate(0,-60px)}to{transform:translate(70px,20px)}}' +
+    '#season .fire{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#ffe66d;box-shadow:0 0 10px 3px rgba(255,230,109,.7);animation:glowfly ease-in-out infinite alternate}' +
+    '@keyframes glowfly{0%{transform:translate(0,0);opacity:.1}50%{transform:translate(5vw,-6vh);opacity:1}100%{transform:translate(9vw,2vh);opacity:.2}}' +
+    'html.season.home:not(.dark) #season::after{background:rgba(6,14,38,.14)}';  // μέρα στην αρχική: φωτεινό (τα παιχνίδια έχουν γράμματα σκέτα πάνω στο φόντο)
   document.head.appendChild(css);
 
   function layer(name) {
     var old = document.getElementById('season');
-    if (old && old.getAttribute('data-name') === name) return;  // ίδιο φόντο: δεν το ξαναχτίζει
+    var night = isNight(), id = name + (night ? '-night' : '-day');
+    if (old && old.getAttribute('data-name') === id) return;  // ίδιο φόντο: δεν το ξαναχτίζει
     if (old) old.remove();
     root.classList.toggle('season', !!SEASON_BG[name]);
     if (!SEASON_BG[name]) return;
-    var box = document.createElement('div'); box.id = 'season'; box.setAttribute('data-name', name);
-    box.style.backgroundImage = IMG[name];
+    var box = document.createElement('div'); box.id = 'season'; box.setAttribute('data-name', id);
+    box.style.backgroundImage = img(name);
     var html = '';
     if (name === 'christmas') for (k = 0; k < 40; k++) {
       var s = rnd(3, 9);
       html += '<i class="flake" style="left:' + rnd(0, 100) + 'vw;width:' + s + 'px;height:' + s + 'px;opacity:' + rnd(.5, .95) +
         ';animation-duration:' + rnd(9, 20) + 's;animation-delay:-' + rnd(0, 20) + 's"></i>';
     }
-    if (name === 'easter') {  // αυγά που πέφτουν
+    if (name === 'easter' && !night) {  // αυγά που πέφτουν
       var C = ['#ff8fab', '#ffd166', '#7fd1e8', '#9be38a', '#c3a6ff', '#ffa45b'];
       for (k = 0; k < 12; k++) {
         var c1 = C[k % 6], c2 = C[(k + 2) % 6], w = rnd(26, 44);
@@ -88,7 +159,7 @@ var SITE_THEMES = [['auto', 'Αυτόματα'], ['plain', 'Απλό'], ['christ
           '<path d="M4 22 Q12 16 20 22 T36 22" stroke="' + c2 + '" stroke-width="5" fill="none"/><path d="M4 34 L10 29 L16 34 L22 29 L28 34 L34 29" stroke="#fff" stroke-width="3" fill="none"/></svg></i>';
       }
     }
-    if (name === 'spring') {  // μέλισσες που πηγαινοέρχονται ζουζουνίζοντας
+    if (name === 'spring' && !night) {  // μέλισσες που πηγαινοέρχονται ζουζουνίζοντας
       for (k = 0; k < 5; k++) {
         var bs = rnd(22, 30);
         html += '<i class="bee" style="top:' + rnd(30, 75) + 'vh;animation-duration:' + rnd(14, 24) + 's;animation-delay:-' + rnd(0, 24) + 's">' +
@@ -96,7 +167,7 @@ var SITE_THEMES = [['auto', 'Αυτόματα'], ['plain', 'Απλό'], ['christ
           '<ellipse cx="15" cy="15" rx="11" ry="7.5" fill="#ffc300"/><path d="M11 8.5v13M16 8v14M21 9.5v11" stroke="#1b1b1b" stroke-width="2.6"/><circle cx="26" cy="14" r="3.5" fill="#1b1b1b"/></svg></i>';
       }
     }
-    if (name === 'spring') {  // πεταλούδες που πετούν ανεβοκατεβαίνοντας
+    if (name === 'spring' && !night) {  // πεταλούδες που πετούν ανεβοκατεβαίνοντας
       var BF = [['#ff70a6', '#ffd60a'], ['#70d6ff', '#ff9770'], ['#c77dff', '#ffffff'], ['#ffd60a', '#ff4d6d'], ['#9ef01a', '#ffffff'], ['#ff9f1c', '#7b2cbf']];
       for (k = 0; k < 7; k++) {
         var bw = rnd(30, 48), bc = BF[k % 6];
@@ -121,14 +192,17 @@ var SITE_THEMES = [['auto', 'Αυτόματα'], ['plain', 'Απλό'], ['christ
         return '<svg class="wave" style="height:' + h + 'vh;animation-duration:' + dur + 's;opacity:' + op + '" viewBox="0 0 2400 100" preserveAspectRatio="none">' +
           '<path fill="' + fill + '" d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40 T1500 40 T1800 40 T2100 40 T2400 40 V100 H0z"/></svg>';
       };
-      html += wave('#3aa7d8', 24, 26, .75) + wave('#1f7fb8', 16, 17, .85) + wave('#f4e3b5', 6, 40, 1);
-      for (k = 0; k < 5; k++) {
+      html += wave(night ? '#14466b' : '#3aa7d8', 24, 26, .75) + wave(night ? '#0d3556' : '#1f7fb8', 16, 17, .85) + wave(night ? '#6d6650' : '#f4e3b5', 6, 40, 1);
+      for (k = 0; k < (night ? 0 : 5); k++) {
         var b = rnd(26, 46);
         html += '<i class="bird" style="top:' + rnd(6, 34) + 'vh;animation-duration:' + rnd(22, 38) + 's;animation-delay:-' + rnd(0, 38) + 's">' +
           '<svg width="' + b + '" height="' + b / 2 + '" viewBox="0 0 40 20"><path d="M1 12 Q10 1 20 12 Q30 1 39 12" stroke="#22303f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i>';
       }
     }
-    if (!still) box.innerHTML = html;
+    if (night && name !== 'christmas' && name !== 'summer') for (k = 0; k < 14; k++)  // πυγολαμπίδες
+      html += '<i class="fire" style="left:' + rnd(0, 92) + 'vw;top:' + rnd(45, 92) + 'vh;animation-duration:' + rnd(4, 9) + 's;animation-delay:-' + rnd(0, 9) + 's"></i>';
+    var kids = night || !root.classList.contains('home') ? '' : '<svg class="kids" viewBox="0 0 1920 420">' + KIDS[name]() + '</svg>';
+    box.innerHTML = still ? kids.replace(/ class="(hop|sway|ball)"/g, '') : html + kids;
     document.body.insertBefore(box, document.body.firstChild);
   }
   // Παιχνίδια: το θέμα φαίνεται μόνο στην οθόνη ρυθμίσεων (window.THEME_SCREEN = '#setup'), όχι την ώρα που παίζουμε
@@ -138,9 +212,10 @@ var SITE_THEMES = [['auto', 'Αυτόματα'], ['plain', 'Απλό'], ['christ
     var on = shown = active();
     root.classList.toggle('hc', on && cur === 'hc');
     layer(!on ? '' : cur === 'auto' ? season(new Date()) : cur);  // 'plain' και 'hc' δεν έχουν φόντο
-    [].forEach.call(document.querySelectorAll('#themes button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme') === cur); });
+    [].forEach.call(document.querySelectorAll('#themes button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme') === cur);
+      var t = b.getAttribute('data-theme'); if (t !== 'hc') b.firstChild.style.backgroundImage = img(t === 'auto' ? season(new Date()) : t) || PLAIN; });
   }
-  window.Theme = { set: function (t) { cur = t; try { localStorage.setItem('theme', t); localStorage.removeItem('hc'); } catch (e) {} apply(); } };
+  window.Theme = { refresh: apply, set: function (t) { cur = t; try { localStorage.setItem('theme', t); localStorage.removeItem('hc'); } catch (e) {} apply(); } };
 
   // οι κύκλοι υπάρχουν μόνο στην αρχική (index.html καλεί Theme.circles())· οι άλλες σελίδες απλώς ακολουθούν το θέμα.
   // Φαίνονται στο άνοιγμα· μόλις φύγει το ποντίκι από εκεί (ή μετά από επιλογή) σβήνουν σιγά σιγά και ξαναβγαίνουν
@@ -151,6 +226,7 @@ var SITE_THEMES = [['auto', 'Αυτόματα'], ['plain', 'Απλό'], ['christ
       'html.season .card,html.season .intro{background:rgba(10,20,48,.82)}' +
       'html.season h1,html.season .subtitle,html.season .category,html.season #themes{text-shadow:0 2px 6px #000,0 0 2px #000}' +
       '#themes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;margin:48px 0 8px;max-width:1100px}' +
+      'html.season #themes{background:rgba(10,20,48,.72);border-radius:20px}' +
       '#themes button{font:inherit;font-size:14px;color:#fff;background:none;border:0;cursor:pointer;width:88px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px}' +
       '#themes .dot{width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:center/cover no-repeat;box-shadow:0 3px 8px rgba(0,0,0,.45)}' +
       '#themes button:hover .dot{transform:scale(1.08)}' +
@@ -164,9 +240,9 @@ var SITE_THEMES = [['auto', 'Αυτόματα'], ['plain', 'Απλό'], ['christ
     var bar = document.createElement('div'); bar.id = 'themes'; bar.setAttribute('aria-label', 'Θέμα σελίδας');
     bar.addEventListener('mouseleave', function () { bar.classList.add('away'); });
     addEventListener('keyup', function () { var c = window.Keys && Keys.current && Keys.current(); bar.classList.toggle('kb', !!(c && bar.contains(c))); });
-    var today = season(new Date());
+    root.classList.add('home');
     SITE_THEMES.forEach(function (t) {
-      var b = document.createElement('button'), bg = t[0] === 'hc' ? 'linear-gradient(90deg,#000 50%,#ff0 50%)' : IMG[t[0] === 'auto' ? today : t[0]] || PLAIN;
+      var b = document.createElement('button'), bg = t[0] === 'hc' ? 'linear-gradient(90deg,#000 50%,#ff0 50%)' : PLAIN;
       b.setAttribute('data-theme', t[0]); b.setAttribute('data-say', t[1]); b.title = t[1];
       b.innerHTML = '<span class="dot" style="background-image:' + bg.replace(/"/g, '&quot;') + '"></span><span>' + t[1] + '</span>';
       b.onclick = function () { Theme.set(t[0]); bar.classList.add('away'); };

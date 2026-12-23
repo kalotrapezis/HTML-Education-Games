@@ -4,6 +4,15 @@
    Κλειδιά: href της κάρτας (ή href@emoji-κατηγορίας όταν η ίδια κάρτα είναι σε δύο κατηγορίες),
    cat:emoji για κατηγορία, sub:emoji για ενότητα, και σκέτο emoji για όσα είναι μέσα σε κείμενο. */
 (function () {
+  // Οι δύο διακόπτες πάνω στην αρχική (index.html), emoji των Windows 11 αντί για τα σχέδια εδώ (στα παιχνίδια το κάνει το emoji.js), και σκοτεινό θέμα (παντού)
+  var win11 = !!window.EMOJI_MENU, isDark = false;
+  try { win11 = win11 && localStorage.getItem('emoji-style') !== 'svg'; isDark = localStorage.getItem('dark') === '1'; } catch (e) {}
+  document.documentElement.classList.toggle('dark', isDark);
+  var dk = document.createElement('style');  // η υψηλή αντίθεση (hc) έχει το πάνω χέρι
+  dk.textContent = 'D body{background:#0b0e14!important}'
+    + 'D #ttext,D #tele{background:#1b2130;color:#e8ecf5}';
+  dk.textContent = dk.textContent.replace(/D /g, 'html.dark:not(.hc) ');
+  document.head.appendChild(dk);
   var NO = function (s) { return s.replace(/\uFE0F/g, ''); };
   // χρώμα φόντου ανά κατηγορία / ενότητα (το emoji της επικεφαλίδας)
   var BG = { '📚': '#f97316', '🔢': '#3b82f6', '🔤': '#e5484d', '✋': '#16a34a', '🎲': '#8b5cf6', '💻': '#0d9488',
@@ -60,6 +69,7 @@
     'abc.html#first': '<rect x="3" y="8" width="38" height="48" rx="9" fill="#ef4444"/><text x="22" y="45" font-size="36" fill="#fff">Α</text><path d="M61 32H47m7-8-8 8 8 8" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
     'abc.html#word': '<circle cx="28" cy="30" r="24" fill="#ef4444"/><path d="M28 8c1-6 7-9 12-8-2 7-7 9-12 8z" fill="#22c55e"/><path d="M28 9v-6" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="47" r="13" fill="#2563eb" stroke="#fff" stroke-width="2.5"/><text x="48" y="54" font-size="20" fill="#fff">?</text>',
     'abc.html#pair': '<rect x="3" y="8" width="30" height="38" rx="8" fill="#3b82f6"/><text x="18" y="37" font-size="28" fill="#fff">Α</text><rect x="31" y="18" width="30" height="38" rx="8" fill="#f97316"/><text x="46" y="46" font-size="28" fill="#fff">α</text>',
+    'lexeis.html#odd': '<circle cx="17" cy="17" r="14" fill="#3b82f6"/><circle cx="47" cy="17" r="14" fill="#3b82f6"/><circle cx="17" cy="47" r="14" fill="#3b82f6"/><rect x="33" y="33" width="29" height="29" rx="5" fill="#f97316"/>',
     'lexeis.html': '<rect x="2" y="38" width="23" height="23" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><text x="13.5" y="56" font-size="17" fill="#1e3c72">Λ</text><rect x="20" y="21" width="23" height="23" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><text x="31.5" y="39" font-size="17" fill="#1e3c72">Ε</text><rect x="38" y="4" width="23" height="23" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><text x="49.5" y="22" font-size="17" fill="#1e3c72">Ξ</text>',
     // ---- Α3 Λεπτή κινητικότητα & μνήμη
     'pixelart.html': '<rect x="12.0" y="8.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="20.0" y="8.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="36.0" y="8.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="44.0" y="8.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="4.0" y="16.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="12.0" y="16.0" width="8" height="8" rx="1.2" fill="#fca5a5"/><rect x="20.0" y="16.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="28.0" y="16.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="36.0" y="16.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="44.0" y="16.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="52.0" y="16.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="4.0" y="24.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="12.0" y="24.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="20.0" y="24.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="28.0" y="24.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="36.0" y="24.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="44.0" y="24.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="52.0" y="24.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="12.0" y="32.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="20.0" y="32.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="28.0" y="32.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="36.0" y="32.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="44.0" y="32.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="20.0" y="40.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="28.0" y="40.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="36.0" y="40.0" width="8" height="8" rx="1.2" fill="#ef4444"/><rect x="28.0" y="48.0" width="8" height="8" rx="1.2" fill="#ef4444"/>',
@@ -335,7 +345,7 @@
     try { return !window.DOMParser || !new DOMParser().parseFromString(x, 'image/svg+xml').getElementsByTagName('parsererror').length; } catch (e) { return false; }
   }
   function apply(v) {
-    if (off || !v || !v.k || !v.p || v.ownIcons) return;
+    if (off || win11 || !v || !v.k || !v.p || v.ownIcons) return;
     v.ownIcons = 1;
     Object.keys(E).forEach(function (e) {
       var c = [e, e + '️', e.replace('⃣', '️⃣')], i;
@@ -372,6 +382,7 @@
 
   // το πρώτο κομμάτι του κειμένου (το emoji) γίνεται εικονίδιο
   function lead(el, g) {
+    if (win11) return;
     var t = el.firstChild;
     while (t && t.nodeType !== 3) t = t.nextSibling;
     var m = t && /^\s*(\S+)\s/.exec(t.nodeValue);
@@ -383,6 +394,7 @@
 
   function run() {
     if (off) return;
+    if (win11) css += '.card .emoji emoji-svg,.catcard .emoji emoji-svg{width:104px;height:104px;vertical-align:top}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     // τίτλος παιχνιδιού
     var h1 = document.querySelector('h1');
@@ -406,7 +418,7 @@
       if (hue === undefined) return;
       el.style.borderTop = '6px solid ' + col(hue);
       var e = el.querySelector('.emoji'), h = el.getAttribute('href');
-      if (!e || !h || e.querySelector('img')) return;  // εξωτερικές σελίδες: μένει το δικό τους εικονίδιο
+      if (win11 || !e || !h || e.querySelector('img')) return;  // εξωτερικές σελίδες: μένει το δικό τους εικονίδιο
       var k = I[h + '@' + cat] ? h + '@' + cat : h;
       if (I[k]) e.innerHTML = svg(I[k], 'c');
     });
@@ -419,7 +431,7 @@
       b.style.background = 'linear-gradient(160deg,' + col(hue, dark(hue) ? 56 : 50) + ',' + col(hue, dark(hue) ? 42 : 34) + ')';
       b.style.borderColor = col(hue, 70);
       [].forEach.call(b.querySelectorAll('.name,.count'), function (t) { t.style.color = dark(hue) ? '#1e293b' : '#fff'; t.style.textShadow = dark(hue) ? 'none' : '0 1px 3px rgba(0,0,0,.4)'; });
-      if (I[k]) e.innerHTML = svg(I[k], 'c');
+      if (I[k] && !win11) e.innerHTML = svg(I[k], 'c');
     });
   }
   window.SITE_ICONS = I; window.GAME_ICONS = E;  // για έλεγχο

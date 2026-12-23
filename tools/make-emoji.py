@@ -104,7 +104,9 @@ for s, (other, recolor) in {'🩷': ('❤️', ('#dd2e44', '#f4abba')), '🪽': 
         pics.append(p)
 
 code = (ROOT / 'tools' / 'emoji-runtime.js').read_text(encoding='utf-8')
-data = json.dumps({'k': keys, 'p': pics, 'a': round(asc / 512, 4), 'd': round(desc / 512, 4)}, ensure_ascii=False, separators=(',', ':'))
+# όσα έχουν εικόνα των Windows 11 (φάκελος emoji/, tools/make-fluent.py)
+fluent = [k for k in keys if (ROOT / 'emoji' / ('-'.join('%x' % ord(c) for c in k if c != '\ufe0f') + '.webp')).exists()]
+data = json.dumps({'k': keys, 'p': pics, 'f': fluent, 'a': round(asc / 512, 4), 'd': round(desc / 512, 4)}, ensure_ascii=False, separators=(',', ':'))
 (ROOT / 'emoji.js').write_text(
     '// Φτιάχνεται από tools/make-emoji.py — μην το αλλάζεις με το χέρι.\n'
     '// Twemoji graphics © Twitter, Inc and other contributors, CC-BY 4.0 (https://github.com/jdecked/twemoji)\n'

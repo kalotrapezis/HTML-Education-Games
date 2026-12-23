@@ -116,16 +116,18 @@
   /* INFO */
   .info { max-width: 1250px; display: flex; flex-direction: column; gap: 18px; }
   .info .card { background: #fff; color: #1e3c72; border-radius: 18px; padding: 22px 30px; font-size: 32px; line-height: 1.4; display: flex; gap: 22px; align-items: center; }
-  .info .card .em { font-size: 64px; }
+  .info .card .em { font-size: 96px; }
   .info .card b { color: #e65100; }
+  .info .card:only-child { font-size: 40px; padding: 34px 40px; } .info .card:only-child .em { font-size: 190px; line-height: 1.1; }
 
-  /* ΘΕΩΡΙΑ: εξήγηση + παραδείγματα, σε δύο στήλες */
-  .theory { width: 1500px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: center; }
-  .theory .sec { background: #fff; color: #1e3c72; border-radius: 18px; padding: 14px 22px; font-size: 23px; line-height: 1.35; }
-  .theory .sec:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .theory h3 { color: #e65100; font-size: 27px; margin-bottom: 6px; }
+  /* ΘΕΩΡΙΑ: εξήγηση + παραδείγματα, μία ενότητα τη φορά (readPage), με μεγάλα γράμματα */
+  .theory { width: 1250px; }
+  .theory .sec { background: #fff; color: #1e3c72; border-radius: 18px; padding: 26px 36px; font-size: 34px; line-height: 1.45; }
+  .theory .sec { display: flex; align-items: center; gap: 36px; } .theory .sec > .em { font-size: 170px; line-height: 1.1; }
+  .q-head { display: flex; align-items: center; gap: 36px; } .q-head .q-em { font-size: 170px; line-height: 1.1; } /* το ίδιο μεγάλο εικονίδιο με την κάρτα: από αυτό καταλαβαίνουν ποια ρωτάει */
+  .theory h3 { color: #e65100; font-size: 40px; margin-bottom: 6px; }
   .theory b { color: #e65100; }
-  .theory .ex { background: #e3f2fd; border-left: 6px solid #29a3e8; border-radius: 10px; padding: 6px 14px; margin-top: 8px; font-size: 21px; }
+  .theory .ex { background: #e3f2fd; border-left: 6px solid #29a3e8; border-radius: 10px; padding: 6px 14px; margin-top: 8px; font-size: 30px; }
   .theory .ex::before { content: '✏️ Παράδειγμα'; display: block; font-size: 15px; font-weight: bold; color: #1a6fa0; }
   .theory .algo { font-size: 20px; padding: 8px 14px; }
   .theory .blk { width: 44px; height: 44px; font-size: 28px; vertical-align: middle; margin: 0 2px; }
@@ -206,8 +208,9 @@
 
   /* ΕΠΙΛΟΓΗ ΠΡΟΓΡΑΜΜΑΤΟΣ / ΕΡΩΤΗΣΕΙΣ */
   .choices { display: flex; flex-direction: column; gap: 18px; width: 640px; }
-  .choice { display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.14); box-shadow: 0 5px 0 rgba(0,0,0,0.3); padding: 14px 20px; text-align: left; font-size: 30px; }
-  .choice .letter { width: 56px; height: 56px; flex: none; border-radius: 50%; background: #fff; color: #1e3c72; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .choice { display: flex; align-items: center; gap: 18px; background: #f7fbff; color: #1e3c72; text-shadow: none; box-shadow: 0 5px 0 #b9cbe0; padding: 14px 20px; text-align: left; font-size: 30px; } /* άσπρα σαν χιόνι, αδιαφανή */
+  .choice .letter { width: 56px; height: 56px; flex: none; border-radius: 50%; background: #1e3c72; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .choice.right, .choice.wrong { color: #fff; }
   .choice.right { background: #2e7d32; box-shadow: 0 5px 0 #1b5e20; }
   .choice.wrong { background: #c62828; box-shadow: 0 5px 0 #7f0000; }
   .q-wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 1250px; }
@@ -745,8 +748,22 @@
   .teachbox .controls { display: flex; gap: 12px; justify-content: center; }
   /* θέμα από την αρχική (seasons.js): με εποχιακό φόντο οι σκούρες κάρτες γίνονται πιο αδιαφανείς· υψηλή αντίθεση = μαύρο, άσπρο, κίτρινο */
   html.season .lesson, html.season .tab { background: rgba(10,20,48,.85); }
+  /* καθαρά γράμματα: ό,τι διαβάζει το παιδί έχει σταθερό χρώμα από πίσω και περιθώριο, ποτέ σκέτο πάνω στο φόντο */
+  .q-wrap { background: #14224d; border: 5px solid #ffb347; border-radius: 26px; padding: 24px 34px 30px; }
+  .q-wrap .count { opacity: 1; }
+  .choice { border: 5px solid #5aa9e6; } .choice:hover { border-color: #ffb347; }
+  .choice.right { border-color: #b9f6ca; } .choice.wrong { border-color: #ffcdd2; }
+  .theory .sec, .info .card { border: 5px solid #ffb347; }
+  .instr { background: #14224d; } .instr .guide, .instr .ref { opacity: 1; }
+  html.season .topbar .lesson-title, html.season .msg:not(:empty) { background: #14224d; border-radius: 14px; padding: 8px 18px; }
   html.season .chapter-title { text-shadow: 0 2px 6px #000; }
   html.hc body { background: #000; }
+  /* σκοτεινό θέμα (icons.js) */
+  html.dark:not(.hc) .lesson, html.dark:not(.hc) .tab { background: #161b26; }
+  html.dark:not(.hc) .theory .sec, html.dark:not(.hc) .choice:not(.right):not(.wrong) { background: #1b2130; color: #e8ecf5; box-shadow: 0 5px 0 #0a0d14; }
+  html.dark:not(.hc) .info .card { color: #e8ecf5; } html.dark:not(.hc) :is(.info .card b, .theory b, .theory h3) { color: #ffb347; }
+  html.dark:not(.hc) .theory .ex { background: #24304a; } html.dark:not(.hc) .theory .ex::before { color: #8ecbff; }
+  html.hc :is(.q-wrap, .instr, .choice:not(.right):not(.wrong)) { background: #000; color: #fff; border-color: #fff; }
   html.hc .lesson, html.hc .tab { background: #000; border: 3px solid #fff; box-shadow: none; }
   html.hc .lesson:hover, html.hc .tab.on { border-color: #ffff00; }
   html.hc .lesson .ttl, html.hc .chapter-title { color: #ffff00; }
@@ -13275,7 +13292,7 @@ function readIntro(type, after) {
 }
 function renderAct() {
   runId++;
-  toQuestion = null;
+  toQuestion = partShown = partBack = null;
   const les = book()[chapterIdx].lessons[lessonIdx];
   $('lessonTitle').textContent = `${teacher ? '🔑 ' : ''}${les.icon} ${lessonIdx + 1}. ${les.title}`;
   $('bookLinks').innerHTML = bookLinksHTML();
@@ -13304,15 +13321,18 @@ function renderAct() {
   const fresh = teacher || !done.has(key(chapterIdx, lessonIdx, actIdx));
   RENDER[act.type](act, area);
   // ανάγνωση με φωνή (κουμπί-ηχείο του keys.js): διαβάζει μόνη της τη σελίδα
-  const pageTexts = act.type === 'info' ? (act.cards || []).map(c => c[1]) : act.type === 'theory' ? (act.sections || []).flatMap(([h, p, ex = []]) => [h, p, ...ex]) : [act.text, guide];
-  const readPage = () => { if (window.SpeakMode && SpeakMode.on() && act.type !== 'mcq') SpeakMode.say(pageTexts); };
-  if (fresh && (act.type === 'theory' || act.type === 'info') && !act.ext) readIntro(act.type, readPage); else readPage();
-  // αν η δραστηριότητα δεν χωράει (π.χ. πολλές κάρτες), μικραίνει όλη μαζί
+  const pageTexts = PARTS[act.type] ? readTexts(partShown || act) : [act.text, guide];
+  const speakPage = () => { if (window.SpeakMode && SpeakMode.on() && act.type !== 'mcq') SpeakMode.say(pageTexts); };
+  if (fresh && (act.type === 'theory' || act.type === 'info') && !act.ext) readIntro(act.type, speakPage); else speakPage();
+  fitArea(area);
+  renderPips();
+  spotSave();
+}
+// αν η δραστηριότητα δεν χωράει (π.χ. πολλές κάρτες), μικραίνει όλη μαζί
+function fitArea(area) {
   const kids = [...area.children].filter(c => !c.classList.contains('why-box'));
   const h = Math.max(0, ...kids.map(c => c.offsetHeight));
   if (h > area.clientHeight) kids.forEach(c => { c.style.zoom = area.clientHeight / h; });
-  renderPips();
-  spotSave();
 }
 
 // ============================================================================
@@ -13454,8 +13474,7 @@ function buildGrid(g, maxW, maxH, opts = {}) {
 // ============================================================================
 const RENDER = {};
 
-// ---- Διάβασμα με χρόνο: 20΄΄ για να διαβαστεί η σελίδα, μετά μία ερώτηση πάνω σε αυτά
-// που διάβασαν. Λάθος απάντηση → γυρνάμε στη θεωρία και ξαναμετράει ο χρόνος.
+// ---- Διάβασμα και μετά μία ερώτηση πάνω σε αυτό που διάβασαν. Λάθος απάντηση → ξαναδιαβάζουν το ίδιο κειμενάκι.
 // Διάβασμα χωρίς χρονόμετρο: δεν είναι αγώνας ταχύτητας. Το «Επόμενο» ανοίγει μετά από ένα μικρό, κρυφό ελάχιστο
 // (ανάλογα με το μήκος του κειμένου και την τάξη), για να μη γίνεται απλώς «προσπέρασμα»· από εκεί και πέρα όσο χρόνο θέλει το παιδί.
 const READ_SEC_PER_WORD = [1, 1, 0.7, 0.6, 0.5, 0.5];  // Α΄ … ΣΤ΄
@@ -13463,6 +13482,9 @@ let toQuestion = null; // «Επόμενο» αφού διαβάσει: πάει
 const plainText = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
 const shortText = t => t.length > 150 ? t.slice(0, 149).replace(/\s\S*$/, '') + '…' : t;
 
+// «🧭 Τίτλος» → ['🧭', 'Τίτλος'], για να μπει το εικονίδιο μεγάλο
+const splitIcon = h => { const m = /^\s*((?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|[\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]|[0-9#*]\uFE0F?\u20E3)+)\s*([\s\S]+)$/u.exec(h); return m ? [m[1], m[2]] : ['', h]; };
+console.assert(splitIcon('🖥️ Η οθόνη').join('|') === '🖥️|Η οθόνη' && splitIcon('Το <b>1</b>')[0] === '', 'splitIcon');
 // αντικείμενα { label, text, type } από μια σελίδα διαβάσματος
 function readItems(act) {
   if (act.type === 'info') return (act.cards || []).map(([em, html]) => ({ label: plainText(em), text: shortText(plainText(html)), type: 'info' }));
@@ -13470,83 +13492,105 @@ function readItems(act) {
   return [];
 }
 
-function readingGate(act, area) {
-  if (teacher || done.has(key(chapterIdx, lessonIdx, actIdx))) return complete('👍 Πάμε παρακάτω!');
+// ---- Ένα-ένα (για την ειδική αγωγή, 12/2026): κάθε κάρτα ή ενότητα μόνη της → η ερώτησή της → η επόμενη, όχι όλες μαζί.
+let partShown = null, partBack = null; // το κομμάτι που φαίνεται τώρα (για τη φωνή) · τι κάνει το «Πίσω» μέσα στη σελίδα
+const PARTS = { info: 'cards', theory: 'sections' };
+const readTexts = act => act.type === 'info' ? (act.cards || []).map(c => c[1]) : (act.sections || []).flatMap(([h, p, ex = []]) => [h, p, ...ex]);
+function readPage(act, area, i = 0) {
+  const all = act[PARTS[act.type]], part = { ...act, [PARTS[act.type]]: [all[i]] }, nb = $('nextBtn');
+  const go = k => { readPage(act, area, k); if (window.SpeakMode && SpeakMode.on()) SpeakMode.say(readTexts(partShown)); };
+  runId++; // σταματούν τα χρονόμετρα του προηγούμενου κομματιού
+  Voice.stop();
+  partShown = part;
+  partBack = i > 0 ? () => go(i - 1) : null;
+  toQuestion = null;
+  nb.disabled = true;
+  nb.classList.remove('pulse');
+  $('prevBtn').disabled = actIdx === 0 && i === 0;
+  $('guide').textContent = `❔ Κειμενάκι ${i + 1} από ${all.length}: διάβασέ το και πάτα «Επόμενο».`;
+  area.innerHTML = '';
+  DRAW[act.type](part, area);
+  fitArea(area);
+  const rest = readItems({ ...act, [PARTS[act.type]]: all.filter((_, k) => k !== i) });
+  readingGate(part, area, { again: () => go(i), next: i + 1 < all.length ? () => go(i + 1) : null, rest });
+}
+
+function readingGate(act, area, one) {
+  if (teacher || done.has(key(chapterIdx, lessonIdx, actIdx))) {
+    if (!one.next) return complete('👍 Πάμε παρακάτω!');
+    toQuestion = one.next; // ήδη λυμένη σελίδα: ένα-ένα, χωρίς ερωτήσεις
+    $('nextBtn').disabled = false;
+    return say('');
+  }
   const les = book()[chapterIdx].lessons[lessonIdx];
-  const mine = readItems(act).filter(i => i.label && i.text);
+  const mine = readItems(act).filter(i => i.text);
   // επιπλέον λανθασμένες επιλογές από τις υπόλοιπες σελίδες διαβάσματος του μαθήματος
-  const extra = shuffle(les.acts.filter(a => a !== act && !a.ext).flatMap(readItems).filter(i => i.text));  // όχι οι σελίδες με συνδέσμους
+  const extra = shuffle(les.acts.filter((a, k) => k !== actIdx && !a.ext).flatMap(readItems).filter(i => i.text));  // όχι οι σελίδες με συνδέσμους
   const my = runId;
   const words = plainText(area.innerHTML).split(/\s+/).length;
   const min = Math.max(8, Math.min(45, Math.round(words * (READ_SEC_PER_WORD[gradeIdx] ?? .6) * .5)));
   say('📖 Διάβασε με την ησυχία σου — ή πάτα 🔊 να το ακούσεις.');
   setTimeout(() => {
     if (my !== runId) return;
-    say('📖 Διάβασε με την ησυχία σου. Όταν τελειώσεις, πάτα <b>Επόμενο</b> για τις ερωτήσεις.');
+    say('📖 Διάβασε με την ησυχία σου. Όταν τελειώσεις, πάτα <b>Επόμενο</b> για την ερώτηση.');
     const nb = $('nextBtn');
     nb.disabled = false;
     nb.classList.add('pulse');
-    toQuestion = () => { nb.disabled = true; nb.classList.remove('pulse'); readingQuestion(area, mine, extra, my); };
+    toQuestion = () => { nb.disabled = true; nb.classList.remove('pulse'); partBack = one.again; $('prevBtn').disabled = false; readingQuestion(area, mine, extra, my, one); };
   }, min * 1000);
 }
 
-function readingQuestion(area, mine, extra, my) {
-  // το ερώτημα βγαίνει πάντα από ΑΥΤΗ τη σελίδα· λανθασμένες επιλογές και από αλλού
-  const others = [...mine, ...extra];
-  const ok = i =>
-    i.text.length >= 25 &&                        // η απάντηση να λέει κάτι
-    !/[<>]/.test(i.label) && i.label.length <= 40 &&  // όχι SVG ή ολόκληρη πρόταση
-    /\p{L}|\p{Extended_Pictographic}/u.test(i.label) && // όχι σκέτο σημείο στίξης («.», «|», «΄»)
-    !others.some(o => o !== i && o.text.includes(i.label)) && // να μην προδίδεται η απάντηση
-    !i.text.includes(i.label);
-  // δύο ερωτήσεις (από διαφορετικές ενότητες της σελίδας), στην Α΄ και Β΄ μία · οι απαντήσεις αλλάζουν θέση κάθε φορά
-  const subjects = shuffle(mine.filter(ok)).slice(0, gradeIdx < 2 ? 1 : 2);
-  if (!subjects.length) return complete('👍 Πάμε παρακάτω!');
-  (function ask(n) {
-    if (my !== runId) return;
-    const subject = subjects[n];
-    // λάθος επιλογές που δεν λένε κατά λάθος το ίδιο (πολλές κοινές λέξεις ή η λέξη-κλειδί της ερώτησης)
-    const W = t => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[\p{L}\d]{5,}/gu) || []);
-    const sw = W(subject.text), kw = [...W(subject.label)].filter(w => w.length >= 6);
-    const differs = o => { const ow = W(o.text), common = [...ow].filter(w => sw.has(w)).length;
-      return common / Math.max(1, Math.min(ow.size, sw.size)) < 0.4 && !kw.some(w => ow.has(w) || [...ow].some(x => x.startsWith(w.slice(0, 7)))); };
-    const wrong = shuffle(others.filter(o => o !== subject && o.text !== subject.text && differs(o)).map(o => o.text)).slice(0, 3);
-    if (!wrong.length) return complete('👍 Πάμε παρακάτω!');
-    const opts = shuffle([subject.text, ...wrong]);
-    area.innerHTML = '';
-    const wrap = el('div', 'q-wrap');
-    wrap.appendChild(el('div', 'count', subjects.length > 1 ? `📖 Ερώτηση ${n + 1} από ${subjects.length} πάνω σε αυτά που διάβασες` : '📖 Μια ερώτηση πάνω σε αυτά που διάβασες'));
-    const qText = subject.type === 'theory' ? `Τι έλεγε η ενότητα «${subject.label}»;` : `Τι έλεγε η κάρτα ${subject.label};`, qEl = el('div', 'q', qText);
-    wrap.appendChild(qEl);
-    const list = el('div', 'choices');
-    opts.forEach((o, k) => {
-      const b = el('button', 'choice', `<span class="letter">${'ΑΒΓΔ'[k]}</span>`);
-      b.dataset.say = o;
-      b.appendChild(document.createTextNode(o));
-      b.onclick = () => {
-        if (list.dataset.locked || my !== runId) return;
-        list.dataset.locked = 1;
-        if (o === subject.text) {
-          b.classList.add('right');
-          if (n + 1 >= subjects.length) return complete('🎉 Σωστά! Πάμε παρακάτω!');
-          say('✅ Σωστά! Και η δεύτερη ερώτηση…', 'good');
-          return setTimeout(() => ask(n + 1), 1000);
-        }
-        b.classList.add('wrong');
-        say('Όχι αυτό — ας το ξαναδιαβάσουμε μαζί!', 'bad');
-        setTimeout(() => { if (my === runId) renderAct(); }, 1400);
-      };
-      list.appendChild(b);
-    });
-    wrap.appendChild(list);
-    sayBtn(qEl, [qText, ...opts]);
-    if (window.SpeakMode) SpeakMode.say([qText, ...opts]);
-    area.appendChild(wrap);
-    say('Διάλεξε τη σωστή απάντηση.');
-  })(0);
+function readingQuestion(area, mine, extra, my, one) {
+  const subject = mine[0], pass = text => one.next ? one.next() : complete(text);
+  if (!subject) return pass('👍 Πάμε παρακάτω!');
+  // λάθος επιλογές που δεν λένε κατά λάθος το ίδιο (πολλές κοινές ρίζες: «βήματα/βημάτων», ή η λέξη-κλειδί της ερώτησης)
+  const W = t => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[\p{L}\d]{5,}/gu) || []);
+  const sw = W(subject.text), kw = [...W(subject.label)].filter(w => w.length >= 6);
+  const roots = set => new Set([...set].map(w => w.slice(0, 4))), sr = roots(sw);
+  const differs = o => { const ow = W(o.text), or = roots(ow), common = [...or].filter(w => sr.has(w)).length;
+    return common / Math.max(1, Math.min(or.size, sr.size)) < 0.4 && !kw.some(w => ow.has(w) || [...ow].some(x => x.startsWith(w.slice(0, 7)))); };
+  // 3 επιλογές· οι λάθος πρώτα από την ίδια σελίδα: οι άλλες σελίδες συχνά ξαναλένε το ίδιο με άλλα λόγια
+  const wrong = [...new Set([...shuffle(one.rest), ...extra].filter(o => o.text !== subject.text && differs(o)).map(o => o.text))].slice(0, 2);
+  if (!wrong.length) return pass('👍 Πάμε παρακάτω!');
+  const opts = shuffle([subject.text, ...wrong]);
+  area.innerHTML = '';
+  const wrap = el('div', 'q-wrap');
+  wrap.appendChild(el('div', 'count', '📖 Μια ερώτηση πάνω σε αυτό που διάβασες'));
+  const [icon, title] = subject.type === 'theory' ? splitIcon(partShown.sections[0][0]) : [partShown.cards[0][0], ''];
+  const qText = subject.type === 'theory' ? `Τι έλεγε η ενότητα «${subject.label}»;` : `Τι έλεγε η κάρτα${subject.label && ' ' + subject.label};`, qEl = el('div', 'q', title ? `Τι έλεγε η ενότητα «${plainText(title).replace(/[;?:]+$/, '')}»;` : 'Τι έλεγε αυτή η κάρτα;');
+  const head = el('div', 'q-head', icon && `<span class="q-em">${icon}</span>`);
+  head.appendChild(qEl);
+  wrap.appendChild(head);
+  const list = el('div', 'choices');
+  opts.forEach((o, k) => {
+    const b = el('button', 'choice', `<span class="letter">${'ΑΒΓΔ'[k]}</span>`);
+    b.dataset.say = o;
+    b.appendChild(document.createTextNode(o));
+    b.onclick = () => {
+      if (list.dataset.locked || my !== runId) return;
+      list.dataset.locked = 1;
+      if (o === subject.text) {
+        b.classList.add('right');
+        if (!one.next) return complete('🎉 Σωστά! Πάμε παρακάτω!');
+        say('✅ Σωστά! Πάμε στο επόμενο κειμενάκι…', 'good');
+        return setTimeout(() => { if (my === runId) one.next(); }, 1200);
+      }
+      b.classList.add('wrong');
+      say('Όχι αυτό — ας το ξαναδιαβάσουμε μαζί!', 'bad');
+      setTimeout(() => { if (my === runId) one.again(); }, 1400);
+    };
+    list.appendChild(b);
+  });
+  wrap.appendChild(list);
+  sayBtn(qEl, [qText, ...opts]);
+  if (window.SpeakMode) SpeakMode.say([qText, ...opts]);
+  area.appendChild(wrap);
+  fitArea(area);
+  say('Διάλεξε τη σωστή απάντηση.');
 }
 
-RENDER.info = (act, area) => {
+const DRAW = {}; // ζωγραφίζει τη σελίδα διαβάσματος και επιστρέφει το κουτί της
+DRAW.info = (act, area) => {
   const box = el('div', 'info');
   for (const [em, html, prog] of act.cards) {
     const c = el('div', 'card', `<span class="em">${em}</span><span>${html}</span>`);
@@ -13555,22 +13599,26 @@ RENDER.info = (act, area) => {
     box.appendChild(c);
   }
   area.appendChild(box);
+  return box;
+};
+RENDER.info = (act, area) => {
+  if (!act.ext) return readPage(act, area);
   // σελίδα Διαδικτύου: «Επόμενο» μόνο αφού ανοίξει έναν σύνδεσμο
-  if (act.ext) box.querySelectorAll('a').forEach(a => a.addEventListener('click', () => complete('👍 Μπράβο! Πάμε παρακάτω!')));
-  else readingGate(act, area);
+  DRAW.info(act, area).querySelectorAll('a').forEach(a => a.addEventListener('click', () => complete('👍 Μπράβο! Πάμε παρακάτω!')));
 };
 
 // ---- Θεωρία: sections = [[τίτλος, εξήγηση, [παραδείγματα]], …]
-RENDER.theory = (act, area) => {
+DRAW.theory = (act, area) => {
   const box = el('div', 'theory');
   for (const [h, p, ex = []] of act.sections) {
-    const sec = el('div', 'sec', `<h3>${h}</h3><div>${p}</div>` + ex.map(e => `<div class="ex">${e}</div>`).join(''));
-    sayBtn(sec.firstChild, [h, p, ...ex]);
+    const [icon, title] = splitIcon(h);
+    const sec = el('div', 'sec', `${icon && `<span class="em">${icon}</span>`}<div><h3>${title}</h3><div>${p}</div>` + ex.map(e => `<div class="ex">${e}</div>`).join('') + '</div>');
+    sayBtn(sec.querySelector('h3'), [h, p, ...ex]);
     box.appendChild(sec);
   }
   area.appendChild(box);
-  readingGate(act, area);
 };
+RENDER.theory = (act, area) => readPage(act, area);
 
 // ---- Σειρά βημάτων: `before` = ζευγάρια [α, β] όπου το α πρέπει να γίνει πριν από το β
 function orderRules(act) {
@@ -17740,7 +17788,7 @@ $('tuxBtn').onclick = () => { gradeIdx = BOOKS.findIndex(b => b.extra); chapterI
 $('planBack').onclick = () => { renderHome(); showScreen('homeScreen'); };
 $('teachExit').onclick = () => { setTeacher(false); renderAct(); };
 $('teachExit2').onclick = () => setTeacher(false);
-$('prevBtn').onclick = () => { if (actIdx > 0) { actIdx--; renderAct(); } };
+$('prevBtn').onclick = () => { if (partBack) return partBack(); if (actIdx > 0) { actIdx--; renderAct(); } };
 $('nextBtn').onclick = () => {
   if (toQuestion) { const f = toQuestion; toQuestion = null; return f(); }
   const les = book()[chapterIdx].lessons[lessonIdx];
