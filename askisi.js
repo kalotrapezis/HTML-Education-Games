@@ -16,11 +16,12 @@
 window.Askisi = (function () {
   // ---- σκάλα: ως το πρώτο λάθος κάθε σωστό ανεβάζει· μετά 3 σωστά στη σειρά → πάνω, 1 λάθος → κάτω (γύρω στο 80% σωστά)
   function skala(path) {
-    var s = { i: 0, r: path[0][2], fast: true, streak: 0, mixed: false };
+    var s = { i: 0, r: path[0][2], fast: true, streak: 0, bad: 0, mixed: false };
     function topic(i) { s.i = i; s.r = path[i][2]; }
     s.topic = function () { return path[s.i][0]; };
     s.done = function (clean) {
-      if (!clean) { s.fast = false; s.streak = 0; s.r = Math.max(path[s.i][1], s.r - 1); return; }
+      if (!clean) { s.fast = false; s.streak = 0; if (++s.bad === 3) { s.bad = 0; s.r = Math.max(path[s.i][1], s.r - 1); } return; }  // 3 λάθη στη σειρά: ένα κάτω
+      s.bad = 0;
       if (++s.streak < 3 && !s.fast) return;
       s.streak = 0;
       if (s.r < path[s.i][3]) s.r++;
@@ -218,8 +219,8 @@ window.Askisi = (function () {
   // αυτοέλεγχος της σκάλας
   var t = skala([[0, 1, 2, 3], [1, 0, 0, 0]]);
   t.done(true); console.assert(t.r === 3, 'γρήγορα πάνω');
-  t.done(false); console.assert(t.r === 2 && !t.fast, 'λάθος: ένα κάτω');
-  t.done(false); t.done(false); console.assert(t.r === 1, 'όχι κάτω από το όριο της τάξης');
+  t.done(false); t.done(false); console.assert(t.r === 3 && !t.fast, '2 λάθη: μένει'); t.done(false); console.assert(t.r === 2, '3 λάθη: ένα κάτω');
+  for (var w = 0; w < 6; w++) t.done(false); console.assert(t.r === 1, 'όχι κάτω από το όριο της τάξης');
   t.done(true); t.done(true); console.assert(t.r === 1); t.done(true); console.assert(t.r === 2, '3 σωστά: πάνω');
   for (var q = 0; q < 6; q++) t.done(true); console.assert(t.topic() === 1 && t.r === 0, 'επόμενο θέμα');
 

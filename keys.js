@@ -170,6 +170,7 @@
   addEventListener('hashchange', function () { setTimeout(redraw, 50); });  // η αρχική αλλάζει οθόνη με το #: το πλαίσιο να μη μείνει πάνω σε κρυμμένη κάρτα
 
   // «← Πίσω» = ένα βήμα πίσω, όχι πάντα στην αρχή της αρχικής:
+  //  0) data-gear στο κουμπί: το παιχνίδι ανοίγει κατευθείαν, οι ρυθμίσεις δεν είναι βήμα πίσω·
   //  1) αν παίζουμε, πρώτα στο μενού/ρυθμίσεις του ίδιου παιχνιδιού (το ορατό κουμπί του που κάνει αυτή τη δουλειά)·
   //  2) αλλιώς στη σελίδα από όπου ήρθαμε (διαδρομή στο sessionStorage) και, για την αρχική, στην ίδια κατηγορία/ενότητα (#mathima/1).
   var page = location.pathname.split('/').pop() || 'index.html', trail = [];
@@ -180,7 +181,7 @@
   else if (trail[trail.length - 1] !== page) trail.push(page);     // ήρθαμε με σύνδεσμο (ή ανανέωση: ίδια σελίδα, δεν ξαναμπαίνει)
   try { sessionStorage.setItem('trail', JSON.stringify(trail.slice(-20))); } catch (e) {}
   if (page === 'index.html') { var keepHash = function () { try { sessionStorage.setItem('homeHash', location.hash); } catch (e) {} }; keepHash(); addEventListener('hashchange', keepHash); }
-  var MENU = '#toSetup,#toMenu,#toMenu2,#backSetupBtn,#backToMenuBtn,#newMatchBtn,#wizBack,[data-back]';
+  var MENU = '#toSetup:not([data-gear]),#toMenu,#toMenu2,#backSetupBtn,#backToMenuBtn,#newMatchBtn,#wizBack,[data-back]';
   function seen(el) { return el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden'; }
   function backTo(href) {
     var prev = trail.length > 1 ? trail[trail.length - 2] : href;
