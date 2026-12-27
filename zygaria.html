@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<script src="keypick.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ζυγαριά: βρες το x</title>
+<style>
+  .sc .beam { transition: transform .8s; transform-origin: 300px 60px; transform: rotate(-7deg); }
+  .solved .sc .beam { transform: none; }
+  .sc .vx, .solved .sc .ux { display: none; } .solved .sc .vx { display: inline; }
+  .sc text { font-family: "Segoe UI", Tahoma, sans-serif; font-weight: bold; text-anchor: middle; }
+</style>
+<script src="icons.js"></script>
+<script src="emoji.js"></script>
+<script src="keys.js"></script>
+</head>
+<body>
+<script src="sounds.js"></script>
+<script src="askisi.js"></script>
+<script>
+const { rnd, pick, cell, near } = Askisi;
+// Η ζυγαριά του βιβλίου (ΣΤ΄, κεφ. 26): γέρνει μέχρι να βρεθεί το x και ισορροπεί στο σωστό.
+// left, right: λίστες από 'x' (κουτί) ή αριθμούς (βαρίδι με τον αριθμό του)· ένας αριθμός ως 6 με units γίνεται μικρά βαρίδια του 1
+function scale(left, right, x) {
+  const val = x, pan = (cx, items) => {
+    const w = items.map(t => t === 'x' ? 58 : 50), all = w.reduce((a, b) => a + b + 6, -6); let x = cx - all / 2, s = '';
+    items.forEach((t, i) => {
+      s += t === 'x' ? `<rect x="${x}" y="122" width="58" height="58" rx="8" fill="#8e24aa" stroke="#4a148c" stroke-width="4"/><text x="${x + 29}" y="163" font-size="36" fill="#fff" class="ux">x</text><text x="${x + 29}" y="162" font-size="30" fill="#fff" class="vx">${val}</text>`
+        : `<path d="M${x + 15} 140h20v-12h-20z" fill="#546e7a"/><rect x="${x}" y="138" width="50" height="42" rx="8" fill="#78909c" stroke="#37474f" stroke-width="4"/><text x="${x + 25}" y="168" font-size="24" fill="#fff">${t}</text>`;
+      x += w[i] + 6;
+    });
+    return `<path d="M${cx} 60L${cx - 112} 182M${cx} 60L${cx + 112} 182" stroke="#37474f" stroke-width="3"/><path d="M${cx - 122} 182h244q-20 26-60 26h-124q-40 0-60-26z" fill="#fbc02d" stroke="#7f5f00" stroke-width="4"/>` + s;
+  };
+  return `<svg class="sc" viewBox="0 22 600 246" width="600" height="246"><path d="M292 60h16v180h-16z" fill="#6d4c41"/><path d="M210 262q90-46 180 0z" fill="#6d4c41"/><g class="beam"><path d="M140 54h320v12H140z" fill="#5d4037"/>${pan(140, left)}${pan(460, right)}</g><circle cx="300" cy="60" r="13" fill="#fbc02d" stroke="#7f5f00" stroke-width="4"/></svg>`;
+}
+const X = '<i style="font-family:Georgia,serif">x</i>';
+const TIP = 'Η ζυγαριά ισορροπεί όταν κάνω το ίδιο και στις δύο πλευρές.';
+// μία εξίσωση: [πώς γράφεται, τι κάνω, σχέδιο, x, η πράξη που λύνει]
+function make(kind, big) {
+  const m = big ? 60 : 12, a = rnd(2, kind === 'mul' || kind === 'div' ? 9 : m), x = rnd(2, kind === 'mul' ? (big ? 12 : 9) : kind === 'div' ? (big ? 12 : 6) : m);
+  if (kind === 'add') return { t: `${X} + ${a} = ${x + a}`, act: `αφαιρώ ${a}`, no: `προσθέτω ${a}`, L: ['x', a], R: [x + a], x, s1: x + a, sg: '−', s2: a, res: x + a, chk: `${x} + ${a} = ${x + a}` };
+  if (kind === 'sub') return { t: `${X} − ${a} = ${x}`, act: `προσθέτω ${a}`, no: `αφαιρώ ${a}`, x: x + a, s1: x, sg: '+', s2: a, res: x, chk: `${x + a} − ${a} = ${x}` };
+  if (kind === 'mul') return { t: `${a} · ${X} = ${a * x}`, act: `διαιρώ με το ${a}`, no: `πολλαπλασιάζω με το ${a}`, L: a < 5 ? Array(a).fill('x') : 0, R: [a * x], x, s1: a * x, sg: ':', s2: a, res: a * x, chk: `${a} · ${x} = ${a * x}` };
+  return { t: `${X} : ${a} = ${x}`, act: `πολλαπλασιάζω με το ${a}`, no: `διαιρώ με το ${a}`, x: x * a, s1: x, sg: '·', s2: a, res: x, chk: `${x * a} : ${a} = ${x}` };
+}
+const WHY = { add: 'Το x έχει μαζί του και κάτι που προσθέτουμε. Για να μείνει μόνο του, αφαιρώ το ίδιο και από τις δύο πλευρές.', sub: 'Από το x έχει φύγει κάτι. Για να βρω ολόκληρο το x, το ξαναβάζω και στις δύο πλευρές.',
+  mul: 'Εδώ έχω πολλά ίδια x. Για να βρω το ένα, διαιρώ και τις δύο πλευρές.', div: 'Το x το μοίρασαν. Για να το ξαναβρώ ολόκληρο, πολλαπλασιάζω και τις δύο πλευρές.' };
+// μικρά βαρίδια: βλέπω πόσο ζυγίζει το κουτί
+const see = () => { const a = rnd(1, 5), x = rnd(1, 9); return { pic: scale(['x', a], [x + a], x), q: 'Ποιος αριθμός μπαίνει στο κουτί, για να ισορροπήσει η ζυγαριά;', html: `${X} = ${cell(1, x, true)}`, why: `Το κουτί μαζί με το ${a} πρέπει να κάνουν ${x + a}. Βγάλε ${a} και από τις δύο πλευρές.`, full: `${x} + ${a} = ${x + a}` }; };
+const twins = () => { const k = rnd(2, 3), x = rnd(2, 9); return { pic: scale(Array(k).fill('x'), [k * x], x), q: `Τα ${k === 2 ? 'δύο' : 'τρία'} κουτιά έχουν τον ίδιο αριθμό. Ποιον, για να ισορροπήσει η ζυγαριά;`, html: `${X} = ${cell(1, x, true)}`, why: `Μοίρασε το ${k * x} σε ${k} ίσα μέρη.`, full: `${k} · ${x} = ${k * x}` }; };
+const what = kind => () => { const e = make(kind, false), o = make(kind === 'add' ? 'sub' : kind === 'sub' ? 'add' : kind === 'mul' ? 'div' : 'mul', false);
+  return { pic: e.L ? scale(e.L, e.R, e.x) : '', q: `<mark>${e.t}</mark><br>Τι κάνω και στις δύο πλευρές, για να μείνει το ${X} μόνο του;`, opts: [e.act, e.no, kind === 'add' || kind === 'sub' ? `διαιρώ με το ${e.s2}` : `αφαιρώ ${e.s2}`], a: e.act, why: WHY[kind], full: TIP }; };
+const solve = (kinds, big) => () => { const kind = pick(kinds), e = make(kind, big);
+  return { pic: e.L && e.L.length < 4 ? scale(e.L, e.R, e.x) : '', q: `<mark>${e.t}</mark>`, html: `${X} = ${e.s1} ${e.sg} ${cell(1, e.s2, true)}<br>${X} = ${cell(2, e.x, true)}`, hints: { 1: WHY[kind], 2: `Κάνε την πράξη: ${e.s1} ${e.sg} ${e.s2}.` }, full: `Έλεγχος: ${e.chk}` }; };
+const hole = (op, m) => () => { const a = rnd(2, m), b = rnd(1, m), first = Math.random() < .5;
+  if (op === '+') return { q: 'Ποιος αριθμός λείπει;', html: first ? `${cell(1, a, true)} + ${b} = ${a + b}` : `${a} + ${cell(1, b, true)} = ${a + b}`, why: `Από το ${a + b} βγάλε το ${first ? b : a}.`, full: `${a} + ${b} = ${a + b}` };
+  if (op === '−') return first ? { q: 'Ποιος αριθμός λείπει;', html: `${a + b} − ${cell(1, b, true)} = ${a}`, why: `Από το ${a + b} πόσα φεύγουν για να μείνουν ${a};`, full: `${a + b} − ${b} = ${a}` } : { q: 'Ποιος αριθμός λείπει;', html: `${cell(1, a + b, true)} − ${b} = ${a}`, why: `Ξαναβάλε το ${b} που έφυγε: ${a} + ${b}.`, full: `${a + b} − ${b} = ${a}` };
+  const p = rnd(2, 9), r = rnd(2, 9);
+  return { q: 'Ποιος αριθμός λείπει;', html: first ? `${cell(1, p, true)} × ${r} = ${p * r}` : `${p} × ${cell(1, r, true)} = ${p * r}`, why: `Πόσες φορές χωράει το ${first ? r : p} στο ${p * r};`, full: `${p} × ${r} = ${p * r}` }; };
+
+Askisi.start({ title: 'Η ζυγαριά: βρες τον αριθμό που λείπει', icon: '⚖️', intro: 'Μια εξίσωση μοιάζει με ζυγαριά που ισορροπεί. Ό,τι κάνω στη μία πλευρά, το κάνω και στην άλλη.',
+  topics: [
+    { name: 'Ο αριθμός που λείπει', icon: '❓', rungs: [{ name: 'Στην πρόσθεση, ως 20', make: hole('+', 10) }, { name: 'Στην αφαίρεση, ως 20', make: hole('−', 10) }, { name: 'Στην πρόσθεση, ως 100', make: hole('+', 50) }, { name: 'Στον πολλαπλασιασμό', make: hole('×', 9) }] },
+    { name: 'Βλέπω τη ζυγαριά', icon: '⚖️', rungs: [{ name: 'Ένα κουτί', make: see }, { name: 'Ίδια κουτιά', make: twins }] },
+    { name: 'x + 5 = 12 και x − 5 = 12', icon: '➕', rungs: [{ name: 'Τι κάνω στο x + 5 = 12;', make: what('add') }, { name: 'Λύνω το x + 5 = 12', make: solve(['add']) }, { name: 'Τι κάνω στο x − 5 = 12;', make: what('sub') }, { name: 'Λύνω το x − 5 = 12', make: solve(['sub']) }, { name: 'Ανάμεικτα, μεγαλύτεροι αριθμοί', make: solve(['add', 'sub'], true) }] },
+    { name: '3 · x = 12 και x : 3 = 4', icon: '✖️', rungs: [{ name: 'Τι κάνω στο 3 · x = 12;', make: what('mul') }, { name: 'Λύνω το 3 · x = 12', make: solve(['mul']) }, { name: 'Τι κάνω στο x : 3 = 4;', make: what('div') }, { name: 'Λύνω το x : 3 = 4', make: solve(['div']) }, { name: 'Και οι τέσσερις μαζί', make: solve(['add', 'sub', 'mul', 'div'], true) }] },
+  ],
+  grades: [
+    { name: 'Α΄', path: [[0, 0, 0, 1], [1, 0, 0, 0]] }, { name: 'Β΄', path: [[0, 0, 1, 2], [1, 0, 0, 1]] }, { name: 'Γ΄', path: [[0, 1, 2, 3], [1, 0, 0, 1]] },
+    { name: 'Δ΄', path: [[0, 2, 3, 3], [1, 0, 0, 1]] }, { name: 'Ε΄', path: [[0, 2, 3, 3], [1, 0, 0, 1], [2, 0, 0, 1]] }, { name: 'ΣΤ΄', path: [[1, 0, 0, 1], [2, 0, 0, 4], [3, 0, 0, 4]] },
+  ] });
+for (let i = 0; i < 400; i++) { const k = pick(['add', 'sub', 'mul', 'div']), e = make(k, i % 2), v = { '−': e.s1 - e.s2, '+': e.s1 + e.s2, ':': e.s1 / e.s2, '·': e.s1 * e.s2 }[e.sg]; console.assert(v === e.x, 'εξίσωση', k, e.chk); }
+</script>
+</body>
+</html>

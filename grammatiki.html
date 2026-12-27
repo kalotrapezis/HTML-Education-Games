@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<script src="keypick.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Γραμματική</title>
+<script src="icons.js"></script>
+<script src="emoji.js"></script>
+<script src="keys.js"></script>
+</head>
+<body>
+<script src="sounds.js"></script>
+<script src="glossa.js"></script>
+<script src="askisi.js"></script>
+<script>
+const { pick, shuffle } = Askisi, G = GLOSSA, GAP = '<mark>&nbsp;___&nbsp;</mark>';
+const art = () => { const n = pick(G.nouns); return { q: `${GAP} ${n[1]}`, opts: ['ο', 'η', 'το'], a: n[0], why: `Πες το δυνατά: ο ${n[1]}, η ${n[1]}, το ${n[1]}. Ποιο ακούγεται σωστό;`, full: `${n[0]} ${n[1]}` }; };
+const ONE = { ο: 'ένας', η: 'μία', το: 'ένα' }, MANY = { ο: 'πολλοί', η: 'πολλές', το: 'πολλά' }, ARTS = { ο: 'οι', η: 'οι', το: 'τα' }, GEN = { ο: 'του', η: 'της', το: 'του' };
+const uniq = a => [...new Set(a)];
+const plural = () => { const n = pick(G.nouns); return { q: `${ONE[n[0]]} ${n[1]}, ${MANY[n[0]]} ${GAP}`, opts: uniq([n[4], n[1], n[2]]), a: n[4], why: 'Είναι πολλά, όχι ένα. Πώς τα λέμε;', full: `${ONE[n[0]]} ${n[1]}, ${MANY[n[0]]} ${n[4]}` }; };
+const single = () => { const n = pick(G.nouns); return { q: `${MANY[n[0]]} ${n[4]}, ${ONE[n[0]]} ${GAP}`, opts: uniq([n[1], n[4], n[2]]), a: n[1], why: 'Τώρα είναι μόνο ένα. Πώς το λέμε;', full: `${MANY[n[0]]} ${n[4]}, ${ONE[n[0]]} ${n[1]}` }; };
+const whose = () => { const n = pick(G.nouns.filter(x => x[2] !== x[1])); return { q: `${n[0]} ${n[1]}<br><span class="sm">Τίνος είναι;</span><br>${GEN[n[0]]} ${GAP}`, opts: uniq([n[2], n[1], n[4]]), a: n[2], why: `Μετά το «${GEN[n[0]]}» η λέξη αλλάζει τέλος.`, full: `${n[0]} ${n[1]}, ${GEN[n[0]]} ${n[2]}` }; };
+// [πρόταση, λέξη που αλλάζει, σωστό, λάθος, λάθος]
+const fit = (key, why, label) => () => { const r = pick(G[key]); return { q: `${r[0].replace('___', GAP)}<br><span class="sm">${label}: <b>${r[1]}</b></span>`, opts: r.slice(2), a: r[2], why, full: r[0].replace('___', r[2]) }; };
+const list = () => { const r = pick(G.lista); return { q: `<span class="sm">Διάλεξε ρήμα από τη λίστα και βάλε το στον σωστό χρόνο:</span><br><b>${r[0]}</b><br>${r[1].replace('___', GAP)}`, opts: r.slice(2), a: r[2], why: 'Πρώτα: ποιο ρήμα ταιριάζει; Μετά: έγινε χθες, γίνεται τώρα ή θα γίνει αύριο;', full: r[1].replace('___', r[2]) }; };
+const link = () => { const r = pick(G.enono); return { q: r[0].replace('___', GAP), opts: r.slice(1), a: r[1], why: 'Διάβασε όλη την πρόταση. Τι θέλει να πει;', full: r[0].replace('___', r[1]) }; };
+const mark = () => { const r = pick(G.stixi); return { q: `${r[0]} ${GAP}`, opts: ['.', ';', '!'], a: r[1], why: 'Ρωτάει κάτι; Τότε θέλει ερωτηματικό. Φωνάζει με χαρά, φόβο ή έκπληξη; Τότε θέλει θαυμαστικό.', full: r[0] + r[1] }; };
+const end = key => () => { const r = pick(G[key]); return { q: `Πώς γράφεται το τέλος;<br><span style="font-size:46px">${r[0]}<mark>__</mark></span>`, opts: [r[1], ...r[2].split(' ')].map(x => '-' + x), a: '-' + r[1], why: G.kanones[r[3]], full: `${r[0]}<b>${r[1]}</b>` }; };
+const words = (key, ask, why) => () => { const g = pick(G[key]), p = pick(g), k = Math.random() < .5 ? 0 : 1; return { q: `${ask} <mark>${p[k]}</mark>`, opts: [p[1 - k], ...shuffle(g.filter(x => x !== p)).slice(0, 2).map(x => x[1 - k])], a: p[1 - k], why, full: `${p[0]} – ${p[1]}` }; };
+// όροι: πρώτα με την απλή ερώτηση, δίπλα ο όρος
+const part = kinds => () => { const r = pick(G.oroi), k = pick(kinds), [ask, name] = { 1: ['Τι <b>κάνει</b> ή τι έγινε; Βρες το <b>ρήμα</b>.', 'ρήμα'], 0: ['<b>Ποιος</b> το κάνει; Βρες το <b>υποκείμενο</b>.', 'υποκείμενο'], 2: ['Το κάνει σε <b>ποιον</b> ή σε <b>τι</b>; Βρες το <b>αντικείμενο</b>.', 'αντικείμενο'] }[k], a = r[0][r[k + 1]], verb = r[0][r[2]];
+  return { q: `<mark>${r[0].join(' ')}.</mark><br>${ask}`, opts: r[0], a, why: k === 1 ? 'Το ρήμα λέει τι γίνεται. Μπορείς να πεις «εγώ …» μπροστά του.' : k === 0 ? `Ρώτα: ποιος ή τι ${verb};` : `Ρώτα: ${verb} ποιον ή τι;`, full: `Το ${name} είναι: ${a}.` }; };
+const AC = 'Ενεργητική (-ω)', PA = 'Παθητική (-μαι)';
+const voice = () => { const r = pick(G.foni); return { q: `Σε ποια φωνή ανήκει το ρήμα <mark>${r[0]}</mark>;`, opts: [AC, PA], a: r[1] ? PA : AC, why: 'Κοίτα το τέλος του ρήματος στο «εγώ»: -ω ή -μαι;', full: `${r[0]}: ${r[1] ? 'παθητική' : 'ενεργητική'} φωνή` }; };
+const turn = () => { const r = pick(G.pathitiki); return { q: `<mark>${r[0]}</mark><br><span class="sm">Πες το ίδιο ανάποδα, με παθητική σύνταξη.</span>`, opts: r.slice(1), a: r[1], why: 'Πρέπει να γίνεται το ίδιο πράγμα, από τον ίδιο, στον ίδιο χρόνο.', full: r[1] }; };
+
+Askisi.start({ title: 'Γραμματική', icon: '📝', intro: 'Συμπληρώνεις τη λέξη που λείπει. Διάβασε κάθε φορά ολόκληρη την πρόταση.',
+  topics: [
+    { name: 'Ονόματα', icon: '🏷️', rungs: [{ name: 'ο, η ή το;', make: art }, { name: 'Ένα και πολλά', make: plural }, { name: 'Πολλά και ένα', make: single }, { name: 'Τίνος είναι;', make: whose }, { name: 'Η λέξη στη σωστή πτώση', make: fit('ptoseis', 'Διάβασε όλη την πρόταση δυνατά. Ποιο ακούγεται σωστό;', 'λέξη') }] },
+    { name: 'Σημεία στίξης και ορθογραφία', icon: '✍️', rungs: [{ name: 'Τελεία, ερωτηματικό, θαυμαστικό', make: mark }, { name: 'Το τέλος της λέξης: -ει, -η, -ι, -ω, -ο', make: end('telos') }, { name: 'Το τέλος του ρήματος: -αι ή -ε', make: end('telos2') }] },
+    { name: 'Ρήματα', icon: '🏃', rungs: [{ name: 'Ποιος το κάνει; (πρόσωπο)', make: fit('prosopo', 'Ποιος το κάνει; Εγώ, εσύ, αυτός, εμείς, εσείς ή αυτοί;', 'ρήμα') }, { name: 'Χθες, τώρα ή αύριο; (χρόνος)', make: fit('chronos', 'Έγινε πριν, γίνεται τώρα ή θα γίνει μετά;', 'ρήμα') }, { name: 'Διαλέγω ρήμα από λίστα', make: list }, { name: 'Ενεργητική ή παθητική φωνή;', make: voice }, { name: 'Το λέω με παθητική σύνταξη', make: turn }] },
+    { name: 'Επίθετα', icon: '🎨', rungs: [{ name: 'Το επίθετο ταιριάζει', make: fit('epitheto', 'Είναι ο, η ή το; Ένα ή πολλά; Το επίθετο αλλάζει μαζί.', 'επίθετο') }, { name: 'Συγκρίνω: μεγάλος, μεγαλύτερος', make: fit('sygkrisi', 'Συγκρίνω δύο; Τότε «πιο …» ή «-τερος». Είναι το πρώτο από όλα; Τότε βάζω και «ο, η, το».', 'επίθετο') }] },
+    { name: 'Σημασία', icon: '💡', rungs: [{ name: 'Αντίθετα', make: words('antitheta', 'Ποιο είναι το αντίθετο;', 'Αντίθετο είναι αυτό που λέει ακριβώς το ανάποδο.') }, { name: 'Συνώνυμα', make: words('synonyma', 'Ποιο σημαίνει σχεδόν το ίδιο;', 'Βάλε τη λέξη σε μια πρόταση. Ποια άλλη μπορεί να μπει στη θέση της;') }, { name: 'Ενώνω προτάσεις: γιατί, αλλά, όταν', make: link }] },
+    { name: 'Τα μέρη της πρότασης', icon: '🧩', rungs: [{ name: 'Βρίσκω το ρήμα', make: part([1]) }, { name: 'Ποιος το κάνει; (υποκείμενο)', make: part([0]) }, { name: 'Σε ποιον ή σε τι; (αντικείμενο)', make: part([2]) }, { name: 'Όλα μαζί', make: part([0, 1, 2]) }] },
+  ],
+  grades: [
+    { name: 'Β΄', path: [[0, 0, 0, 2], [1, 0, 0, 1], [4, 0, 0, 0]] },
+    { name: 'Γ΄', path: [[2, 0, 0, 1], [0, 1, 1, 3], [1, 0, 1, 1], [3, 0, 0, 0], [4, 0, 0, 1]] },
+    { name: 'Δ΄', path: [[0, 2, 3, 4], [2, 0, 1, 2], [1, 1, 1, 2], [3, 0, 0, 1], [4, 0, 1, 2], [5, 0, 0, 1]] },
+    { name: 'Ε΄', path: [[5, 0, 0, 3], [2, 1, 2, 2], [0, 3, 4, 4], [3, 0, 1, 1], [1, 1, 2, 2], [4, 1, 1, 2]] },
+    { name: 'ΣΤ΄', path: [[2, 2, 3, 4], [5, 1, 2, 3], [0, 4, 4, 4], [3, 1, 1, 1], [1, 2, 2, 2], [4, 1, 1, 2]] },
+  ] });
+</script>
+</body>
+</html>

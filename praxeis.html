@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<script src="keypick.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Πράξεις βήμα βήμα</title>
+<style>
+  .grid { display: inline-grid; gap: 4px 3px; justify-content: center; align-items: center; font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 34px; }
+  .grid > * { min-width: 1.35em; height: 1.3em; line-height: 1.3em; text-align: center; }
+  .grid .line { grid-column: 1 / -1; height: 4px; min-width: 0; background: #1b2b4b; border-radius: 2px; }
+  .grid .part { height: 4px; min-width: 0; background: #1b2b4b; border-radius: 2px; }
+  .grid .comma { min-width: .5em; }
+  .grid .c, .grid .cc { height: 1.05em; line-height: 1.05em; }
+  i[data-a].c { font-size: 24px; min-width: 1.3em; height: 1.3em; line-height: 1.15em; border-radius: 50%; border-color: #ef6c00; }
+  .grid i[data-a] { margin: 0; padding: 0; height: 1.3em; line-height: 1.15em; }
+  .div { display: inline-flex; align-items: flex-start; }
+  .div .r { border-left: 4px solid #1b2b4b; min-height: 160px; }
+  .div .r .ds { border-bottom: 4px solid #1b2b4b; padding: 0 14px; font: 34px/1.4 Consolas, "DejaVu Sans Mono", monospace; text-align: left; }
+  .div .r .qs { padding: 6px 8px; text-align: left; font-size: 34px; }
+  .dots { display: inline-flex; flex-wrap: wrap; gap: 7px; justify-content: center; max-width: 330px; vertical-align: middle; margin: 0 12px; }
+  .d { width: 30px; height: 30px; border-radius: 50%; display: inline-block; position: relative; border: 2px solid rgba(0,0,0,.35); }
+  .d.x { opacity: .55; } .d.x::after { content: '✕'; position: absolute; inset: -9px; font-size: 38px; line-height: 44px; color: #b71c1c; font-weight: 900; }
+  .bx { display: inline-flex; flex-wrap: wrap; gap: 5px; width: 112px; min-height: 76px; padding: 6px; margin: 4px; border: 4px solid #6d4c41; border-radius: 12px; background: #fff3e0; justify-content: center; align-content: center; vertical-align: middle; }
+  .bx .d { width: 24px; height: 24px; }
+  .op { font-size: 46px; font-weight: bold; vertical-align: middle; }
+  #own { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  #own input { width: 150px; font-size: 28px; padding: 8px; text-align: center; border: 3px solid #1565c0; border-radius: 12px; font-family: inherit; }
+  #own button { font-size: 26px; font-weight: bold; padding: 8px 16px; border: 3px solid #1565c0; border-radius: 12px; background: #fff; color: #1b2b4b; }
+  #own button.on { background: #1565c0; color: #fff; } #own #ownGo { background: #2e7d32; border-color: #124d16; color: #fff; }
+  #ownMsg { width: 100%; font-size: 20px; color: #b71c1c; font-weight: bold; min-height: 26px; text-align: center; }
+  @media (max-width: 640px) { .grid, .div .r .ds, .div .r .qs { font-size: 28px; } }
+</style>
+<script src="icons.js"></script>
+<script src="emoji.js"></script>
+<script src="keys.js"></script>
+</head>
+<body>
+<script src="sounds.js"></script>
+<script src="askisi.js"></script>
+<script>
+const { rnd, pick, num, cell } = Askisi;
+const PLACE = ['Μονάδες', 'Δεκάδες', 'Εκατοντάδες', 'Χιλιάδες', 'Δεκάδες χιλιάδες', 'Εκατοντάδες χιλιάδες'];
+const dig = n => String(n).split('').reverse().map(Number);  // μονάδες πρώτα
+const show = (n, dec) => dec ? num(Math.floor(n / 10 ** dec)) + ',' + String(n % 10 ** dec).padStart(dec, '0') : num(n);
+
+// ---- κάθετη πρόσθεση και αφαίρεση· help: κυκλάκια για το κρατούμενο· dec: πόσα δεκαδικά ψηφία
+function column(a, b, op, help, dec = 0) {
+  const A = dig(a), B = dig(b), res = op === '+' ? a + b : a - b, R = dig(res);
+  if (dec) [A, B, R].forEach(x => { while (x.length <= dec) x.push(0); });  // 0,75: και το μηδέν πριν από το κόμμα
+  const W = Math.max(A.length, B.length, R.length), hints = {}, top = [], low = [], out = [], car = [];
+  let c = 0, n = 1;
+  for (let i = 0; i < W; i++) {
+    const x = A[i] || 0, y = B[i] || 0, had = c, where = dec ? 'Στήλη ' + (i + 1) + ' από δεξιά' : PLACE[i];
+    if (i < R.length) {
+      if (op === '+') {
+        const s = x + y + had; c = s > 9 ? 1 : 0;
+        hints[n] = i >= A.length && i >= B.length ? 'Έμεινε μόνο το κρατούμενο.' : `${where}: ${x} + ${y}${had ? ' + 1 που είχα κρατούμενο' : ''}.` + (c ? ' Βγαίνει πάνω από 9: εδώ γράφω μόνο το τελευταίο ψηφίο.' : '');
+      } else {
+        const low1 = y + had; c = x < low1 ? 1 : 0;
+        hints[n] = `${where}: ` + (had ? `το ${y} με το κρατούμενο γίνεται ${low1}. ` : '') + (c ? `Από το ${x} δεν βγαίνει το ${low1}. Κάνω το ${x} → ${x + 10}: ${x + 10} − ${low1}.` : `${x} − ${low1}.`);
+      }
+      out[i] = cell(n++, R[i]);
+    } else { c = 0; out[i] = ''; }
+    top[i] = i < A.length ? x : ''; low[i] = i < B.length ? y : '';
+    if (help && c && i + 1 < W && (op === '+' ? i + 1 < Math.max(A.length, B.length) : true)) {
+      hints[n] = op === '+' ? 'Κρατούμενο 1: το γράφω πάνω από την επόμενη στήλη.' : 'Κρατούμενο 1: πάει στον κάτω αριθμό, στην επόμενη στήλη.';
+      car[i + 1] = `<i data-n="${n++}" data-a="1" class="c"></i>`;
+    }
+  }
+  const row = (sign, f) => { let h = `<span>${sign}</span>`; for (let i = W - 1; i >= 0; i--) { h += f(i); if (dec && i === dec) h += '<span class="comma">,</span>'; } return h; };
+  const plus = op === '+' && help, cols = `grid-template-columns:repeat(${W + 1 + (dec ? 1 : 0)},auto)`;
+  const circles = row('', i => `<span class="cc">${car[i] || ''}</span>`).replace('<span class="comma">,', '<span class="comma">');  // πρόσθεση: πάνω από τον πρώτο αριθμό· αφαίρεση: κάτω από τον δεύτερο, γιατί σε αυτόν προστίθεται
+  const html = `<div class="grid" style="${cols}">` + (plus ? circles : '')
+    + row('', i => `<span>${top[i]}</span>`) + row(op, i => `<span>${low[i]}</span>`) + (help && !plus ? circles : '') + '<span class="line"></span>' + row('', i => out[i] ? out[i] : '<span></span>') + '</div>';
+  return { q: `${show(a, dec)} ${op} ${show(b, dec)}`, html, hints, full: `${show(a, dec)} ${op} ${show(b, dec)} = ${show(res, dec)}` };
+}
+
+// ---- κάθετος πολλαπλασιασμός (μονοψήφιος: κυκλάκια αν help· διψήφιος: μερικά γινόμενα, όπως στο βιβλίο)
+function times(a, b, help) {
+  const A = dig(a), M = dig(b), res = a * b, R = dig(res), W = Math.max(R.length, A.length, M.length), hints = {}, car = [];
+  let n = 1, rows = '';
+  const line = (P, shift, f) => { let h = '<span></span>'; for (let i = W - 1; i >= 0; i--) h += i - shift >= 0 && i - shift < P.length ? f(i - shift) : '<span></span>'; return h; };
+  const partial = (m, shift, name) => {
+    const P = dig(a * m), cells = []; let c = 0;
+    P.forEach((d, i) => {
+      if (i < A.length) {
+        const had = c, p = A[i] * m + had; c = Math.floor(p / 10);
+        hints[n] = `${name}${m} × ${A[i]}${had ? ` = ${m * A[i]}, και ${had} το κρατούμενο` : ''}.` + (c && i + 1 < A.length ? ' Γράφω το τελευταίο ψηφίο και κρατάω το άλλο.' : '');
+        cells[i] = cell(n++, d);
+        if (help && c && i + 1 < A.length) { hints[n] = `Από το ${p} κρατάω το ${c}: το γράφω πάνω από το επόμενο ψηφίο.`; car[i + 1] = `<i data-n="${n++}" data-a="${c}" class="c"></i>`; }
+      } else { hints[n] = 'Γράφω και το κρατούμενο που έμεινε.'; cells[i] = cell(n++, d); }
+    });
+    return line(P, shift, i => cells[i]);
+  };
+  if (M.length === 1) rows = partial(b, 0, '');
+  else {
+    rows = partial(M[0], 0, `Πρώτα με τις ${M[0]} μονάδες: `) + partial(M[1], 1, `Τώρα με τις ${M[1]} δεκάδες (γι’ αυτό αρχίζω μία θέση πιο αριστερά): `) + '<span class="line"></span>';
+    const P = [dig(a * M[0]), [0, ...dig(a * M[1])]], cells = []; let c = 0;
+    R.forEach((d, i) => { const x = P[0][i] || 0, y = P[1][i] || 0; hints[n] = `Προσθέτω τα δύο γινόμενα: ${x} + ${y}${c ? ' + 1 κρατούμενο' : ''}.`; c = x + y + c > 9 ? 1 : 0; cells[i] = cell(n++, d); });
+    rows += line(R, 0, i => cells[i]);
+  }
+  const html = `<div class="grid" style="grid-template-columns:repeat(${W + 1},auto)">` + (help ? line(A, 0, i => `<span class="cc">${car[i] || ''}</span>`) : '') + line(A, 0, i => `<span>${A[i]}</span>`)
+    + line(M, 0, i => `<span>${M[i]}</span>`).replace('<span></span>', '<span>×</span>') + '<span class="line"></span>' + rows + '</div>';
+  return { q: `${num(a)} × ${num(b)}`, html, hints, full: `${num(a)} × ${num(b)} = ${num(res)}` };
+}
+
+// ---- κάθετη διαίρεση όπως στα βιβλία Γ΄–Δ΄: ψηφίο πηλίκου → γινόμενο → αφαίρεση → κατεβάζω το επόμενο ψηφίο
+function divide(a, b) {
+  const D = String(a), W = D.length, hints = {}, q = []; let n = 1, pos = 0, cur = 0;
+  while (pos < W && cur < b) cur = cur * 10 + +D[pos++];  // τα πρώτα ψηφία που χωράνε τον διαιρέτη
+  // κάθε γραμμή: κελιά που τελειώνουν στη στήλη end (0 = πρώτο ψηφίο)
+  const line = (cells, end, sign = '') => { let h = ''; for (let i = -1; i < W; i++) { const k = i - (end - cells.length + 1); h += k >= 0 && k < cells.length ? cells[k] : `<span>${k === -1 ? sign : ''}</span>`; } return h; };
+  const bar = (len, end) => { let h = ''; for (let i = -1; i < W; i++) h += `<span class="${i > end - len - 1 && i <= end ? 'part' : ''}" style="height:4px"></span>`; return h; };
+  let body = line(D.split('').map(d => `<span>${d}</span>`), W - 1), first = true, tail = [];
+  for (;;) {
+    const k = Math.floor(cur / b), p = k * b, r = cur - p, end = pos - 1;
+    hints[n] = k ? `Πόσες φορές χωράει το ${b} στο ${cur}; ${k > 1 ? `Δοκίμασε: ${k - 1} × ${b} = ${(k - 1) * b}, ` : ''}${k < 9 ? `${k + 1} × ${b} = ${(k + 1) * b}${(k + 1) * b > cur ? ' (δεν χωράει)' : ''}` : ''}.` : `Το ${b} δεν χωράει στο ${cur}: γράφω 0 στο πηλίκο και κατεβάζω το επόμενο ψηφίο.`;
+    q.push(cell(n++, k));
+    if (k) {
+      if (!first) body += line(tail, end);
+      const P = String(p).split('').map(d => { hints[n] = `${k} × ${b}, και το γράφω κάτω από το ${cur}.`; return cell(n++, d); });
+      const Rm = String(r).split('').map(d => { hints[n] = `Αφαιρώ: ${cur} − ${p}.` + (pos < W ? ' Μετά κατεβάζω το επόμενο ψηφίο.' : ' Αυτό είναι το υπόλοιπο.'); return cell(n++, d); });
+      body += line(P, end, '−') + bar(Math.max(P.length, String(cur).length), end);
+      tail = Rm;
+    }
+    if (pos >= W) { body += line(tail, W - 1); return done(r); }
+    cur = r * 10 + +D[pos]; tail = tail.concat(`<span style="color:#1565c0">${D[pos]}</span>`); pos++; first = false;
+  }
+  function done(r) {
+    const Q = Math.floor(a / b);
+    return { q: `${num(a)} : ${num(b)}`, hints, full: `Πηλίκο ${num(Q)}${r ? `, υπόλοιπο ${r}` : ', τέλεια διαίρεση'}. Έλεγχος: ${num(Q)} × ${b}${r ? ' + ' + r : ''} = ${num(a)}`,
+      html: `<div class="div"><div class="grid" style="grid-template-columns:repeat(${W + 1},auto);margin-right:12px">${body}</div><div class="r"><div class="ds">${b}</div><div class="qs">${q.join('')}</div></div></div>` };
+  }
+}
+
+// ---- σχέδια για τα πρώτα σκαλοπάτια
+const RED = '#e53935', BLUE = '#1e88e5', GREEN = '#43a047';
+const dots = (n, c, x = 0) => `<span class="dots">${Array.from({ length: n }, (_, i) => `<span class="d${i >= n - x ? ' x' : ''}" style="background:${c}"></span>`).join('')}</span>`;
+function blocks(n, cross = 0) {  // δεκάδες = ράβδοι, μονάδες = κυβάκια· cross: πόσα σβήνονται
+  const t = Math.floor(n / 10), u = n % 10, ct = Math.floor(cross / 10), cu = cross % 10; let s = '';
+  for (let i = 0; i < t; i++) { const dim = i >= t - ct; for (let k = 0; k < 10; k++) s += `<rect x="${4 + i * 24}" y="${4 + k * 15}" width="17" height="14" fill="${dim ? '#e0e0e0' : BLUE}" stroke="#0d3c75"/>`; if (dim) s += `<path d="M${2 + i * 24} 156L${23 + i * 24} 4" stroke="#b71c1c" stroke-width="5"/>`; }
+  for (let k = 0; k < u; k++) { const dim = k >= u - cu, x = 14 + t * 24 + Math.floor(k / 5) * 24, y = 124 - k % 5 * 24; s += `<rect x="${x}" y="${y}" width="18" height="18" fill="${dim ? '#e0e0e0' : '#fb8c00'}" stroke="#7f3f00"/>`; if (dim) s += `<path d="M${x - 2} ${y + 20}L${x + 20} ${y - 2}" stroke="#b71c1c" stroke-width="4"/>`; }
+  const w = 24 + t * 24 + Math.ceil(u / 5) * 24;
+  return `<svg width="${w}" height="160" viewBox="0 0 ${w} 160" style="vertical-align:middle">${s}</svg>`;
+}
+const box = n => `<span class="bx">${n ? dots(n, GREEN).replace('class="dots"', 'style="display:contents"') : ''}</span>`;
+const rect = (r, c) => `<svg width="${c * 30 + 4}" height="${r * 30 + 4}" viewBox="0 0 ${c * 30 + 4} ${r * 30 + 4}">${Array.from({ length: r * c }, (_, i) => `<rect x="${2 + i % c * 30}" y="${2 + Math.floor(i / c) * 30}" width="28" height="28" fill="#90caf9" stroke="#0d3c75" stroke-width="2"/>`).join('')}</svg>`;
+const eq = (t, a, full, why) => ({ html: `${t} = ${cell(1, a, true)}`, full, why });
+
+// αριθμοί με ή χωρίς κρατούμενο
+const carries = (a, b) => { const A = dig(a), B = dig(b); return A.some((x, i) => x + (B[i] || 0) > 9); };
+const borrows = (a, b) => { const A = dig(a), B = dig(b); return B.some((y, i) => y > (A[i] || 0)); };
+const pair = (lo, hi, ok) => { for (;;) { const a = rnd(lo, hi), b = rnd(lo, hi); if (ok(a, b)) return [a, b]; } };
+
+const TOPICS = [
+  { name: 'Πρόσθεση', icon: '➕', rungs: [
+    { name: 'Μετράω μπαλάκια, ως 10', make: () => { const a = rnd(1, 6), b = rnd(1, 9 - a > 0 ? Math.min(6, 10 - a) : 1); return { q: 'Πόσα είναι όλα μαζί;', pic: dots(a, RED) + '<span class="op">+</span>' + dots(b, BLUE), ...eq(`${a} + ${b}`, a + b, `${a} + ${b} = ${a + b}`, `Μέτρα πρώτα τα κόκκινα (${a}) και συνέχισε με τα μπλε.`) }; } },
+    { name: 'Δεκάδες και μονάδες, ως 100', make: () => { const [a, b] = pair(11, 60, (a, b) => a + b <= 99); return { q: 'Μαζεύω δεκάδες και μονάδες.', pic: blocks(a) + '<span class="op"> + </span>' + blocks(b), ...eq(`${a} + ${b}`, a + b, `${a} + ${b} = ${a + b}`, `Πρώτα οι δεκάδες: ${Math.floor(a / 10)} και ${Math.floor(b / 10)}. Μετά οι μονάδες: ${a % 10} και ${b % 10}.`) }; } },
+    { name: 'Κάθετα, χωρίς κρατούμενο', make: () => column(...pair(11, 88, (a, b) => !carries(a, b) && a + b < 100), '+', false) },
+    { name: 'Κάθετα, με κυκλάκι για το κρατούμενο', make: () => column(...(Math.random() < .5 ? pair(14, 89, carries) : pair(114, 889, (a, b) => carries(a, b) && a + b < 1000)), '+', true) },
+    { name: 'Κάθετα, ως 10.000', make: () => column(...pair(1100, 7900, (a, b) => carries(a, b) && a + b < 10000), '+', false) },
+    { name: 'Με δεκαδικούς', make: () => { const d = rnd(1, 2); return column(...pair(d < 2 ? 12 : 120, d < 2 ? 480 : 4800, carries), '+', false, d); } },
+  ] },
+  { name: 'Αφαίρεση', icon: '➖', rungs: [
+    { name: 'Σβήνω μπαλάκια, ως 10', make: () => { const a = rnd(3, 10), b = rnd(1, a - 1); return { q: `Είχα ${a}. Σβήνω ${b}. Πόσα μένουν;`, pic: dots(a, RED, b), ...eq(`${a} − ${b}`, a - b, `${a} − ${b} = ${a - b}`, 'Μέτρα μόνο όσα δεν έχουν ✕.') }; } },
+    { name: 'Βγάζω δεκάδες και μονάδες, ως 100', make: () => { const [a, b] = pair(11, 99, (a, b) => a > b && !borrows(a, b)); return { q: `Από το ${a} βγάζω ${b}.`, pic: blocks(a, b), ...eq(`${a} − ${b}`, a - b, `${a} − ${b} = ${a - b}`, 'Μέτρα τις δεκάδες και τις μονάδες που δεν έχουν κόκκινη γραμμή.') }; } },
+    { name: 'Κάθετα, χωρίς κρατούμενο', make: () => column(...pair(11, 99, (a, b) => a - b > 9 && !borrows(a, b)), '−', false) },
+    { name: 'Κάθετα, με κυκλάκι για το κρατούμενο', make: () => column(...(Math.random() < .5 ? pair(12, 98, (a, b) => a - b > 0 && borrows(a, b)) : pair(112, 986, (a, b) => a - b > 9 && borrows(a, b))), '−', true) },
+    { name: 'Κάθετα, ως 10.000', make: () => column(...pair(1012, 9876, (a, b) => a - b > 99 && borrows(a, b)), '−', false) },
+    { name: 'Με δεκαδικούς', make: () => { const d = rnd(1, 2); return column(...pair(d < 2 ? 12 : 120, d < 2 ? 480 : 4800, (a, b) => a - b > 10 && borrows(a, b)), '−', false, d); } },
+  ] },
+  { name: 'Πολλαπλασιασμός', icon: '✖️', rungs: [
+    { name: 'Ίδιες ομάδες', make: () => { const a = rnd(2, 5), b = rnd(2, 5); return { q: `${a} κουτιά. Κάθε κουτί έχει ${b}. Πόσα είναι όλα;`, pic: box(b).repeat(a), ...eq(`${a} × ${b}`, a * b, `${a} × ${b} = ${a * b}`, Array(a).fill(b).join(' + ')) }; } },
+    { name: 'Σειρές με τετραγωνάκια', make: () => { const a = rnd(3, 9), b = rnd(3, 9); return { q: `${a} σειρές, ${b} στην κάθε μία.`, pic: rect(a, b), ...eq(`${a} × ${b}`, a * b, `${a} × ${b} = ${a * b}`, `Ξέρεις πόσο κάνει ${a - 1} × ${b}; Κάνει ${(a - 1) * b}. Βάλε άλλη μία σειρά, ${b} ακόμα.`) }; } },
+    { name: 'Κάθετα με μονοψήφιο, με κυκλάκι', make: () => times(rnd(13, 98), rnd(2, 9), true) },
+    { name: 'Κάθετα με μονοψήφιο, μεγάλοι αριθμοί', make: () => times(rnd(124, 987), rnd(3, 9), false) },
+    { name: 'Κάθετα με διψήφιο', make: () => times(Math.random() < .6 ? rnd(23, 98) : rnd(123, 487), rnd(1, 8) * 10 + rnd(2, 9), false) },
+  ] },
+  { name: 'Διαίρεση', icon: '➗', rungs: [
+    { name: 'Μοιράζω σε κουτιά', make: () => { const b = rnd(2, 5), k = rnd(1, 5); return { q: `Μοιράζω ${b * k} μπάλες σε ${b} κουτιά, ίσα. Πόσες θα έχει το καθένα;`, pic: dots(b * k, GREEN) + '<br>' + box(0).repeat(b), ...eq(`${b * k} : ${b}`, k, `${b * k} : ${b} = ${k}`, `Βάζω από μία μπάλα σε κάθε κουτί: φεύγουν ${b}. Πόσες φορές μπορώ να το κάνω;`) }; } },
+    { name: 'Ίσες σειρές, και τι περισσεύει', make: () => { const b = rnd(3, 8), k = rnd(2, 6), r = rnd(1, b - 1), a = b * k + r; return { q: `${a} παιδιά μπαίνουν σε σειρές των ${b}.`, pic: `<svg width="${b * 34}" height="${(k + 1) * 34}" viewBox="0 0 ${b * 34} ${(k + 1) * 34}">${Array.from({ length: a }, (_, i) => `<circle cx="${17 + i % b * 34}" cy="${17 + Math.floor(i / b) * 34}" r="13" fill="${i < b * k ? BLUE : '#fb8c00'}" stroke="#1b2b4b" stroke-width="2"/>`).join('')}</svg>`, html: `Γεμάτες σειρές: ${cell(1, k, true)}<br>Περισσεύουν: ${cell(2, r, true)}`, hints: { 1: 'Μέτρα μόνο τις μπλε σειρές, που είναι γεμάτες.', 2: 'Είναι τα πορτοκαλί. Το υπόλοιπο είναι πάντα μικρότερο από τον διαιρέτη.' }, full: `${a} : ${b} = ${k} και υπόλοιπο ${r}` }; } },
+    { name: 'Κάθετα με μονοψήφιο, τέλεια', make: () => { const b = rnd(2, 9); return divide(b * rnd(12, 99), b); } },
+    { name: 'Κάθετα με μονοψήφιο, με υπόλοιπο', make: () => { const b = rnd(3, 9); return divide(b * rnd(24, 480) + rnd(1, b - 1), b); } },
+    { name: 'Κάθετα με διψήφιο διαιρέτη', make: () => { const b = rnd(12, 45); return divide(b * rnd(12, 210) + rnd(0, b - 1), b); } },
+  ] },
+];
+
+// «Βάζω δικούς μου αριθμούς»
+function solve(a, op, b) {
+  if (!(a > 0 && b > 0) || a > 99999 || b > 99999) return 'Γράψε δύο αριθμούς, από 1 ως 99.999.';
+  if (op === '+') return column(Math.max(a, b), Math.min(a, b), '+', true);
+  if (op === '−') return a < b ? 'Στην αφαίρεση ο πρώτος αριθμός είναι ο μεγαλύτερος.' : column(a, b, '−', true);
+  if (b > 99) return 'Εδώ ο δεύτερος αριθμός φτάνει ως το 99.';
+  if (op === ':') return a < b ? 'Στη διαίρεση ο πρώτος αριθμός (διαιρετέος) είναι ο μεγαλύτερος.' : divide(a, b);
+  return times(a, b, b < 10);
+}
+function own(box, one) {
+  box.innerHTML = '<h2>Ή βάλε δικούς σου αριθμούς</h2><div id="own"><input id="ownA" inputmode="numeric" maxlength="5" aria-label="πρώτος αριθμός" placeholder="347"><span id="ownOps">' + ['+', '−', '×', ':'].map((o, i) => `<button data-o="${o}" class="${i === 2 ? 'on' : ''}">${o}</button> `).join('') + '</span><input id="ownB" inputmode="numeric" maxlength="5" aria-label="δεύτερος αριθμός" placeholder="26"><button id="ownGo">Πάμε ▶</button><div id="ownMsg"></div></div>';
+  const $ = id => document.getElementById(id); let op = '×';
+  $('ownOps').onclick = e => { const b = e.target.closest('button'); if (!b) return; op = b.dataset.o; $('ownOps').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+  const go = () => { const x = solve(+$('ownA').value, op, +$('ownB').value); if (typeof x === 'string') { $('ownMsg').textContent = x; return; } $('ownMsg').textContent = ''; document.activeElement.blur(); one('Οι δικοί μου αριθμοί', x); };
+  $('ownGo').onclick = go;
+  ['ownA', 'ownB'].forEach(id => { $(id).oninput = () => { $(id).value = $(id).value.replace(/\D/g, ''); }; $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); id === 'ownA' && !$('ownB').value ? $('ownB').focus() : go(); } }; });
+}
+
+if (typeof document !== 'undefined') Askisi.start({ title: 'Πράξεις βήμα βήμα', icon: '🧮', topics: TOPICS, extra: own,
+  intro: 'Λύνεις μία πράξη τη φορά, ένα ψηφίο τη φορά. Όσο τα βρίσκεις, οι πράξεις δυσκολεύουν.',
+  grades: [
+    { name: 'Α΄', path: [[0, 0, 0, 1], [1, 0, 0, 1]] },
+    { name: 'Β΄', path: [[0, 0, 1, 3], [1, 0, 1, 2], [2, 0, 0, 1], [3, 0, 0, 0]] },
+    { name: 'Γ΄', path: [[0, 0, 1, 4], [1, 0, 1, 4], [2, 0, 1, 3], [3, 0, 1, 3]] },
+    { name: 'Δ΄', path: [[0, 1, 2, 5], [1, 1, 2, 5], [2, 1, 2, 4], [3, 1, 2, 4]] },
+    { name: 'Ε΄', path: [[0, 1, 4, 5], [1, 1, 4, 5], [2, 1, 3, 4], [3, 1, 3, 4]] },
+    { name: 'ΣΤ΄', path: [[0, 1, 4, 5], [1, 1, 4, 5], [2, 1, 3, 4], [3, 1, 3, 4]] },
+  ] });
+
+// αυτοέλεγχος: τα ψηφία στα κουτάκια δίνουν το σωστό αποτέλεσμα, και κάθε κουτάκι έχει βοήθεια
+{
+  const cells = x => [...x.html.matchAll(/data-n="(\d+)" data-a="(\d+)"( class="c")?/g)].map(m => ({ n: +m[1], a: m[2], c: !!m[3] })).sort((p, q) => p.n - q.n);
+  const val = (l, k) => +l.slice(-k).map(c => c.a).reverse().join('');
+  for (let i = 0; i < 300; i++) {
+    const a = rnd(10, 9999), b = rnd(1, a), m = rnd(2, 99), D = rnd(100, 99999), d = rnd(2, 99);
+    for (const [x, want] of [[column(a, b, '+', true), a + b], [column(a, b, '−', true), a - b]]) { const l = cells(x).filter(c => !c.c); console.assert(val(l, l.length) === want, x.q); console.assert(cells(x).every(c => x.hints[c.n]), 'βοήθεια', x.q); }
+    const t = cells(times(a, m, false)); console.assert(val(t, String(a * m).length) === a * m, 'times', a, m);
+    const v = divide(D, d), qs = v.html.split('class="qs"')[1]; console.assert(+cells({ html: qs }).map(c => c.a).join('') === Math.floor(D / d), 'divide', D, d); console.assert(cells(v).every(c => v.hints[c.n]));
+  }
+}
+</script>
+</body>
+</html>

@@ -21,6 +21,7 @@
   .box h2 { color: #ffb347; font-size: 18px; margin-bottom: 10px; }
   .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
   .opts.lv { grid-template-columns: repeat(4, 1fr); }
+  .opt.auto { grid-column: 1 / -1; }
   /* χρώμα δυσκολίας στο πάνω περίγραμμα: πράσινο εύκολο, πορτοκαλί μέτριο, κόκκινο δύσκολο */
   .opt.t0 { border-top-color: #66bb6a; } .opt.t1 { border-top-color: #ffa726; } .opt.t2 { border-top-color: #ef5350; }
   .opt .lvt { font-size: 13px; font-weight: bold; }
@@ -102,6 +103,7 @@
 <div id="hand" hidden>👆</div>
 
 <script src="sounds.js"></script>
+<script src="askisi.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const rnd = n => Math.floor(Math.random() * n);
@@ -162,11 +164,13 @@ function parts(total, s, want) {
 }
 
 // ---- ρυθμίσεις
-const cfg = { mode: 'pay', lvl: '1', coins: true, cents: false };
+// «Αυτόματα»: πληρώνω → δίνω ρέστα → λεπτά [παιχνίδι, επίπεδο, με λεπτά;]· ανεβοκατεβαίνει μόνο του με τη σκάλα του askisi.js, ποτέ με τον χρόνο
+const AUTO = [['pay', 1], ['pay', 2], ['pay', 3], ['change', 1], ['change', 2], ['change', 4], ['change', 5], ['pay', 1, true], ['change', 1, true], ['change', 4, true]];
+const cfg = { mode: 'pay', lvl: 'auto', coins: true, cents: false };
 { const h = (window.START_HASH || location.hash).slice(1); if (h === 'resta') cfg.mode = 'change'; }  // από την αρχική: xrimata.html#plirono / #resta
 // τέσσερα σε κάθε σειρά: 1 2 3 4 · 5 6 7 8 · 9 10 🎲 📈 — η δυσκολία γραμμένη σε κάθε κουμπί και με χρώμα
 const tile = (v, t, d, cls = '') => `<div class="opt ${cls}" data-v="${v}"><span class="t">${t}</span><br><span class="d">${d}</span></div>`;
-$('lvls').innerHTML = LV.map(([t, k], i) => tile(String(i + 1), i + 1,
+$('lvls').innerHTML = tile('auto', '✨ Αυτόματα', 'ξεκινά εύκολα και αλλάζει μόνο του: σωστά → λίγο πιο δύσκολα, λάθος → λίγο πιο εύκολα', 'auto') + LV.map(([t, k], i) => tile(String(i + 1), i + 1,
   `<span class="lvt">${TIERS[t][0]}</span> · ${TIERS[t][1]}–${TIERS[t][2]} €<br>${k} ${k > 1 ? 'προϊόντα' : 'προϊόν'}${i ? '' : ' · μαθαίνω'}`, 't' + t)).join('')
   + tile('rand', '🎲', 'τυχαία<br>0–100 €') + tile('all', '📈', 'από την αρχή<br>ως το τέλος · 1→10');
 document.querySelectorAll('.opts[data-k]').forEach(box => {
@@ -179,8 +183,10 @@ document.querySelectorAll('.opts[data-k]').forEach(box => {
 });
 $('money').addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; cfg[o.dataset.t] = !cfg[o.dataset.t]; o.classList.toggle('on', cfg[o.dataset.t]); });
 
-const denoms = () => [...NOTES, ...(cfg.coins ? COINS : []), ...(cfg.cents ? CENTS : [])];  // από το μεγαλύτερο
-const step = () => cfg.cents ? 10 : cfg.coins ? 100 : 500;  // το μικρότερο ποσό που μπορεί να δοθεί
+let G = null;
+const money = () => G && G.sk ? { coins: true, cents: AUTO[G.sk.r][2] } : cfg;
+const denoms = () => [...NOTES, ...(money().coins ? COINS : []), ...(money().cents ? CENTS : [])];  // από το μεγαλύτερο
+const step = () => money().cents ? 10 : money().coins ? 100 : 500;  // το μικρότερο ποσό που μπορεί να δοθεί
 // ένα ποσό σε κομμάτια· greedy: όσο λιγότερα κομμάτια γίνεται (το ευρώ το επιτρέπει)
 function split(a, ds, greedy) {
   const out = [];
@@ -189,19 +195,19 @@ function split(a, ds, greedy) {
 }
 
 // ---- παιχνίδι
-let G = null;
 // lvl 0 = τυχαία (κάθε αγορά από άλλο επίπεδο)· all = 1→10 στη σειρά, χωρίς στάση ανάμεσα
-const rounds = () => G.lvl ? ROUNDS : 10;
-function start(lvl, all = false) {
+const rounds = () => G.lvl && !G.sk ? ROUNDS : 10;
+function start(lvl, all = false, sk = null) {
   snd('unlock');
-  G = { lvl, all, round: 0, wrong: 0, done: 0, lock: false, demo: lvl === 1 };
+  G = { lvl, all, sk, round: 0, wrong: 0, done: 0, lock: false, demo: lvl === 1 };
   $('hand').hidden = true;
   $('setup').style.display = 'none'; $('play').classList.add('on'); $('toSetup').hidden = false;
   round();
   if (G.demo) demo();
 }
 function round() {
-  G.pay = cfg.mode === 'mix' ? Math.random() < .5 : cfg.mode === 'pay';  // «Και τα δύο»: κάθε γύρος στην τύχη
+  if (G.sk) { G.lvl = AUTO[G.sk.r][1]; G.pay = AUTO[G.sk.r][0] === 'pay'; G.wrong0 = G.wrong; }
+  else G.pay = cfg.mode === 'mix' ? Math.random() < .5 : cfg.mode === 'pay';  // «Και τα δύο»: κάθε γύρος στην τύχη
   const L = G.lvl || 1 + rnd(LEVELS), [t, k] = LV[L - 1], s = step(), lo = TIERS[t][1] * 100, hi = TIERS[t][2] * 100, n = (hi - lo) / s, pay = G.pay;
   const price = Math.max(lo + s * (pay ? 1 + rnd(n) : 1 + rnd(n - 1 || 1)), Math.min(k * s, hi - (pay ? 0 : s)));  // ≥ ένα ελάχιστο ποσό για κάθε προϊόν  // ρέστα: η τιμή μικρότερη από το πιο μεγάλο χαρτονόμισμα που δίνει ο πελάτης
   const ds = denoms();
@@ -213,7 +219,7 @@ function round() {
     : `<div id="prod"><span class="em">${items[0][0][0]}</span>${items[0][0][1]}</div><div class="tag" id="price">${fmt(price)}</div>`;
   Object.assign(G, { price, lock: false });
   const head = (t, extra = '') => `<h3><span>${t}</span><span class="sum" id="sum"></span>${extra}</h3>`;
-  const stat = `<span class="stat">${G.lvl ? `📈 ${G.lvl}${G.all ? '/' + LEVELS : ''}. ${lvName(G.lvl)}` : '🎲 Τυχαία'} · ${G.demo ? 'δες πώς παίζεται' : `αγορά ${G.round + 1}/${rounds()}`}</span>`;
+  const stat = `<span class="stat">${G.sk ? '✨ Αυτόματα' : G.lvl ? `📈 ${G.lvl}${G.all ? '/' + LEVELS : ''}. ${lvName(G.lvl)}` : '🎲 Τυχαία'} · ${G.demo ? 'δες πώς παίζεται' : `αγορά ${G.round + 1}/${rounds()}`}</span>`;
   if (pay) {
     G.target = price;
     G.exact = split(price, ds, false);
@@ -254,7 +260,7 @@ function check() {
     m.className = 'good'; m.textContent = pay ? '✅ Σωστά! Πλήρωσες ακριβώς ' + fmt(s) : '✅ Σωστά! Τα ρέστα είναι ' + fmt(s);
     snd('correct'); sparks($('tray')); G.lock = true;
     if (G.demo) return;
-    G.round++; G.done++;
+    G.round++; G.done++; if (G.sk) G.sk.done(G.wrong === G.wrong0);
     setTimeout(() => {
       if (G.round < rounds()) round();
       else if (G.all && G.lvl < LEVELS) { G.lvl++; G.round = 0; round(); $('msg').className = 'good'; $('msg').textContent = `📈 Επίπεδο ${G.lvl}: ${lvName(G.lvl)}!`; snd('bigCorrect'); }
@@ -309,17 +315,17 @@ function sparks(el) {
 }
 function end() {
   snd('bigCorrect');
-  const stars = G.wrong === 0 ? 3 : G.wrong <= (G.all ? 10 : 2) ? 2 : 1, lvl = G.lvl, all = G.all, next = lvl && !all && lvl < LEVELS;
+  const stars = G.wrong === 0 ? 3 : G.wrong <= (G.all ? 10 : 2) ? 2 : 1, lvl = G.lvl, all = G.all, sk = G.sk, next = lvl && !all && !sk && lvl < LEVELS;
   const o = document.createElement('div'); o.className = 'over';
   o.innerHTML = `<div class="big">🎉 Μπράβο!</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
-    <div style="font-size:22px">${all ? 'Από την αρχή ως το τέλος' : lvl ? `Επίπεδο ${lvl} · ${lvName(lvl)}` : 'Τυχαία'}: ${G.done} ${{ pay: 'αγορές', change: 'φορές ρέστα' }[cfg.mode] || 'γύροι'} · ${G.wrong ? G.wrong + (G.wrong === 1 ? ' λάθος' : ' λάθη') : 'χωρίς λάθος!'}</div>`
-    + (next ? `<button class="go" id="next">▶ Επίπεδο ${lvl + 1}: ${lvName(lvl + 1)}</button>` : lvl === LEVELS ? '<div class="big">🏆 Πέρασες και τα 10 επίπεδα!</div>' : '')
-    + `<button class="go" id="again" style="${next ? 'background:#607d8b;box-shadow:0 5px 0 #37474f' : ''}">↺ Ξανά το ίδιο</button>`;
+    <div style="font-size:22px">${sk ? 'Αυτόματα' : all ? 'Από την αρχή ως το τέλος' : lvl ? `Επίπεδο ${lvl} · ${lvName(lvl)}` : 'Τυχαία'}: ${G.done} ${(!sk && { pay: 'αγορές', change: 'φορές ρέστα' }[cfg.mode]) || 'γύροι'} · ${G.wrong ? G.wrong + (G.wrong === 1 ? ' λάθος' : ' λάθη') : 'χωρίς λάθος!'}</div>`
+    + (next ? `<button class="go" id="next">▶ Επίπεδο ${lvl + 1}: ${lvName(lvl + 1)}</button>` : lvl === LEVELS && !sk ? '<div class="big">🏆 Πέρασες και τα 10 επίπεδα!</div>' : '')
+    + `<button class="go" id="again" style="${next ? 'background:#607d8b;box-shadow:0 5px 0 #37474f' : ''}">${sk ? '▶ Συνέχισε από εδώ' : '↺ Ξανά το ίδιο'}</button>`;
   document.body.appendChild(o);
-  $('again').onclick = () => { o.remove(); start(all ? 1 : lvl, all); };
+  $('again').onclick = () => { o.remove(); start(sk ? 0 : all ? 1 : lvl, all, sk); };
   if (next) $('next').onclick = () => { o.remove(); start(lvl + 1); };
 }
-$('go').onclick = () => cfg.lvl === 'rand' ? start(0) : cfg.lvl === 'all' ? start(1, true) : start(+cfg.lvl);
+$('go').onclick = () => cfg.lvl === 'auto' ? (lo => start(1, false, Askisi.skala([[0, lo, lo, AUTO.length - 1]])))(cfg.mode === 'change' ? 3 : 0) : cfg.lvl === 'rand' ? start(0) : cfg.lvl === 'all' ? start(1, true) : start(+cfg.lvl);
 $('toSetup').onclick = () => { G = null; $('hand').hidden = true; document.querySelectorAll('.over').forEach(o => o.remove()); $('play').classList.remove('on'); $('setup').style.display = ''; $('toSetup').hidden = true; };
 
 // αυτοέλεγχος: κάθε ποσό σπάει σωστά σε κομμάτια, με όλους τους συνδυασμούς ρυθμίσεων

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<script src="keypick.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κλάσματα</title>
+<script src="icons.js"></script>
+<script src="emoji.js"></script>
+<script src="keys.js"></script>
+</head>
+<body>
+<script src="sounds.js"></script>
+<script src="askisi.js"></script>
+<script>
+const { rnd, pick, cell, fr } = Askisi;
+const gcd = (a, b) => b ? gcd(b, a % b) : a, C1 = '#ef6c00', C2 = '#1e88e5';
+// μπάρα κομμένη σε n ίσα κομμάτια, m χρωματισμένα (από τη θέση from)
+const bar = (m, n, c = C1, from = 0, m2 = 0) => `<svg width="560" height="58" viewBox="0 0 560 58" style="display:block;margin:5px auto">${Array.from({ length: n }, (_, i) => `<rect x="${3 + i * 554 / n}" y="3" width="${554 / n}" height="52" fill="${i >= from && i < from + m ? c : i >= from + m && i < from + m + m2 ? C2 : '#fff'}" stroke="#1b2b4b" stroke-width="3"/>`).join('')}</svg>`;
+const pie = (m, n) => { const p = i => { const a = i / n * 2 * Math.PI - Math.PI / 2; return `${(110 + 100 * Math.cos(a)).toFixed(1)} ${(110 + 100 * Math.sin(a)).toFixed(1)}`; };
+  return `<svg width="220" height="220" viewBox="0 0 220 220">${Array.from({ length: n }, (_, i) => `<path d="M110 110L${p(i)}A100 100 0 0 1 ${p(i + 1)}z" fill="${i < m ? C1 : '#fff'}" stroke="#1b2b4b" stroke-width="3"/>`).join('')}</svg>`; };
+const F = (n, a, b) => fr(cell(n, a, true), cell(n + 1, b, true));
+const proper = (lo, hi) => { const n = rnd(lo, hi); return [rnd(1, n - 1), n]; };
+const ONE = ['', '', 'δεύτερο', 'τρίτο', 'τέταρτο', 'πέμπτο', 'έκτο', 'έβδομο', 'όγδοο', 'ένατο', 'δέκατο'], NUM = ['', 'ένα', 'δύο', 'τρία', 'τέσσερα', 'πέντε', 'έξι', 'επτά', 'οκτώ', 'εννέα'];
+const say = (m, n) => NUM[m] + ' ' + (m === 1 ? ONE[n] : ONE[n].replace(/ο$/, 'α'));
+
+const read = pic => () => { const [m, n] = proper(2, 8); return { pic: pic(m, n), q: 'Ποιο κλάσμα είναι χρωματισμένο;', html: F(1, m, n), hints: { 1: 'Πάνω (αριθμητής): πόσα κομμάτια είναι χρωματισμένα.', 2: 'Κάτω (παρονομαστής): σε πόσα ίσα κομμάτια κόπηκε όλο. Μέτρα και τα άσπρα.' }, full: say(m, n) }; };
+const name = () => { const [m, n] = proper(3, 9), a = fr(m, n); return { q: `Πώς γράφεται το <mark>${say(m, n)}</mark>;`, opts: [...new Set([a, fr(n, m), fr(m, n + 1), fr(m === 1 ? 2 : m - 1, n)])], a, why: 'Πρώτα λέμε πόσα κομμάτια πήραμε (πάνω) και μετά τι κομμάτια είναι (κάτω).', full: `${a} = ${say(m, n)}` }; };
+const LT = 'είναι μικρότερο από', EQ = 'είναι ίσο με', GT = 'είναι μεγαλύτερο από';
+const cmp = (gen, draw) => () => { const [a, b, c, d, why] = gen(), x = a * d - b * c; return { pic: draw ? bar(a, b) + bar(c, d, C2) : '', q: `Το ${fr(a, b)} … ${fr(c, d)}`, opts: [LT, EQ, GT], a: x < 0 ? LT : x ? GT : EQ, why, full: `${fr(a, b)} ${x < 0 ? '&lt;' : x ? '&gt;' : '='} ${fr(c, d)}` }; };
+const sameDen = () => { const n = rnd(3, 9), a = rnd(1, n - 1); let b; do b = rnd(1, n - 1); while (b === a); return [a, n, b, n, 'Τα κομμάτια είναι ίδια. Κοίτα μόνο πόσα είναι.']; };
+const sameNum = () => { const m = rnd(1, 4), a = rnd(m + 1, 9); let b; do b = rnd(m + 1, 10); while (b === a); return [m, a, m, b, 'Όσο πιο πολλά κομμάτια κόβω, τόσο πιο μικρό βγαίνει το καθένα.']; };
+const diff = () => { const [a, b] = proper(2, 6); if (Math.random() < .25) { const k = rnd(2, 3); return [a, b, a * k, b * k, `Πολλαπλασίασε πάνω και κάτω με το ${k}.`]; } let c, d; do [c, d] = proper(2, 8); while (d === b); return [a, b, c, d, `Κάνε τα ομώνυμα: ${fr(a * d, b * d)} και ${fr(c * b, d * b)}.`]; };
+const equal = draw => () => { let [a, b] = proper(2, draw ? 5 : 9); const g = gcd(a, b); a /= g; b /= g; const k = rnd(2, draw ? 3 : 6); return { pic: draw ? bar(a, b) + bar(a * k, b * k, C2) : '', q: 'Ισοδύναμα κλάσματα: ίδιο μέρος, άλλα κομμάτια.', html: `${fr(a, b)} = ${fr(cell(1, a * k, true), b * k)}`, why: `Το ${b} έγινε ${b * k}: πολλαπλασιάστηκε με το ${k}. Κάνε το ίδιο και πάνω.`, full: `Πολλαπλασίασα πάνω και κάτω με το ${k}.` }; };
+const simple = () => { let a, b; do [a, b] = proper(2, 8); while (gcd(a, b) > 1); const k = rnd(2, 6); return { q: 'Απλοποίησε το κλάσμα όσο γίνεται.', html: `${fr(a * k, b * k)} = ${F(1, a, b)}`, why: `Διαίρεσε πάνω και κάτω με τον μεγαλύτερο αριθμό που τους διαιρεί και τους δύο: το ${k}.`, full: `${a * k} : ${k} = ${a} και ${b * k} : ${k} = ${b}` }; };
+const like = (draw, minus) => () => { const n = rnd(4, draw ? 9 : 12); let a = rnd(1, n - 2), b = rnd(1, n - 1 - a); if (minus) a += b;
+  return { pic: draw ? (minus ? bar(a, n) : bar(a, n, C1, 0, b)) : '', q: draw && minus ? `Από τα ${a} κομμάτια βγάζω ${b}.` : 'Τα κομμάτια είναι ίδια (ομώνυμα).', html: `${fr(a, n)} ${minus ? '−' : '+'} ${fr(b, n)} = ${F(1, minus ? a - b : a + b, n)}`, hints: { 1: `${a} ${minus ? '−' : '+'} ${b} κομμάτια.`, 2: `Τα κομμάτια δεν άλλαξαν μέγεθος: κάτω μένει ${n}.` }, full: 'Ο παρονομαστής μένει ίδιος.' }; };
+const unlike = (draw, minus) => () => { let b, d; do { b = rnd(2, draw ? 4 : 7); d = rnd(2, draw ? 5 : 8); } while (b === d || (draw && b * d > 12)); const L = b * d / gcd(b, d); let a, c; do { a = rnd(1, b - 1); c = rnd(1, d - 1); } while (minus ? a * L / b <= c * L / d : draw && a * L / b + c * L / d > L);
+  const A = a * L / b, B = c * L / d, r = minus ? A - B : A + B;
+  return { pic: draw ? bar(a, b) + bar(c, d, C2) : '', q: `${fr(a, b)} ${minus ? '−' : '+'} ${fr(c, d)}<br><span class="sm">Πρώτα κόβω και τα δύο σε ${L} ίσα κομμάτια.</span>`, html: `${fr(cell(1, A, true), L)} ${minus ? '−' : '+'} ${fr(cell(2, B, true), L)} = ${fr(cell(3, r, true), L)}`,
+    hints: { 1: `Το ${b} έγινε ${L}: επί ${L / b}. Άρα ${a} × ${L / b}.`, 2: `Το ${d} έγινε ${L}: επί ${L / d}. Άρα ${c} × ${L / d}.`, 3: `Τώρα είναι ομώνυμα: ${A} ${minus ? '−' : '+'} ${B}.` }, full: `${fr(a, b)} ${minus ? '−' : '+'} ${fr(c, d)} = ${fr(r, L)}` }; };
+const mulInt = () => { const n = rnd(3, 9), a = rnd(1, 2), k = rnd(2, Math.max(2, Math.floor(n / a))); return { pic: a * k <= n ? bar(a * k, n) : '', q: `${k} φορές το ${fr(a, n)}`, html: `${k} × ${fr(a, n)} = ${F(1, a * k, n)}`, hints: { 1: `${k} × ${a} κομμάτια.`, 2: `Τα κομμάτια μένουν ίδια: ${n}.` }, full: Array(k).fill(fr(a, n)).join(' + ') + ' = ' + fr(a * k, n) }; };
+const mulFr = () => { const [a, b] = proper(2, 5), [c, d] = proper(2, 5), u = 40, W = d * u, H = b * u; let s = ''; for (let y = 0; y < b; y++) for (let x = 0; x < d; x++) s += `<rect x="${3 + x * u}" y="${3 + y * u}" width="${u}" height="${u}" fill="${y < a && x < c ? C1 : y < a || x < c ? '#ffe0b2' : '#fff'}" stroke="#1b2b4b" stroke-width="2.5"/>`;
+  return { pic: `<svg width="${W + 6}" height="${H + 6}" viewBox="0 0 ${W + 6} ${H + 6}">${s}</svg>`, q: `Τα ${fr(a, b)} από τα ${fr(c, d)}: το έντονο μέρος.`, html: `${fr(a, b)} × ${fr(c, d)} = ${F(1, a * c, b * d)}`, hints: { 1: `Πάνω με πάνω: ${a} × ${c}.`, 2: `Κάτω με κάτω: ${b} × ${d}. Τόσα είναι όλα τα κομμάτια.` }, full: 'Πολλαπλασιάζω πάνω με πάνω και κάτω με κάτω.' }; };
+const divSame = () => { const n = rnd(4, 10), c = rnd(1, 3), k = rnd(2, 5); if (c * k > n) return divSame(); return { pic: bar(c * k, n) + bar(c, n, C2), q: `Πόσες φορές χωράει το ${fr(c, n)} στο ${fr(c * k, n)};`, html: `${fr(c * k, n)} : ${fr(c, n)} = ${cell(1, k, true)}`, why: `Τα κομμάτια είναι ίδια: πόσες φορές χωράνε τα ${c} στα ${c * k};`, full: `${c * k} : ${c} = ${k}` }; };
+const divInv = () => { const [a, b] = proper(2, 6); let c, d; do [c, d] = proper(2, 6); while (c === d); return { q: 'Αντιστρέφω το δεύτερο κλάσμα και πολλαπλασιάζω.', html: `${fr(a, b)} : ${fr(c, d)} = ${fr(a, b)} × ${F(1, d, c)} = ${F(3, a * d, b * c)}`, hints: { 1: `Το ${fr(c, d)} γίνεται ανάποδα: πάνω το ${d}.`, 2: `Κάτω το ${c}.`, 3: `Πάνω με πάνω: ${a} × ${d}.`, 4: `Κάτω με κάτω: ${b} × ${c}.` }, full: `${fr(a, b)} : ${fr(c, d)} = ${fr(a * d, b * c)}` }; };
+const grid100 = n => `<svg width="230" height="230" viewBox="0 0 230 230">${Array.from({ length: 100 }, (_, i) => `<rect x="${5 + i % 10 * 22}" y="${5 + Math.floor(i / 10) * 22}" width="22" height="22" fill="${i < n ? C1 : '#fff'}" stroke="#1b2b4b" stroke-width="1.5"/>`).join('')}</svg>`;
+const pct = () => { const n = rnd(1, 9) * 10 + (Math.random() < .5 ? rnd(1, 9) : 0); return { pic: grid100(n), q: 'Από τα 100 τετραγωνάκια, πόσα είναι χρωματισμένα;', html: `${fr(cell(1, n, true), 100)} = ${cell(2, n, true)} %`, hints: { 1: 'Κάθε γεμάτη σειρά έχει 10.', 2: 'Το % σημαίνει «στα εκατό».' }, full: `${fr(n, 100)} = 0,${String(n).padStart(2, '0')} = ${n}%` }; };
+const toPct = () => { const [a, b] = pick([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10], [1, 20], [7, 20], [1, 25], [3, 25], [1, 50], [9, 50]]), k = 100 / b; return { q: 'Κάνε το κλάσμα ποσοστό.', html: `${fr(a, b)} = ${fr(cell(1, a * k, true), 100)} = ${cell(2, a * k, true)} %`, hints: { 1: `Το ${b} έγινε 100: επί ${k}. Κάνε το ίδιο και πάνω.`, 2: 'Όσα είναι στα 100, τόσο τοις εκατό.' }, full: `${fr(a, b)} = ${a * k}%` }; };
+const dec = () => { const h = Math.random() < .5, n = h ? rnd(1, 99) : rnd(1, 9), D = h ? 100 : 10, s = '0,' + String(n).padStart(h ? 2 : 1, '0'); return { q: 'Γράψε τον δεκαδικό σαν κλάσμα.', html: `${s} = ${fr(cell(1, n, true), cell(2, D, true))}`, hints: { 1: 'Πάνω γράφω τα ψηφία μετά το κόμμα, χωρίς μηδενικά μπροστά.', 2: h ? 'Δύο ψηφία μετά το κόμμα: εκατοστά.' : 'Ένα ψηφίο μετά το κόμμα: δέκατα.' }, full: `${s} = ${n} ${h ? (n === 1 ? 'εκατοστό' : 'εκατοστά') : (n === 1 ? 'δέκατο' : 'δέκατα')}` }; };
+
+Askisi.start({ title: 'Κλάσματα', icon: '🍕', intro: 'Κόβεις πίτες και μπάρες σε ίσα κομμάτια. Μετά κάνεις τις ίδιες πράξεις μόνο με αριθμούς.',
+  topics: [
+    { name: 'Διαβάζω το κλάσμα', icon: '🍕', rungs: [{ name: 'Στην πίτα', make: read(pie) }, { name: 'Στη μπάρα', make: read((m, n) => bar(m, n)) }, { name: 'Από λέξεις σε αριθμούς', make: name }] },
+    { name: 'Συγκρίνω', icon: '⚖️', rungs: [{ name: 'Ίδια κομμάτια (ομώνυμα)', make: cmp(sameDen, true) }, { name: 'Ίδιος αριθμητής', make: cmp(sameNum, true) }, { name: 'Διαφορετικά κομμάτια, με μπάρες', make: cmp(diff, true) }, { name: 'Διαφορετικά κομμάτια, χωρίς μπάρες', make: cmp(diff, false) }] },
+    { name: 'Ισοδύναμα', icon: '🟰', rungs: [{ name: 'Με μπάρες', make: equal(true) }, { name: 'Μόνο με αριθμούς', make: equal(false) }, { name: 'Απλοποίηση', make: simple }] },
+    { name: 'Πρόσθεση και αφαίρεση', icon: '➕', rungs: [{ name: 'Ομώνυμα: πρόσθεση με μπάρα', make: like(true, false) }, { name: 'Ομώνυμα: αφαίρεση με μπάρα', make: like(true, true) }, { name: 'Ομώνυμα, μόνο με αριθμούς', make: () => like(false, Math.random() < .5)() }, { name: 'Ετερώνυμα: πρόσθεση με μπάρες', make: unlike(true, false) }, { name: 'Ετερώνυμα, μόνο με αριθμούς', make: () => unlike(false, Math.random() < .5)() }] },
+    { name: 'Πολλαπλασιασμός και διαίρεση', icon: '✖️', rungs: [{ name: 'Αριθμός επί κλάσμα', make: mulInt }, { name: 'Κλάσμα επί κλάσμα', make: mulFr }, { name: 'Πόσες φορές χωράει;', make: divSame }, { name: 'Διαίρεση με αντιστροφή', make: divInv }] },
+    { name: 'Δεκαδικοί και ποσοστά', icon: '💯', rungs: [{ name: 'Στα εκατό τετραγωνάκια', make: pct }, { name: 'Από δεκαδικό σε κλάσμα', make: dec }, { name: 'Από κλάσμα σε ποσοστό', make: toPct }] },
+  ],
+  grades: [
+    { name: 'Γ΄', path: [[0, 0, 0, 2], [1, 0, 0, 1], [2, 0, 0, 0]] },
+    { name: 'Δ΄', path: [[0, 1, 1, 2], [1, 0, 0, 1], [2, 0, 0, 0], [3, 0, 0, 2]] },
+    { name: 'Ε΄', path: [[0, 1, 2, 2], [2, 0, 0, 2], [1, 0, 1, 3], [3, 0, 0, 4], [4, 0, 0, 3], [5, 0, 0, 2]] },
+    { name: 'ΣΤ΄', path: [[2, 0, 1, 2], [1, 1, 3, 3], [3, 1, 2, 4], [4, 0, 1, 3], [5, 0, 1, 2]] },
+  ] });
+console.assert(say(3, 4) === 'τρία τέταρτα' && say(1, 2) === 'ένα δεύτερο' && gcd(12, 8) === 4, 'κλάσματα');
+</script>
+</body>
+</html>

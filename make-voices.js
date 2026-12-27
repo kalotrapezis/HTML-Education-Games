@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /* Φτιάχνει μία φορά τα mp3 της φωνής (Mistral Voxtral TTS), για να παίζουν και χωρίς ίντερνετ.
      node make-voices.js --dry      πόσα κείμενα λείπουν και πόσο θα κοστίσουν, χωρίς χρέωση
+     node make-voices.js --euro=3   φτιάχνει όσα χωράνε σε 3 €, τα υπόλοιπα την επόμενη φορά
      node make-voices.js            φτιάχνει μόνο όσα λείπουν και ξαναγράφει voices/<πακέτο>/index.js
    Το κλειδί διαβάζεται από το MISTRAL_API_KEY ή το ~/.config/mistral/api_key — ποτέ από το repo. */
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const ROOT = __dirname, DRY = process.argv.includes('--dry');
 const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);  // π.χ. --only=home: μόνο αυτό το πακέτο
 const MODEL = 'voxtral-mini-tts-3-0', VOICE = 'voice_447';  // Margaret
-const PRICE = 0.016 / 1000;                                  // $ ανά χαρακτήρα (εκτίμηση)
+const MAX = +(process.argv.find(a => a.startsWith('--euro=')) || '').slice(7);  // --euro=3.5: σταματά πριν ξεπεράσει αυτό το ποσό
+const PRICE = 0.01105 / 1000;                                // € ανά χαρακτήρα (admin.mistral.ai, 27/12/2026)
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 global.window = {};
@@ -15,8 +17,8 @@ eval(read('voice.js'));
 const { clean, hash } = window.Voice;
 
 // Τι διαβάζεται: εδώ αλλάζεις τάξεις (κόστος: node make-voices.js --dry)
-const BOOKS = ['BOOK_A', 'BOOK_B', 'BOOK_C', 'BOOK_D'];  // pliroforiki.html (προσθέτω τάξεις, δεν αντικαθιστώ: ό,τι λείπει από εδώ σβήνεται)
-const BANK = ['a', 'b', 'g', 'd'];           // bank/*-<τάξη>.js, για milioner.html και wheel.html
+const BOOKS = ['BOOK_A', 'BOOK_B', 'BOOK_C', 'BOOK_D', 'BOOK_E', 'BOOK_F'];  // pliroforiki.html (προσθέτω τάξεις, δεν αντικαθιστώ: ό,τι λείπει από εδώ σβήνεται)
+const BANK = ['a', 'b', 'g', 'd', 'e', 'st']; // bank/*-<τάξη>.js, για milioner.html και wheel.html
 
 // αριθμός → ελληνικές λέξεις (μόνο του, το «24» το μοντέλο μπορεί να το πει στα αγγλικά)
 const U = ['μηδέν', 'ένα', 'δύο', 'τρία', 'τέσσερα', 'πέντε', 'έξι', 'επτά', 'οκτώ', 'εννέα'];
@@ -62,10 +64,16 @@ function words() {
   ];
 }
 
+// ---- «glossa»: οι προτάσεις που μπαίνουν στη σειρά (protaseis.html) και οι ιστορίες (istoria.html)
+function glossa() {
+  eval(read('glossa.js'));
+  return pairs([...window.GLOSSA.seira, ...window.GLOSSA.seira2, ...window.ISTORIES.flatMap(s => [s.titlos, ...s.keimeno])]);
+}
+
 // όπως το plainText / shortText του pliroforiki.html (εκεί με το DOM), για να βγαίνει το ίδιο κείμενο και άρα το ίδιο αρχείο
 const ENT = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" };
 const plainText = h => String(h).replace(/<[^>]*>/g, '').replace(/&(nbsp|amp|lt|gt|quot|#39);/g, (m, k) => ENT[k]).replace(/\s+/g, ' ').trim();
-const shortText = t => t.length > 150 ? t.slice(0, 149).replace(/\s\S*$/, '') + '…' : t;
+const shortText = t => t.length <= 150 ? t : (t.slice(0, 152).match(/^[\s\S]*[.!;…»](?=\s+[«Α-ΩΆ-Ώ])/) || [t.slice(0, 149).replace(/\s\S*$/, '') + '…'])[0];
 // ---- «pliroforiki»: κάρτες, θεωρία και οδηγίες των BOOKS
 function pliroforiki() {
   const html = read('pliroforiki.html');
@@ -278,15 +286,16 @@ const SPOKEN = {
 
 async function main() {
   const key = DRY ? '' : (process.env.MISTRAL_API_KEY || fs.readFileSync(path.join(os.homedir(), '.config/mistral/api_key'), 'utf8')).trim();
-  for (const [pack, list] of [['words', words()], ['pliroforiki', pliroforiki()], ['bank', bank()], ['home', home()]]) {
+  for (const [pack, list] of [['words', words()], ['pliroforiki', pliroforiki()], ['bank', bank()], ['home', home()], ['glossa', glossa()]]) {
     if (ONLY && pack !== ONLY) continue;
     const dir = path.join(ROOT, 'voices', pack);
     fs.mkdirSync(dir, { recursive: true });
     const want = new Map();
     for (const [text, input] of list) want.set(hash(text), SPOKEN[input] || input);  // ίδιο κείμενο → ένα αρχείο
     const todo = [...want].filter(([h]) => !fs.existsSync(path.join(dir, h + EXT)));
+    if (MAX) { let sum = 0; const n = todo.findIndex(([, t]) => (sum += t.length * PRICE) > MAX); if (n >= 0) { console.log(`${pack}: μόνο τα πρώτα ${n} από ${todo.length}, ως €${MAX}`); todo.length = n; } }  // τα υπόλοιπα στην επόμενη φορά
     const chars = todo.reduce((s, [, t]) => s + t.length, 0);
-    console.log(`${pack}: ${want.size} κείμενα, λείπουν ${todo.length} (${chars} χαρακτήρες ≈ $${(chars * PRICE).toFixed(2)})`);
+    console.log(`${pack}: ${want.size} κείμενα, λείπουν ${todo.length} (${chars} χαρακτήρες ≈ €${(chars * PRICE).toFixed(2)})`);
     if (DRY) continue;
     let done = 0; const failed = [];
     const worker = async () => { for (let job; (job = todo.shift());) {
@@ -295,7 +304,7 @@ async function main() {
       fs.writeFileSync(path.join(dir, job[0] + EXT), mp3);
       process.stdout.write(`\r  ${++done} έτοιμα`);
     } };
-    await Promise.all([1, 2, 3, 4].map(worker));
+    await Promise.all(Array.from({ length: 16 }, worker));  // όριο Mistral: 48.000 χαρακτήρες το λεπτό
     if (done) console.log();
     if (failed.length) console.log('  χωρίς ήχο (φίλτρο του Mistral ή λάθος διάρκεια):', failed.join(' | '));
     // ήχοι κειμένων που άλλαξαν ή σβήστηκαν φεύγουν, για να μη φουσκώνει το offline αρχείο

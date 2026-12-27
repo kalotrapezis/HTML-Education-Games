@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script src="longpress.js"></script>
+<script src="keypick.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Σύνθετες λέξεις</title>
+<script src="icons.js"></script>
+<script src="emoji.js"></script>
+<script src="keys.js"></script>
+</head>
+<body>
+<script src="sounds.js"></script>
+<script src="glossa.js"></script>
+<script src="askisi.js"></script>
+<script>
+const { pick, shuffle } = Askisi, G = GLOSSA, S = G.synthetes;
+// οι λάθος επιλογές έχουν πρώτα μια κοινή λέξη με τη σωστή (τυρόπιτα, σπανακόπιτα, ψωμοτύρι), για να μη βρίσκεται με μια ματιά
+const others = r => { const same = x => x !== r && (x[0] === r[0] || x[1] === r[1] || x[0] === r[1] || x[1] === r[0]); return shuffle(S.filter(same)).concat(shuffle(S.filter(x => x !== r && !same(x)))).slice(0, 2); };
+const join = () => { const r = pick(S); return { q: `<mark>${r[0]}</mark> + <mark>${r[1]}</mark> = ;`, opts: [r[2], ...others(r).map(x => x[2])], a: r[2], why: 'Η σύνθετη λέξη πρέπει να έχει μέσα και τις δύο.', full: `${r[0]} + ${r[1]} = ${r[2]}` }; };
+const split = () => { const r = pick(S), t = x => `${x[0]} + ${x[1]}`; return { q: `Ποιες δύο λέξεις κρύβει το <mark>${r[2]}</mark>;`, opts: [r, ...others(r)].map(t), a: t(r), why: 'Διάβασε αργά τη λέξη. Ποια είναι η αρχή και ποιο το τέλος;', full: `${r[2]} = ${t(r)}` }; };
+const mean = () => { const r = pick(G.simasia); return { q: `Τι σημαίνει <mark>${r[0]}</mark>;`, opts: r.slice(1), a: r[1], why: 'Χώρισε τη λέξη στα δύο. Τι λέει το κάθε κομμάτι;', full: `${r[0]}: ${r[1]}` }; };
+const team = () => { const r = pick(G.omadaLeksi); return { q: `Τι λέει η λέξη <mark>${r[0]}</mark>;`, opts: G.omades.map((o, i) => `<b>${o}</b> <span style="font-weight:normal">· ${G.omadesEx[i]}</span>`), a: `<b>${G.omades[r[1]]}</b> <span style="font-weight:normal">· ${G.omadesEx[r[1]]}</span>`, why: 'Εξήγησε τη λέξη με δικά σου λόγια. Σε ποια ομάδα ταιριάζει αυτό που είπες;', full: `${r[0]}: ${G.omades[r[1]]}` }; };
+
+Askisi.start({ title: 'Σύνθετες λέξεις', icon: '🧩', intro: 'Δύο λέξεις ενώνονται και γίνονται μία: αλάτι + πιπέρι = αλατοπίπερο.',
+  topics: [{ name: 'Δύο λέξεις σε μία', icon: '🔗', rungs: [{ name: 'Ενώνω δύο λέξεις', make: join }, { name: 'Βρίσκω τις δύο λέξεις', make: split }] }, { name: 'Τι σημαίνει;', icon: '💡', rungs: [{ name: 'Εξηγώ τη λέξη', make: mean }, { name: 'Σε ποια ομάδα ανήκει;', make: team }] }],
+  grades: [{ name: 'Γ΄', path: [[0, 0, 0, 1], [1, 0, 0, 0]] }, { name: 'Δ΄', path: [[0, 0, 0, 1], [1, 0, 0, 1]] }, { name: 'Ε΄', path: [[0, 0, 1, 1], [1, 0, 0, 1]] }, { name: 'ΣΤ΄', path: [[1, 0, 0, 1], [0, 1, 1, 1]] }] });
+</script>
+</body>
+</html>
