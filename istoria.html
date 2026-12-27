@@ -45,6 +45,7 @@ const RUNGS = [[3, false], [4, false], [5, false], [4, true], [5, true], [6, tru
 Askisi.start({ title: 'Άκου την ιστορία', icon: '👂', intro: 'Ο δάσκαλος ή η δασκάλα διαβάζει μια ιστορία. Εσύ ακούς και μετά βάζεις στη σειρά αυτά που έγιναν.',
   topics: ISTORIES.map(s => ({ name: s.titlos, icon: s.em, rungs: RUNGS.map(([n, tx]) => ({ name: `${n} εικόνες${tx ? ' με προτάσεις' : ''}`, make: make(s, n, tx) })) })),
   grades: [['Α΄', 0, 0, 1], ['Β΄', 0, 0, 2], ['Γ΄', 1, 3, 4], ['Δ΄', 1, 3, 4], ['Ε΄', 3, 4, 5], ['ΣΤ΄', 3, 5, 5]].map(([name, lo, st, hi]) => ({ name, path: ISTORIES.map((_, i) => [i, lo, st, hi]) })),
+  auto: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 3], [2, 4], [3, 4], [3, 5]],  // κάθε ιστορία μία φορά, όχι ξανά σε κάθε σκαλοπάτι
   before(i, done) { const s = ISTORIES[i]; go = done; $s('sTitle').textContent = s.titlos; $s('sEm').textContent = s.em; $s('sText').hidden = true; $s('sText').innerHTML = s.keimeno.map(p => `<p>${p}</p>`).join('');
     const v = window.Voice && s.keimeno.every(Voice.has); $s('sPlay').hidden = !v; $s('sPlay').onclick = () => Voice.say([s.titlos, ...s.keimeno]); $s('story').hidden = false; scrollTo(0, 0); },
   stop() { $s('story').hidden = true; } });

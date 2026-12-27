@@ -1,9 +1,10 @@
 /* Κοινό μέρος για τις σελίδες εξάσκησης (praxeis, klasmata, zygaria, tetragonika, provlimata, grammatiki, synthetes):
-   μενού «Ποια τάξη;» / «Ελεύθερα», σκάλα δυσκολίας, μία άσκηση τη φορά, πληκτρολόγιο.
+   ανοίγουν κατευθείαν στην πρώτη άσκηση (αυτόματα, από τα εύκολα)· τάξη ή μία άσκηση διαλέγεις από το ⚙· σκάλα δυσκολίας, μία άσκηση τη φορά, πληκτρολόγιο.
 
-   Askisi.start({ title, icon, intro, topics, grades, extra })
+   Askisi.start({ title, icon, intro, topics, grades, extra, auto? })
      topics = [{ name, icon, rungs: [{ name, make: () => άσκηση }] }]          κάθε θέμα έχει τα σκαλοπάτια του, από εύκολο σε δύσκολο
      grades = [{ name: 'Γ΄', path: [[θέμα, χαμηλότερο, αρχή, ψηλότερο], …] }]   τι κάνει κάθε τάξη, με τη σειρά
+     auto   = [[θέμα, σκαλοπάτι], …]  η αυτόματη σειρά· αν λείπει, βγαίνει από τις τάξεις (ladder)
 
      before(θέμα, go), stop: ό,τι δείχνει η σελίδα πριν από τις ασκήσεις ενός θέματος (go() → αρχίζουν), και πώς κρύβεται στο μενού
 
@@ -14,13 +15,19 @@
      (συμπληρώνονται με τη σειρά του data-n)
    Άσκηση σειράς:        { q, pic?, tiles: [κομμάτια στη σωστή σειρά], sep?: τι μπαίνει ανάμεσα, why?, full?, say? } */
 window.Askisi = (function () {
-  // ---- σκάλα: ως το πρώτο λάθος κάθε σωστό ανεβάζει· μετά 3 σωστά στη σειρά → πάνω, 1 λάθος → κάτω (γύρω στο 80% σωστά)
-  function skala(path) {
+  // ---- σκάλα: ως το πρώτο λάθος κάθε σωστό ανεβάζει· μετά 3 σωστά στη σειρά → πάνω, 3 λάθη στη σειρά → κάτω
+  // auto: μία σκάλα για όλες τις τάξεις, κατεβαίνει και στο προηγούμενο θέμα· στο τέλος μένει ανάμεσα στα 4 πιο δύσκολα
+  function ladder(grades) {  // κάθε σκαλοπάτι μία φορά, στη σειρά που το συναντούν οι τάξεις: Α΄ → ΣΤ΄
+    var out = [], seen = {};
+    grades.forEach(function (g) { g.path.forEach(function (p) { for (var r = p[1]; r <= p[3]; r++) if (!seen[p[0] + '.' + r]) { seen[p[0] + '.' + r] = 1; out.push([p[0], r]); } }); });
+    return out;
+  }
+  function skala(path, auto) {
     var s = { i: 0, r: path[0][2], fast: true, streak: 0, bad: 0, mixed: false };
     function topic(i) { s.i = i; s.r = path[i][2]; }
     s.topic = function () { return path[s.i][0]; };
     s.done = function (clean) {
-      if (!clean) { s.fast = false; s.streak = 0; if (++s.bad === 3) { s.bad = 0; s.r = Math.max(path[s.i][1], s.r - 1); } return; }  // 3 λάθη στη σειρά: ένα κάτω
+      if (!clean) { s.fast = false; s.streak = 0; if (++s.bad === 3) { s.bad = 0; if (s.r > path[s.i][1]) s.r--; else if (auto && s.i) topic(s.i - 1); } return; }  // 3 λάθη στη σειρά: ένα κάτω
       s.bad = 0;
       if (++s.streak < 3 && !s.fast) return;
       s.streak = 0;
@@ -28,8 +35,8 @@ window.Askisi = (function () {
       else if (!s.mixed && s.i + 1 < path.length) topic(s.i + 1);
       else {  // τα τελείωσε όλα: ανάμεικτα, στο πιο ψηλό σκαλοπάτι του κάθε θέματος
         s.mixed = true; s.fast = true;
-        var n = Math.floor(Math.random() * path.length);
-        s.i = path.length > 1 && n === s.i ? (n + 1) % path.length : n; s.r = path[s.i][3];
+        var from = auto ? Math.max(0, path.length - 4) : 0, len = path.length - from, n = Math.floor(Math.random() * len);
+        s.i = from + (len > 1 && from + n === s.i ? (n + 1) % len : n); s.r = path[s.i][3];
       }
     };
     return s;
@@ -44,6 +51,7 @@ window.Askisi = (function () {
     '#kMenu{width:100%;max-width:1060px;background:#fff;border:4px solid #1e3c72;border-radius:22px;padding:20px 22px 26px}' +
     '#kGrades{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}#kGrades button{min-width:112px;padding:14px 20px;font-size:40px;font-weight:bold;color:#fff;background:#1565c0;border:4px solid #0d3c75;border-radius:18px}' +
     '#kFree{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:stretch}.tp{flex:1 1 300px;max-width:500px;background:#eef4ff;border:3px solid #8fb0dd;border-radius:16px;padding:12px}' +
+    '#kAuto{display:block;margin:16px auto 0;padding:12px 34px;font-size:28px;font-weight:bold;color:#fff;background:#2e7d32;border:4px solid #124d16;border-radius:16px}' +
     '.tp h3{font-size:22px;margin-bottom:8px}.tp h3 span{font-size:30px;vertical-align:middle;margin-right:6px}.tp button{display:block;width:100%;text-align:left;font-size:18px;margin-top:6px;padding:9px 12px;background:#fff;color:#1b2b4b;border:2px solid #1565c0;border-radius:10px}' +
     '.tp button b{display:inline-block;min-width:30px;color:#1565c0}button:hover{filter:brightness(1.07)}' +
     '#kPlay{width:100%;max-width:1120px;display:flex;flex-direction:column;align-items:center;gap:12px}' +
@@ -79,8 +87,8 @@ window.Askisi = (function () {
     var st = document.createElement('style'); st.textContent = CSS; document.head.insertBefore(st, document.head.firstChild);
     var n = 0;
     document.body.insertAdjacentHTML('beforeend',
-      '<div class="back"><a href="index.html">← Πίσω</a><button id="toMenu" hidden>☰ Άλλη άσκηση</button></div>' +
-      '<div id="kMenu"><h1>' + c.icon + ' ' + c.title + '</h1><p class="intro">' + c.intro + '</p><h2>Ποια τάξη;</h2><div id="kGrades">' +
+      '<div class="back"><a href="index.html">← Πίσω</a><button id="toMenu" data-gear hidden>⚙ Ρυθμίσεις</button></div>' +
+      '<div id="kMenu"><h1>' + c.icon + ' ' + c.title + '</h1><p class="intro">' + c.intro + '</p><button id="kAuto">✨ Αυτόματα</button><h2>Ή διάλεξε τάξη</h2><div id="kGrades">' +
       c.grades.map(function (g, i) { return '<button data-g="' + i + '">' + g.name + '</button>'; }).join('') +
       '</div><div id="kExtra"></div><h2>Ή διάλεξε μία άσκηση και μείνε σε αυτή</h2><div id="kFree">' +
       c.topics.map(function (t, i) {
@@ -94,6 +102,8 @@ window.Askisi = (function () {
       if (b.dataset.g) play(skala(c.grades[+b.dataset.g].path));
       else { var t = +b.dataset.t, r = +b.dataset.r; play(skala([[t, r, r, r]])); }
     });
+    var auto = (c.auto || ladder(c.grades)).map(function (p) { return [p[0], p[1], p[1], p[1]]; });
+    $('kAuto').onclick = function () { play(skala(auto, true)); };
     $('toMenu').onclick = menu;
     $('kNext').onclick = next;
     $('kPad').onclick = function (e) { var b = e.target.closest('button'); if (b) key(b.dataset.d); };
@@ -112,6 +122,7 @@ window.Askisi = (function () {
       if (k) { e.preventDefault(); key(k); }
     });
     if (c.extra) c.extra($('kExtra'), one);
+    play(skala(auto, true));  // κατευθείαν στο παιχνίδι
   }
   function menu() { clearTimeout(timer); if (cfg.stop) cfg.stop(); S = null; active = null; if (window.Voice) Voice.stop(); $('kPlay').hidden = true; $('toMenu').hidden = true; $('kMenu').hidden = false; scrollTo(0, 0); }
   function play(s) { S = s; count = 0; shown = -1; $('kMenu').hidden = true; $('kPlay').hidden = false; $('toMenu').hidden = false; scrollTo(0, 0); next(); }
@@ -197,7 +208,7 @@ window.Askisi = (function () {
     solved = true; count++; $('kCard').classList.add('solved'); snd('correct'); $('kCount').textContent = '✅ ' + count;
     msg('✅ Σωστά!' + (ex.full ? ' ' + ex.full : ''), true);
     if (S) S.done(clean);
-    $('kNext').classList.remove('off'); $('kNext').textContent = S ? 'Επόμενο ▶' : '☰ Μενού';
+    $('kNext').classList.remove('off'); $('kNext').textContent = S ? 'Επόμενο ▶' : '⚙ Ρυθμίσεις';
     $('kNext').scrollIntoView({ block: 'nearest' });
     if (S && clean) timer = setTimeout(next, ex.full ? 3200 : 1500);  // μετά από λάθος περιμένει, για να δει το σωστό
   }
@@ -223,6 +234,11 @@ window.Askisi = (function () {
   for (var w = 0; w < 6; w++) t.done(false); console.assert(t.r === 1, 'όχι κάτω από το όριο της τάξης');
   t.done(true); t.done(true); console.assert(t.r === 1); t.done(true); console.assert(t.r === 2, '3 σωστά: πάνω');
   for (var q = 0; q < 6; q++) t.done(true); console.assert(t.topic() === 1 && t.r === 0, 'επόμενο θέμα');
+  var a = skala([[0, 0, 0, 0], [1, 0, 0, 0], [0, 1, 1, 1]], true);
+  a.done(true); a.done(true); console.assert(a.i === 2, 'αυτόματα: ένα σωστό, ένα σκαλί');
+  for (w = 0; w < 3; w++) a.done(false); console.assert(a.i === 1, 'αυτόματα: 3 λάθη, στο προηγούμενο θέμα');
+  for (w = 0; w < 9; w++) a.done(false); console.assert(a.i === 0, 'όχι κάτω από το πρώτο');
+  console.assert(JSON.stringify(ladder([{ path: [[0, 0, 0, 1], [1, 0, 0, 0]] }, { path: [[0, 1, 1, 2]] }])) === '[[0,0],[0,1],[1,0],[0,2]]', 'ladder');
 
   return { start: start, rnd: rnd, pick: pick, shuffle: shuffle, num: num, near: near, fr: fr, cell: cell, skala: skala };
 })();

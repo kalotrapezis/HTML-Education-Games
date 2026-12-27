@@ -181,8 +181,8 @@
   else if (trail[trail.length - 1] !== page) trail.push(page);     // ήρθαμε με σύνδεσμο (ή ανανέωση: ίδια σελίδα, δεν ξαναμπαίνει)
   try { sessionStorage.setItem('trail', JSON.stringify(trail.slice(-20))); } catch (e) {}
   if (page === 'index.html') { var keepHash = function () { try { sessionStorage.setItem('homeHash', location.hash); } catch (e) {} }; keepHash(); addEventListener('hashchange', keepHash); }
-  var MENU = '#toSetup:not([data-gear]),#toMenu,#toMenu2,#backSetupBtn,#backToMenuBtn,#newMatchBtn,#wizBack,[data-back]';
-  function seen(el) { return el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden'; }
+  var MENU = '#toSetup,#toMenu,#toMenu2,#backSetupBtn,#backToMenuBtn,#newMatchBtn,#wizBack,[data-back]';
+  function seen(el) { return !el.hasAttribute('data-gear') && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden'; }
   function backTo(href) {
     var prev = trail.length > 1 ? trail[trail.length - 2] : href;
     if (prev === 'index.html') { try { prev += sessionStorage.getItem('homeHash') || ''; } catch (e) {} }
