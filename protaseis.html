@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Λέξεις και προτάσεις</title>
+<title>Φτιάχνω προτάσεις</title>
 <style>
   #kPic { font-size: 110px; line-height: 1.1; }
 </style>
@@ -18,6 +18,8 @@
 <script src="sounds.js"></script>
 <script src="voice.js"></script>
 <script src="voices/glossa/index.js"></script>
+<script src="voices/words/index.js"></script>
+<script src="voices/askisi/index.js"></script>
 <script src="lexilogio.js"></script>
 <script src="glossa.js"></script>
 <script src="askisi.js"></script>
@@ -27,28 +29,27 @@ const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''), GAP = '<m
 const CONS = [...'βγδζθκλμνξπρστφχψ'];
 const some = (list, ok, n) => { const o = []; for (const x of shuffle(list)) if (o.length < n && ok(x) && !o.includes(x)) o.push(x); return o; };
 const big = h => `<span style="font-size:52px;letter-spacing:2px">${h}</span>`;
-// λείπει ένα σύμφωνο: στα φωνήεντα θα έπαιζε και η ορθογραφία (ι, η, υ), που εδώ δεν την ελέγχουμε
-const one = () => { const w = pick(W.filter(x => [...x.w].filter(c => CONS.includes(c)).length)), i = pick([...w.w].map((c, k) => CONS.includes(c) ? k : -1).filter(k => k >= 0)), a = w.w[i];
-  return { pic: w.em, q: big(w.w.slice(0, i) + GAP + w.w.slice(i + 1)), opts: [a, ...some(CONS, c => c !== a, 2)], a, why: 'Πες αργά τη λέξη που δείχνει η εικόνα. Ποιος ήχος λείπει;', full: w.w }; };
 const pairsAll = [...new Set(W.flatMap(w => Array.from({ length: w.w.length - 1 }, (_, i) => w.w.slice(i, i + 2))))];
 const two = () => { const w = pick(W.filter(x => x.w.length > 4)), i = rnd(0, w.w.length - 2), a = w.w.slice(i, i + 2), first = plain(a)[0];
-  return { pic: w.em, q: big(w.w.slice(0, i) + GAP + w.w.slice(i + 2)), opts: [a, ...some(pairsAll, p => CONS.includes(plain(p)[0]) === CONS.includes(first) && plain(p)[0] !== first && !/[ηιυεοω]/.test(CONS.includes(first) ? '' : plain(p)), 2)], a, why: 'Βάλε κάθε ζευγάρι στο κενό και διάβασε τη λέξη.', full: w.w }; };
-const SYL = [...new Set(W.flatMap(w => w.syl))];
-const syl = () => { const w = pick(W.filter(x => x.syl.length > 1)), i = rnd(0, w.syl.length - 1), a = w.syl[i];
-  return { pic: w.em, q: big(w.syl.map((s, k) => k === i ? GAP : s).join('-')), opts: [a, ...some(SYL, s => plain(s)[0] !== plain(a)[0] && Math.abs(s.length - a.length) < 2, 2)], a, why: 'Χτύπα παλαμάκια σε κάθε συλλαβή. Ποια λείπει;', full: w.w }; };
+  return { pic: w.em, q: big(w.w.slice(0, i) + GAP + w.w.slice(i + 2)), opts: [a, ...some(pairsAll, p => CONS.includes(plain(p)[0]) === CONS.includes(first) && plain(p)[0] !== first && (first === 'α' || CONS.includes(first) || !/[ηιυεοω]/.test(plain(p))), 2)], a, why: 'Βάλε κάθε ζευγάρι στο κενό και διάβασε τη λέξη.', full: w.w }; };
 const half = () => { const w = pick(W.filter(x => x.syl.length > 2)), k = Math.floor(w.syl.length / 2), a = w.syl.slice(k).join(''), others = W.filter(x => x.syl.length > 2 && x.w !== w.w).map(x => x.syl.slice(Math.floor(x.syl.length / 2)).join(''));
   return { pic: w.em, q: big(w.syl.slice(0, k).join('') + GAP), opts: [a, ...some(others, s => plain(s)[0] !== plain(a)[0], 2)], a, why: 'Διάβασε την αρχή μαζί με κάθε κομμάτι. Ποιο ταιριάζει στην εικόνα;', full: w.w }; };
-const order = (list, cut, why) => () => { const w = pick(list); return { pic: w.em, q: 'Φτιάξε τη λέξη.', tiles: cut(w), why, full: w.w }; };
 const sent = list => () => { const s = pick(list); return { q: 'Βάλε τις λέξεις στη σειρά.', tiles: s.split(' '), sep: ' ', why: 'Η πρώτη λέξη αρχίζει με κεφαλαίο γράμμα. Η τελευταία έχει τελεία.', full: s, say: s }; };
 const miss = () => { const r = pick(G.leipei); return { pic: r[0], q: r[1].replace('___', GAP), opts: r.slice(2), a: r[2], why: 'Διάβασε όλη την πρόταση με αυτή τη λέξη. Έχει νόημα;', full: r[1].replace('___', r[2]) }; };
 
-Askisi.start({ title: 'Λέξεις και προτάσεις', icon: '✏️', intro: 'Συμπληρώνεις γράμματα και συλλαβές. Μετά φτιάχνεις ολόκληρες προτάσεις.',
+// η σειρά της αλφαβήτας· κατ' επιλογή από το ⚙ (δεν είναι σε καμία τάξη, άρα ούτε στο «Αυτόματα»)
+const ABC = [...'αβγδεζηθικλμνξοπρστυφχψω'];
+const lost = () => { const i = rnd(0, 20), k = rnd(1, 3), l = ABC.slice(i, i + 4), a = l[k]; return { q: `Ποιο γράμμα λείπει;<br>${big(l.map((c, j) => j === k ? GAP : c).join(' '))}`, opts: [a, ...some(ABC, c => !l.includes(c), 2)], a, why: 'Πες την αλφαβήτα από την αρχή, ως το γράμμα που λείπει.', full: l.join(' ') }; };
+const row = () => { const i = rnd(0, 20), l = ABC.slice(i, i + 4); return { q: 'Βάλε τα γράμματα στη σειρά της αλφαβήτας.', tiles: l, sep: ' ', why: 'Πες την αλφαβήτα. Ποιο γράμμα έρχεται πρώτο;', full: l.join(' ') }; };
+
+Askisi.start({ title: 'Φτιάχνω προτάσεις', icon: '💬', intro: 'Βρίσκεις τη λέξη που λείπει. Μετά βάζεις τις λέξεις στη σειρά.',
   topics: [
-    { name: 'Γράμματα', icon: '🔤', rungs: [{ name: 'Λείπει ένα γράμμα', make: one }, { name: 'Λείπουν δύο γράμματα', make: two }, { name: 'Βάζω τα γράμματα στη σειρά', make: order(W.filter(x => x.w.length > 2 && x.w.length < 6), w => [...w.w], 'Πες αργά τη λέξη. Ποιος ήχος ακούγεται τώρα;') }] },
-    { name: 'Συλλαβές', icon: '👏', rungs: [{ name: 'Λείπει μία συλλαβή', make: syl }, { name: 'Λείπει η μισή λέξη', make: half }, { name: 'Τρεις συλλαβές στη σειρά', make: order(W.filter(x => x.syl.length === 3), w => w.syl, 'Χτύπα παλαμάκια. Ποια συλλαβή έρχεται τώρα;') }, { name: 'Τέσσερις και πάνω', make: order(W.filter(x => x.syl.length > 3), w => w.syl, 'Χτύπα παλαμάκια. Ποια συλλαβή έρχεται τώρα;') }] },
     { name: 'Προτάσεις', icon: '💬', rungs: [{ name: 'Λείπει μία λέξη', make: miss }, { name: 'Μικρή πρόταση στη σειρά', make: sent(G.seira) }, { name: 'Μεγαλύτερη πρόταση στη σειρά', make: sent(G.seira2) }] },
+    { name: 'Μισές λέξεις', icon: '🧩', rungs: [{ name: 'Λείπουν δύο γράμματα', make: two }, { name: 'Λείπει η μισή λέξη', make: half }] },
+    { name: 'Η αλφαβήτα (Α΄–Β΄)', icon: '🔡', rungs: [{ name: 'Λείπει ένα γράμμα της αλφαβήτας', make: lost }, { name: 'Η αλφαβήτα στη σειρά', make: row }] },
   ],
-  grades: [{ name: 'Α΄', path: [[1, 0, 0, 2], [0, 0, 0, 2], [2, 0, 0, 1]] }, { name: 'Β΄', path: [[1, 1, 2, 3], [0, 1, 1, 2], [2, 0, 0, 2]] }, { name: 'Γ΄', path: [[1, 2, 3, 3], [2, 1, 1, 2]] }, { name: 'Δ΄', path: [[2, 1, 2, 2]] }] });
+  auto: [[0, 0], [0, 1], [0, 2]],  // μόνο προτάσεις· τα άλλα δύο θέματα από το ⚙
+  grades: [{ name: 'Α΄', path: [[0, 0, 0, 1]] }, { name: 'Β΄', path: [[0, 0, 0, 2]] }, { name: 'Γ΄', path: [[0, 1, 1, 2]] }, { name: 'Δ΄', path: [[0, 1, 2, 2]] }] });
 </script>
 </body>
 </html>

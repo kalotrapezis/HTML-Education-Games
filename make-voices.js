@@ -70,6 +70,47 @@ function glossa() {
   return pairs([...window.GLOSSA.seira, ...window.GLOSSA.seira2, ...window.ISTORIES.flatMap(s => [s.titlos, ...s.keimeno])]);
 }
 
+// ---- «askisi»: ό,τι διαβάζεται στις σελίδες του askisi.js. Τρέχει το script της κάθε σελίδας και μαζεύει τα κείμενα που βγάζει.
+// Σκαλοπάτι με πάνω από 80 διαφορετικά κείμενα (τυχαίοι αριθμοί) μένει χωρίς φωνή, εκτός αν η σελίδα το κλείσει με Askisi.fixed(40, …)
+const ASKISI = ['praxeis', 'zygaria', 'klasmata', 'synthetes', 'tetragonika', 'grammatiki', 'provlimata', 'protaseis', 'istoria'];
+// «3 εργάτες» → «τρεις εργάτες», «3 τετράδια» → «τρία τετράδια»: το γένος από την επόμενη λέξη
+const MALE = /^(επιβάτες|εργάτες|φίλοι|όροφοι|πόντους)/, OTHER = /^στην(?!\p{L})|^\p{L}+(ες|ές|οι|οί|εις|είς|ους|ούς)(?!\p{L})/u;
+function spellNums(t) {
+  return t.replace(/ \(1 τ\.μ\.\)/g, '').replace(/ τ\.μ\./g, ' τετραγωνικά μέτρα').replace(/ μ\.(?= [Α-ΩΆ-Ώ]|$)/g, ' μέτρα.').replace(/ μ\./g, ' μέτρα').replace(/(\d)%/g, '$1 τοις εκατό').replace(/ €/g, ' ευρώ').replace(/(^|[^\p{L}])x(?!\p{L})/gu, '$1χι')
+    .replace(/(άλλη |από |ανεβαίνουν |άλλες |σειρές είναι |όροφοι είναι )?(\d{1,4})(?![\d.,]*\d)( ?)(\p{L}*)/gu, (m, before, n, sp, word) => {
+      const male = MALE.test(word) || before === 'ανεβαίνουν ' || before === 'όροφοι είναι ' || (before === 'άλλη ' && !word), any = male || OTHER.test(word) || before === 'άλλες ' || before === 'σειρές είναι ' || (before === 'από ' && !word);
+      let w = greekNum(+n);
+      if (any) w = w.replace(/δεκατρία$/, 'δεκατρείς').replace(/τρία$/, 'τρεις').replace(/τέσσερα$/, 'τέσσερις').replace(/όσια/, male ? 'όσιοι' : 'όσιες').replace(/ένα$/, male ? 'ένας' : 'μία');
+      return (before || '') + w + sp + word;
+    }).replace(/των τρία(?!\p{L})/gu, 'των τριών').replace(/των τέσσερα(?!\p{L})/gu, 'των τεσσάρων');
+}
+console.assert(spellNums('3 εργάτες τελειώνουν σε 4 μέρες.') === 'τρεις εργάτες τελειώνουν σε τέσσερις μέρες.' && spellNums('63 πόντους και η άλλη 44.') === 'εξήντα τρεις πόντους και η άλλη σαράντα τέσσερις.' && spellNums('13 τετράδια, 3 €') === 'δεκατρία τετράδια, τρία ευρώ' && spellNums('3 σειρές, 4 στην κάθε μία.') === 'τρεις σειρές, τέσσερις στην κάθε μία.', 'spellNums');
+function askisi() {
+  const vm = require('vm'), out = new Set(), done = new Set(glossa().map(([t]) => hash(t)));
+  // κενά, κλάσματα, δυνάμεις και πράξεις με αριθμούς δεν λέγονται σωστά· σκέτα γράμματα και καταλήξεις («-ει») ούτε
+  const aloud = t => typeof t === 'string' && !/_|class="(fr|im)"|<su[pb]|&[lg]t;/.test(t) && !/[\dx] ?[:·×÷+−=<>]|[:·×÷+−=<>] ?[\dx]|\dx/.test(t.replace(/<[^>]*>/g, '')) && /\p{L}{2}/u.test(clean(t)) && !/^-/.test(clean(t)) && !done.has(hash(t));
+  for (const p of ASKISI) {
+    if (p === 'protaseis') words().forEach(([t]) => done.add(hash(t)));  // φορτώνει και το voices/words
+    const html = read(p + '.html'), any = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : any, set: () => true, apply: () => any });
+    const env = vm.createContext({ console, document: any, addEventListener() {}, scrollTo() {}, KeyPick: any, setTimeout() {}, clearTimeout() {} });
+    env.window = env; let cfg;
+    for (const m of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)) {
+      if (m[1] ? /^(lexilogio|glossa|askisi)\.js$/.test(m[1]) : m[2].includes('Askisi.start')) vm.runInContext(m[1] ? read(m[1]) : m[2], env);
+      if (m[1] === 'askisi.js') env.Askisi.start = c => { cfg = c; };
+    }
+    if (!cfg) throw new Error('askisi: δεν ξεκίνησε το ' + p);
+    for (const topic of cfg.topics) for (const rung of topic.rungs) {
+      const got = { q: new Set(), help: new Set(), full: new Set(), opts: new Set() };
+      for (let i = 0; i < 4000; i++) {
+        const x = rung.make();
+        got.q.add(x.q); got.full.add(x.full); [x.why, ...Object.values(x.hints || {})].forEach(t => got.help.add(t)); if (p !== 'protaseis') (x.opts || []).forEach(t => got.opts.add(t));  // protaseis: γράμματα και συλλαβές
+      }
+      for (const k in got) { const l = [...got[k]].filter(aloud); if (l.length <= (k === 'opts' ? 200 : 80)) l.forEach(t => out.add(t)); }
+    }
+  }
+  return [...out].map(t => [t, spellNums(clean(t))]);
+}
+
 // όπως το plainText / shortText του pliroforiki.html (εκεί με το DOM), για να βγαίνει το ίδιο κείμενο και άρα το ίδιο αρχείο
 const ENT = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" };
 const plainText = h => String(h).replace(/<[^>]*>/g, '').replace(/&(nbsp|amp|lt|gt|quot|#39);/g, (m, k) => ENT[k]).replace(/\s+/g, ' ').trim();
@@ -179,6 +220,20 @@ async function tts(input, key, n) {
 
 // κείμενα που το μοντέλο δεν διάβαζε (διευθύνσεις, δυαδικά, τηλέφωνα, κεφαλαία, φίλτρο): πώς τα λέμε. Κλειδί = το κείμενο μετά το clean/say.
 const SPOKEN = {
+ "Γατα": "Γάτα, με κεφαλαίο μόνο το πρώτο γράμμα.",
+ "Μόνο όσοι έχουν στικάκι": "Στον εκτυπωτή του σχολείου τυπώνουν μόνο όσοι έχουν ένα στικάκι μνήμης.",
+ "12345678": "Ένα, δύο, τρία, τέσσερα, πέντε, έξι, επτά, οκτώ.",
+ "256 bit ίσον 32 Byte": "Διακόσια πενήντα έξι μπιτ, ίσον τριάντα δύο μπάιτ.",
+ "210 1122334": "Δύο ένα μηδέν, ένα ένα δύο, δύο τρία, τρία τέσσερα.",
+ "210 7612345": "Δύο ένα μηδέν, επτά έξι ένα, δύο τρία, τέσσερα πέντε.",
+ "@sch.gr": "παπάκι, ες σι έιτς, τελεία, τζι άρ.",
+ "βαθμός < 9 Ή βαθμός ίσον 10": "Βαθμός μικρότερος από εννέα, ή βαθμός ίσον δέκα.",
+ "CC BY-SA": "Άδεια σι σι, μπάι, ες έι.",
+ "3 > 7 Ή 9 > 2": "Τρία μεγαλύτερο από επτά, ή εννέα μεγαλύτερο από δύο.",
+ "7 > 3 Ή 2 > 9": "Επτά μεγαλύτερο από τρία, ή δύο μεγαλύτερο από εννέα.",
+ "ΟΧΙ 5 > 3 ΚΑΙ 1 > 4": "Όχι, πέντε μεγαλύτερο από τρία, και ένα μεγαλύτερο από τέσσερα.",
+ "2 > 5 ΚΑΙ ΟΧΙ (1 > 3)": "Δύο μεγαλύτερο από πέντε, και όχι, ένα μεγαλύτερο από τρία.",
+ "Σάρωση για ιούς με το antivirus": "Στην ασφάλεια του υπολογιστή: σάρωση για ιούς με το αντιβάιρους.",
  "καραμέλα.": "Η λέξη είναι: καραμέλα.",
  "κα, γκου, ρό.": "Συλλαβές: κα, γκου, ρό.",
  "«ΚΛΕΙΝΟΥΝ ΤΑ ΣΧΟΛΕΙΑ ΓΙΑ ΠΑΝΤΑ!!! ΚΟΙΝΟΠΟΙΗΣΤΕ ΤΟ!!!»": "Κάποιος γράφει με κεφαλαία: «Κλείνουν τα σχολεία για πάντα! Κοινοποιήστε το!»",
@@ -286,7 +341,7 @@ const SPOKEN = {
 
 async function main() {
   const key = DRY ? '' : (process.env.MISTRAL_API_KEY || fs.readFileSync(path.join(os.homedir(), '.config/mistral/api_key'), 'utf8')).trim();
-  for (const [pack, list] of [['words', words()], ['pliroforiki', pliroforiki()], ['bank', bank()], ['home', home()], ['glossa', glossa()]]) {
+  for (const [pack, list] of [['words', words()], ['pliroforiki', pliroforiki()], ['bank', bank()], ['home', home()], ['glossa', glossa()], ['askisi', askisi()]]) {
     if (ONLY && pack !== ONLY) continue;
     const dir = path.join(ROOT, 'voices', pack);
     fs.mkdirSync(dir, { recursive: true });
@@ -297,9 +352,10 @@ async function main() {
     const chars = todo.reduce((s, [, t]) => s + t.length, 0);
     console.log(`${pack}: ${want.size} κείμενα, λείπουν ${todo.length} (${chars} χαρακτήρες ≈ €${(chars * PRICE).toFixed(2)})`);
     if (DRY) continue;
-    let done = 0; const failed = [];
+    let done = 0, cut = null; const failed = [];
     const worker = async () => { for (let job; (job = todo.shift());) {
-      const mp3 = await tts(job[1], key, todo.length);
+      let mp3;
+      try { mp3 = await tts(job[1], key, todo.length); } catch (e) { cut = e; todo.length = 0; return; }  // π.χ. τελείωσε το όριο του μήνα: κρατάμε όσα έγιναν
       if (!mp3) { failed.push(job[1]); continue; }
       fs.writeFileSync(path.join(dir, job[0] + EXT), mp3);
       process.stdout.write(`\r  ${++done} έτοιμα`);
@@ -310,6 +366,7 @@ async function main() {
     // ήχοι κειμένων που άλλαξαν ή σβήστηκαν φεύγουν, για να μη φουσκώνει το offline αρχείο
     for (const f of fs.readdirSync(dir)) if (/\.(mp3|ogg)$/.test(f) && (!want.has(f.slice(0, -4)) || !f.endsWith(EXT))) fs.unlinkSync(path.join(dir, f));  // και τα παλιά mp3
     fs.writeFileSync(path.join(dir, 'index.js'), `Voice.add('voices/${pack}/', '${[...want.keys()].filter(h => fs.existsSync(path.join(dir, h + EXT))).sort().join(' ')}', '${EXT}');\n`);
+    if (cut) throw cut;
   }
 }
 main().catch(e => { console.error('\n' + e.message); process.exit(1); });

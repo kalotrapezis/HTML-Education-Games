@@ -17,9 +17,11 @@
 </head>
 <body>
 <script src="sounds.js"></script>
+<script src="voice.js"></script>
+<script src="voices/askisi/index.js"></script>
 <script src="askisi.js"></script>
 <script>
-const { rnd, pick, cell, num } = Askisi;
+const { rnd, pick, cell, num, fixed } = Askisi;
 // ---- μέθοδος των τριών, με τα βήματα του βιβλίου ΣΤ΄ (κεφ. 38): Κατάταξη → Σύγκριση → Λύση
 // ανάλογα: [τι μετράω, το άλλο ποσό, φράση με a και b, ερώτηση με c, μονάδα του άλλου ποσού]
 const DIR = [
@@ -45,6 +47,8 @@ const YES = 'Ανάλογα: μεγαλώνουν μαζί', NO = 'Αντιστ�
 const kind = () => { const p = Math.random() < .5 ? direct() : inverse(); return { q: text(p), opts: [YES, NO], a: p.inv ? NO : YES, why: `Σκέψου: αν γίνουν πιο πολλά «${p.t[0].toLowerCase()}», το άλλο ποσό μεγαλώνει ή μικραίνει;`, full: p.t[p.inv ? 4 : 5] }; };
 const three = gen => () => { const p = gen(), V = (n, v) => num(v); return { q: text(p), html: table(p, V) + (p.inv ? `${p.a} × ${p.b} = ${cell(1, p.all, true)}<br>x = ${num(p.all)} : ${cell(2, p.c, true)} = ${cell(3, p.x, true)}` : `Για το 1: ${num(p.b)} : ${cell(1, p.a, true)} = ${cell(2, p.u, true)}<br>x = ${num(p.u)} × ${p.c} = ${cell(3, p.x, true)}`),
   hints: p.inv ? { 1: 'Αντιστρόφως ανάλογα: το γινόμενο μένει πάντα το ίδιο. Βρες το πρώτα.', 2: `Τώρα το μοιράζω στα ${p.c}.`, 3: `${p.all} : ${p.c}` } : { 1: `Για να βρω το ένα, διαιρώ με το ${p.a}.`, 2: `${p.b} : ${p.a}`, 3: `Ξέρω το ένα (${p.u}). Θέλω ${p.c} τέτοια.` }, full: p.t[p.inv ? 4 : 5] }; };
+
+const DIRECT = fixed(40, three(direct)), INVERSE = fixed(40, three(inverse));
 
 // ---- ποσοστά (ΣΤ΄, κεφ. 40–44)
 const THING = ['ένα παιχνίδι', 'ένα ποδήλατο', 'ένα ζευγάρι παπούτσια', 'μια τσάντα', 'ένα επιτραπέζιο'];
@@ -74,9 +78,9 @@ const two = () => { const k = pick(KIDS), a = rnd(2, 6), p = rnd(2, 9), t = a * 
 
 Askisi.start({ title: 'Προβλήματα', icon: '🤔', intro: 'Πρώτα σκέφτεσαι τι γίνεται στην ιστορία. Μετά διαλέγεις την πράξη και λύνεις βήμα βήμα.',
   topics: [
-    { name: 'Ποια πράξη;', icon: '❓', rungs: [{ name: 'Πρόσθεση ή αφαίρεση;', make: which(15, ['+', '−']) }, { name: 'Λύνω: πρόσθεση, αφαίρεση', make: calc(20, ['+', '−']) }, { name: 'Και οι τέσσερις: ποια είναι;', make: which(60, ['+', '−', '×', ':']) }, { name: 'Λύνω: και οι τέσσερις', make: calc(90, ['+', '−', '×', ':']) }, { name: 'Προβλήματα με δύο πράξεις', make: two }] },
-    { name: 'Μέθοδος των τριών', icon: '📋', rungs: [{ name: 'Βάζω τους αριθμούς στη θέση τους', make: place }, { name: 'Είναι ανάλογα;', make: kind }, { name: 'Λύνω: ανάλογα', make: three(direct) }, { name: 'Λύνω: αντιστρόφως ανάλογα', make: three(inverse) }, { name: 'Ανάμεικτα', make: () => three(Math.random() < .5 ? direct : inverse)() }] },
-    { name: 'Ποσοστά', icon: '💯', rungs: [{ name: 'Πόσο είναι το 20%;', make: partOf }, { name: 'Εκπτώσεις', make: discount }] },
+    { name: 'Ποια πράξη;', icon: '❓', rungs: [{ name: 'Πρόσθεση ή αφαίρεση;', make: fixed(40, which(15, ['+', '−'])) }, { name: 'Λύνω: πρόσθεση, αφαίρεση', make: fixed(40, calc(20, ['+', '−'])) }, { name: 'Και οι τέσσερις: ποια είναι;', make: fixed(40, which(60, ['+', '−', '×', ':'])) }, { name: 'Λύνω: και οι τέσσερις', make: fixed(40, calc(90, ['+', '−', '×', ':'])) }, { name: 'Προβλήματα με δύο πράξεις', make: fixed(40, two) }] },
+    { name: 'Μέθοδος των τριών', icon: '📋', rungs: [{ name: 'Βάζω τους αριθμούς στη θέση τους', make: fixed(40, place) }, { name: 'Είναι ανάλογα;', make: fixed(40, kind) }, { name: 'Λύνω: ανάλογα', make: DIRECT }, { name: 'Λύνω: αντιστρόφως ανάλογα', make: INVERSE }, { name: 'Ανάμεικτα', make: () => pick([DIRECT, INVERSE])() }] },
+    { name: 'Ποσοστά', icon: '💯', rungs: [{ name: 'Πόσο είναι το 20%;', make: partOf }, { name: 'Εκπτώσεις', make: fixed(40, discount) }] },
   ],
   grades: [{ name: 'Α΄', path: [[0, 0, 0, 1]] }, { name: 'Β΄', path: [[0, 0, 0, 3]] }, { name: 'Γ΄', path: [[0, 0, 1, 4]] }, { name: 'Δ΄', path: [[0, 1, 2, 4]] }, { name: 'Ε΄', path: [[0, 2, 3, 4], [2, 0, 0, 1]] }, { name: 'ΣΤ΄', path: [[1, 0, 0, 4], [2, 0, 0, 1], [0, 3, 4, 4]] }] });
 for (let i = 0; i < 300; i++) { const p = direct(), v = inverse(); console.assert(p.b / p.a === p.x / p.c, 'ανάλογα'); console.assert(v.a * v.b === v.c * v.x, 'αντιστρόφως'); }

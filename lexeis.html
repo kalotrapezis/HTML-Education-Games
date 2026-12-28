@@ -113,6 +113,7 @@
   #mTime.low { color: #ff6b6b; animation: tick .5s ease-in-out infinite alternate; }
   @keyframes tick { to { transform: scale(1.25); } }
   #combo { min-height: 40px; font-size: 30px; font-weight: bold; color: #ffd23f; }
+  .screen { scroll-margin-top: 999px; }  /* το #syl της κάρτας δεν κυλάει τη σελίδα: το «← Πίσω» μένει στην οθόνη */
 </style>
 <script src="icons.js"></script>
 <script src="emoji.js"></script>
@@ -126,10 +127,10 @@
 <div id="home" class="screen on">
   <h1>🔤 Παίζω με τις Λέξεις</h1>
   <div class="menu">
-    <button data-s="syl"><span class="em">✂️</span><span class="nm">Συλλαβές</span><span class="ds">Άνοιξε μια κάρτα και χώρισε τη λέξη: πα-τά-τα</span></button>
-    <button data-s="ana"><span class="em">🔀</span><span class="nm">Ανακατεμένα</span><span class="ds">Βάλε τα γράμματα (ή τις συλλαβές) στη σειρά</span></button>
-    <button data-s="miss"><span class="em">🧩</span><span class="nm">Ποιο λείπει;</span><span class="ds">Άκου τη λέξη και βρες το γράμμα ή τη συλλαβή: γ_τα → ά</span></button>
-    <button data-s="mole"><span class="em">🔨</span><span class="nm">Τυφλοπόντικας</span><span class="ds">Χτύπα όποιον κρατά το σωστό: γράμμα, συλλαβές ή πράξη</span></button>
+    <button data-s="syl"><span class="em">✂️</span><span class="nm">Χωρίζω σε συλλαβές</span><span class="ds">Άνοιξε μια κάρτα και χώρισε τη λέξη: πα-τά-τα</span></button>
+    <button data-s="ana"><span class="em">🔀</span><span class="nm">Ανακατεμένα γράμματα</span><span class="ds">Βάλε τα γράμματα (ή τις συλλαβές) στη σειρά</span></button>
+    <button data-s="miss"><span class="em">🧩</span><span class="nm">Ποιο γράμμα λείπει;</span><span class="ds">Άκου τη λέξη και βρες το γράμμα ή τη συλλαβή: γ_τα → ά</span></button>
+    <button data-s="mole"><span class="em">🔨</span><span class="nm">Χτύπα τον τυφλοπόντικα</span><span class="ds">Χτύπα όποιον κρατά το σωστό: γράμμα, συλλαβές ή πράξη</span></button>
     <button data-s="odd"><span class="em">🔎</span><span class="nm">Η αταίριαστη λέξη</span><span class="ds">Τρεις ακούγονται ίδια: σχολείο, νοσοκομείο, συνεργείο… Ποια δεν ταιριάζει;</span></button>
   </div>
 </div>
@@ -582,7 +583,9 @@ $('mStart').onclick = () => {
 };
 
 const INIT = { syl: dealCards, ana: anaNext, miss: missNext, mole: moleIdle, odd: oddNext };
-if ((window.START_HASH || location.hash) === '#odd') { show('odd'); oddNext(); }  // κάρτα της αρχικής
+// κάρτες της αρχικής: lexeis.html#syl, #ana, #miss, #mole, #odd. Χωρίς το ☰ Μενού: το «← Πίσω» γυρίζει κατευθείαν στην αρχική
+{ const g = (window.START_HASH || location.hash).slice(1), b = document.querySelector(`#home [data-s="${g}"] .nm`);
+  if (b) { document.title = b.textContent; show(g); $('toMenu').hidden = true; INIT[g](); } }
 /* ---------- πληκτρολόγιο ---------- */
 // επιλογές, γράμματα/συλλαβές στα Ανακατεμένα και ο αριθμός της κάρτας (όταν δεν είναι ανοιχτή καμία)
 KeyPick.watch('.opts button');

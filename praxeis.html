@@ -39,6 +39,8 @@
 </head>
 <body>
 <script src="sounds.js"></script>
+<script src="voice.js"></script>
+<script src="voices/askisi/index.js"></script>
 <script src="askisi.js"></script>
 <script>
 const { rnd, pick, num, cell } = Askisi;
@@ -181,7 +183,7 @@ const TOPICS = [
   ] },
   { name: 'Διαίρεση', icon: '➗', rungs: [
     { name: 'Μοιράζω σε κουτιά', make: () => { const b = rnd(2, 5), k = rnd(1, 5); return { q: `Μοιράζω ${b * k} μπάλες σε ${b} κουτιά, ίσα. Πόσες θα έχει το καθένα;`, pic: dots(b * k, GREEN) + '<br>' + box(0).repeat(b), ...eq(`${b * k} : ${b}`, k, `${b * k} : ${b} = ${k}`, `Βάζω από μία μπάλα σε κάθε κουτί: φεύγουν ${b}. Πόσες φορές μπορώ να το κάνω;`) }; } },
-    { name: 'Ίσες σειρές, και τι περισσεύει', make: () => { const b = rnd(3, 8), k = rnd(2, 6), r = rnd(1, b - 1), a = b * k + r; return { q: `${a} παιδιά μπαίνουν σε σειρές των ${b}.`, pic: `<svg width="${b * 34}" height="${(k + 1) * 34}" viewBox="0 0 ${b * 34} ${(k + 1) * 34}">${Array.from({ length: a }, (_, i) => `<circle cx="${17 + i % b * 34}" cy="${17 + Math.floor(i / b) * 34}" r="13" fill="${i < b * k ? BLUE : '#fb8c00'}" stroke="#1b2b4b" stroke-width="2"/>`).join('')}</svg>`, html: `Γεμάτες σειρές: ${cell(1, k, true)}<br>Περισσεύουν: ${cell(2, r, true)}`, hints: { 1: 'Μέτρα μόνο τις μπλε σειρές, που είναι γεμάτες.', 2: 'Είναι τα πορτοκαλί. Το υπόλοιπο είναι πάντα μικρότερο από τον διαιρέτη.' }, full: `${a} : ${b} = ${k} και υπόλοιπο ${r}` }; } },
+    { name: 'Ίσες σειρές, και τι περισσεύει', make: Askisi.fixed(40, () => { const b = rnd(3, 8), k = rnd(2, 6), r = rnd(1, b - 1), a = b * k + r; return { q: `${a} παιδιά μπαίνουν σε σειρές των ${b}.`, pic: `<svg width="${b * 34}" height="${(k + 1) * 34}" viewBox="0 0 ${b * 34} ${(k + 1) * 34}">${Array.from({ length: a }, (_, i) => `<circle cx="${17 + i % b * 34}" cy="${17 + Math.floor(i / b) * 34}" r="13" fill="${i < b * k ? BLUE : '#fb8c00'}" stroke="#1b2b4b" stroke-width="2"/>`).join('')}</svg>`, html: `Γεμάτες σειρές: ${cell(1, k, true)}<br>Περισσεύουν: ${cell(2, r, true)}`, hints: { 1: 'Μέτρα μόνο τις μπλε σειρές, που είναι γεμάτες.', 2: 'Είναι τα πορτοκαλί. Το υπόλοιπο είναι πάντα μικρότερο από τον διαιρέτη.' }, full: `${a} : ${b} = ${k} και υπόλοιπο ${r}` }; }) },
     { name: 'Κάθετα με μονοψήφιο, τέλεια', make: () => { const b = rnd(2, 9); return divide(b * rnd(12, 99), b); } },
     { name: 'Κάθετα με μονοψήφιο, με υπόλοιπο', make: () => { const b = rnd(3, 9); return divide(b * rnd(24, 480) + rnd(1, b - 1), b); } },
     { name: 'Κάθετα με διψήφιο διαιρέτη', make: () => { const b = rnd(12, 45); return divide(b * rnd(12, 210) + rnd(0, b - 1), b); } },

@@ -16,6 +16,8 @@
 </head>
 <body>
 <script src="sounds.js"></script>
+<script src="voice.js"></script>
+<script src="voices/askisi/index.js"></script>
 <script src="askisi.js"></script>
 <script>
 const { rnd, pick, cell, num } = Askisi;
@@ -67,7 +69,7 @@ const power = () => { const [a, n] = pick([[2, 3], [2, 4], [2, 5], [3, 3], [3, 4
 Askisi.start({ title: 'Τετραγωνικά και κυβικά', icon: '🧊', intro: 'Στρώνεις πλακάκια και στοιβάζεις κυβάκια. Έτσι φαίνεται τι είναι το εμβαδόν, ο όγκος και οι δυνάμεις.',
   topics: [
     { name: 'Εμβαδόν: στρώνω πλακάκια', icon: '🟧', rungs: [{ name: 'Πόσα πλακάκια;', make: count }, { name: 'Εμβαδόν με πλακάκια', make: area }, { name: 'Ορθογώνιο, μόνο με τα μήκη', make: flat('rect') }, { name: 'Παραλληλόγραμμο', make: flat('par') }, { name: 'Τρίγωνο', make: flat('tri') }] },
-    { name: 'Όγκος: στοιβάζω κυβάκια', icon: '📦', rungs: [{ name: 'Πόσα κυβάκια;', make: seeCubes }, { name: 'Όγκος κουτιού', make: vol(false) }, { name: 'Κυβικά μέτρα, χωρίς σχέδιο', make: vol(true) }] },
+    { name: 'Όγκος: στοιβάζω κυβάκια', icon: '📦', rungs: [{ name: 'Πόσα κυβάκια;', make: seeCubes }, { name: 'Όγκος κουτιού', make: vol(false) }, { name: 'Κυβικά μέτρα, χωρίς σχέδιο', make: Askisi.fixed(40, vol(true)) }] },
     { name: 'Δυνάμεις', icon: '🔢', rungs: [{ name: 'Στο τετράγωνο (3²)', make: pow2 }, { name: 'Στον κύβο (3³)', make: pow3 }, { name: 'Τι σημαίνει;', make: word }, { name: 'Πόσο κάνει;', make: power }] },
   ],
   grades: [{ name: 'Γ΄', path: [[0, 0, 0, 1], [1, 0, 0, 0]] }, { name: 'Δ΄', path: [[0, 0, 1, 2], [1, 0, 0, 1]] }, { name: 'Ε΄', path: [[0, 1, 2, 4], [1, 0, 0, 2]] }, { name: 'ΣΤ΄', path: [[2, 0, 0, 3], [0, 1, 2, 4], [1, 0, 1, 2]] }] });

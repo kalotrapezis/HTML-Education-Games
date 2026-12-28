@@ -13,6 +13,8 @@
         <i data-n="1" data-a="7"></i>            ένα ψηφίο, ελέγχεται μόλις γραφτεί
         <i data-n="2" data-a="125" class="w"></i> ολόκληρος αριθμός, ελέγχεται με ✔ ή Enter
      (συμπληρώνονται με τη σειρά του data-n)
+   Φωνή (🔊, πακέτο voices/askisi από το make-voices.js): διαβάζει ό,τι δείχνει τώρα η άσκηση, αν έχει ήχο: q (ή say) → why/hints στο λάθος → full στο σωστό.
+     Askisi.fixed(40, make): 40 έτοιμες ασκήσεις, πάντα οι ίδιες, για κείμενα με τυχαίους αριθμούς που πρέπει να έχουν ήχο
    Άσκηση σειράς:        { q, pic?, tiles: [κομμάτια στη σωστή σειρά], sep?: τι μπαίνει ανάμεσα, why?, full?, say? } */
 window.Askisi = (function () {
   // ---- σκάλα: ως το πρώτο λάθος κάθε σωστό ανεβάζει· μετά 3 σωστά στη σειρά → πάνω, 3 λάθη στη σειρά → κάτω
@@ -80,7 +82,7 @@ window.Askisi = (function () {
 
   var $ = function (id) { return document.getElementById(id); };
   function snd(k) { try { GameSounds[k](); } catch (e) {} }
-  var cfg, S = null, ex = null, clean = true, solved = false, timer = 0, count = 0, active = null, buf = '', last = '', shown = -1;
+  var cfg, S = null, ex = null, clean = true, solved = false, timer = 0, count = 0, active = null, buf = '', last = '', shown = -1, tell = null, tellTimer = 0;
 
   function start(c) {
     cfg = c;
@@ -108,7 +110,7 @@ window.Askisi = (function () {
     $('kNext').onclick = next;
     $('kPad').onclick = function (e) { var b = e.target.closest('button'); if (b) key(b.dataset.d); };
     $('kBody').onclick = function (e) { if (e.target.dataset.a && !solved && e.target.classList.contains('w') && !e.target.classList.contains('ok')) focus(e.target); };
-    $('kSay').onclick = function () { if (window.Voice) Voice.say(ex.say); };
+    $('kSay').onclick = function () { if (window.Voice && tell) Voice.say(tell); };
     KeyPick.watch('#kGrades button');
     KeyPick.watch('#kFree button', function (b) { return b.querySelector('b').textContent; });
     KeyPick.watch('#kOpts button', function (b) { return b.dataset.k; });
@@ -124,7 +126,7 @@ window.Askisi = (function () {
     if (c.extra) c.extra($('kExtra'), one);
     play(skala(auto, true));  // κατευθείαν στο παιχνίδι
   }
-  function menu() { clearTimeout(timer); if (cfg.stop) cfg.stop(); S = null; active = null; if (window.Voice) Voice.stop(); $('kPlay').hidden = true; $('toMenu').hidden = true; $('kMenu').hidden = false; scrollTo(0, 0); }
+  function menu() { clearTimeout(timer); clearTimeout(tellTimer); if (cfg.stop) cfg.stop(); S = null; active = null; if (window.Voice) Voice.stop(); $('kPlay').hidden = true; $('toMenu').hidden = true; $('kMenu').hidden = false; scrollTo(0, 0); }
   function play(s) { S = s; count = 0; shown = -1; $('kMenu').hidden = true; $('kPlay').hidden = false; $('toMenu').hidden = false; scrollTo(0, 0); next(); }
   // μία άσκηση με δικούς σου αριθμούς· μετά ξανά στο μενού
   function one(name, exercise) { S = null; count = 0; $('kMenu').hidden = true; $('kPlay').hidden = false; $('toMenu').hidden = false; scrollTo(0, 0); show(name, exercise); }
@@ -144,8 +146,8 @@ window.Askisi = (function () {
     $('kRung').textContent = name; $('kCount').textContent = count ? '✅ ' + count : '';
     $('kPic').innerHTML = x.pic || ''; $('kQ').innerHTML = x.q; $('kBody').innerHTML = x.html || '';
     $('kMsg').textContent = ''; $('kMsg').className = ''; $('kNext').classList.add('off');
-    $('kSay').hidden = !(x.say && window.Voice && [].concat(x.say).every(Voice.has));
-    if (window.Voice) Voice.stop();
+    clearTimeout(tellTimer); if (window.Voice) Voice.stop();
+    tell = null; $('kSay').hidden = ![x.say, x.q, x.why, x.full].concat(Object.keys(x.hints || {}).map(function (n) { return x.hints[n]; })).some(voiced); $('kSay').classList.add('off');
     var box = $('kOpts'); box.innerHTML = '';
     if (x.opts) {
       var plain = x.opts.every(function (o) { return /^\d+$/.test(o); });  // σκέτοι αριθμοί: γράφεις τον ίδιο τον αριθμό
@@ -165,17 +167,24 @@ window.Askisi = (function () {
     }
     $('kPad').hidden = !x.html; box.hidden = !x.opts && !x.tiles;
     if (x.html) step();
-    if (!$('kSay').hidden && window.SpeakMode) SpeakMode.say(x.say);
+    talk(x.say || x.q, 0);
+  }
+  function voiced(t) { return !!t && !!window.Voice && [].concat(t).every(Voice.has); }
+  // τι λέει τώρα το 🔊· με ανοιχτή ανάγνωση το λέει μόνο του, αφού τελειώσει ο ήχος σωστό/λάθος. Χωρίς ήχο μένει το προηγούμενο
+  function talk(t, wait) {
+    if (!voiced(t)) return;
+    tell = t; $('kSay').classList.remove('off'); clearTimeout(tellTimer);
+    if (window.SpeakMode && SpeakMode.on()) tellTimer = setTimeout(function () { SpeakMode.say(t); }, wait);
   }
   function msg(t, good) { $('kMsg').className = good ? 'good' : ''; $('kMsg').innerHTML = t || ''; }
   function choose(b, o) {
     if (solved || b.classList.contains('no')) return;
     if (o === ex.a) { b.classList.add('yes'); return win(); }
-    b.classList.add('no'); clean = false; snd('wrong'); msg(ex.why || 'Όχι αυτό. Δοκίμασε ξανά.');
+    b.classList.add('no'); clean = false; snd('wrong'); msg(ex.why || 'Όχι αυτό. Δοκίμασε ξανά.'); talk(ex.why, 600);
   }
   function place(b, t) {  // τα κομμάτια μπαίνουν ένα ένα· ίδια κομμάτια (π.χ. δύο α) μετράνε και τα δύο
     if (solved || b.classList.contains('used')) return;
-    if (t !== ex.tiles[ex.at]) { clean = false; snd('wrong'); b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 350); return msg(ex.why || 'Δεν μπαίνει εδώ ακόμα. Ποιο έρχεται πρώτο;'); }
+    if (t !== ex.tiles[ex.at]) { clean = false; snd('wrong'); b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 350); talk(ex.why, 600); return msg(ex.why || 'Δεν μπαίνει εδώ ακόμα. Ποιο έρχεται πρώτο;'); }
     var sl = $('kBody').querySelectorAll('.slot')[ex.at++]; sl.innerHTML = t; sl.classList.add('ok'); b.classList.add('used'); msg(''); snd('pop');
     if (ex.at === ex.tiles.length) win();
   }
@@ -201,22 +210,29 @@ window.Askisi = (function () {
     var c = active;
     if (buf === c.dataset.a) { c.classList.remove('now'); c.classList.add('ok'); c.textContent = buf; active = null; msg(''); snd('pop'); return step(); }
     clean = false; snd('wrong'); c.classList.add('bad'); buf = '';
-    msg((ex.hints && ex.hints[c.dataset.n]) || ex.why || 'Όχι αυτό. Δοκίμασε ξανά.');
+    var why = (ex.hints && ex.hints[c.dataset.n]) || ex.why;
+    msg(why || 'Όχι αυτό. Δοκίμασε ξανά.'); talk(why, 600);
     setTimeout(function () { c.classList.remove('bad'); if (active === c && !buf) c.textContent = ''; }, 450);
   }
   function win() {
     solved = true; count++; $('kCard').classList.add('solved'); snd('correct'); $('kCount').textContent = '✅ ' + count;
-    msg('✅ Σωστά!' + (ex.full ? ' ' + ex.full : ''), true);
+    msg('✅ Σωστά!' + (ex.full ? ' ' + ex.full : ''), true); talk(ex.full, 900);
     if (S) S.done(clean);
     $('kNext').classList.remove('off'); $('kNext').textContent = S ? 'Επόμενο ▶' : '⚙ Ρυθμίσεις';
     $('kNext').scrollIntoView({ block: 'nearest' });
-    if (S && clean) timer = setTimeout(next, ex.full ? 3200 : 1500);  // μετά από λάθος περιμένει, για να δει το σωστό
+    if (S && clean) timer = setTimeout(next, ex.full ? (voiced(ex.full) && window.SpeakMode && SpeakMode.on() ? 7000 : 3200) : 1500);  // μετά από λάθος περιμένει, για να δει το σωστό
   }
 
   // ---- βοηθητικά για τις σελίδες
   function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function pick(a) { return a[rnd(0, a.length - 1)]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function fixed(n, make) {  // ίδιες ασκήσεις στη σελίδα και στο make-voices.js: τυχαίοι αριθμοί με σταθερό σπόρο
+    var old = Math.random, s = 7, all = [];
+    Math.random = function () { s = s * 16807 % 2147483647; return s / 2147483647; };
+    try { while (all.length < n) all.push(make()); } finally { Math.random = old; }
+    return function () { return pick(all); };
+  }
   function num(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.'); }  // 4785 → 4.785
   function near(a, list, n) {  // λάθος απαντήσεις: πρώτα τα συνηθισμένα λάθη της λίστας, μετά κοντινοί αριθμοί
     var out = []; list.forEach(function (x) { if (x !== a && x > 0 && out.indexOf(x) < 0) out.push(x); });
@@ -240,5 +256,7 @@ window.Askisi = (function () {
   for (w = 0; w < 9; w++) a.done(false); console.assert(a.i === 0, 'όχι κάτω από το πρώτο');
   console.assert(JSON.stringify(ladder([{ path: [[0, 0, 0, 1], [1, 0, 0, 0]] }, { path: [[0, 1, 1, 2]] }])) === '[[0,0],[0,1],[1,0],[0,2]]', 'ladder');
 
-  return { start: start, rnd: rnd, pick: pick, shuffle: shuffle, num: num, near: near, fr: fr, cell: cell, skala: skala };
+  console.assert(fixed(1, function () { return rnd(1, 1e6); })() === fixed(1, function () { return rnd(1, 1e6); })(), 'fixed');
+
+  return { start: start, fixed: fixed, rnd: rnd, pick: pick, shuffle: shuffle, num: num, near: near, fr: fr, cell: cell, skala: skala };
 })();

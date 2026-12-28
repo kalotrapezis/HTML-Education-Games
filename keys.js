@@ -36,7 +36,7 @@
   function press(el) {
     if (el.matches('input,select,textarea')) el.focus();
     if (!el.matches('input[type=text],input:not([type]),textarea,select')) el.click();
-    setTimeout(function () { if (on) draw(); if (cur) place(); }, 400);  // η οθόνη αλλάζει μετά το κλικ
+    [400, 1500].forEach(function (ms) { setTimeout(function () { if (on) draw(); if (cur) place(); }, ms); });  // η οθόνη αλλάζει μετά το κλικ (1500: «Σωστά!» και μετά η επόμενη)
   }
 
   // ---- αριθμοί (Ctrl+Alt+S)
@@ -149,6 +149,7 @@
   }
 
   addEventListener('keydown', function (e) {
+    if (cur && !document.contains(cur)) hide();  // το κουμπί έφυγε από την οθόνη: το Enter να μην πατάει κάτι που δεν υπάρχει
     if (e.ctrlKey && e.altKey && e.code === 'KeyS') { e.preventDefault(); e.stopImmediatePropagation(); if (on) stop(); else { on = true; draw(); } return; }
     var typing = TYPING.test(document.activeElement && document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
     if (e.key === 'Escape' && (on || cur)) { stop(); hide(); if (typing) document.activeElement.blur(); }
