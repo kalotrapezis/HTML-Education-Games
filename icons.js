@@ -8,6 +8,19 @@
   var win11 = !!window.EMOJI_MENU, isDark = false;
   try { win11 = win11 && localStorage.getItem('emoji-style') !== 'svg'; isDark = localStorage.getItem('dark') === '1'; } catch (e) {}
   document.documentElement.classList.toggle('dark', isDark);
+  // γράμματα OpenDyslexic (fonts/, άδεια OFL), από τον τρίτο διακόπτη της αρχικής. Κατεβαίνουν μόνο όταν είναι ανοιχτός.
+  // size-adjust: είναι πιο φαρδιά από τα συνηθισμένα, αλλιώς βγαίνουν από τα κουμπιά. Στο Διαδραστικά.html έρχονται ως FONTS (build-offline.py)
+  // Τα ε έ ς φ Γ Δ Ξ Π Σ Ψ της είναι κακοσχεδιασμένα (φ ίδιο με Φ, ε μικροσκοπικό): λείπουν από το unicode-range και τα δίνει η Verdana
+  // shortcut: ό,τι ζωγραφίζεται σε <canvas> (Κρεμάλα, Τροχός, TETRIS…) μένει με τα δικά του γράμματα
+  var dys = false, packed; try { dys = localStorage.getItem('dyslexic') === '1'; } catch (e) {}
+  try { packed = window.FONTS || parent.FONTS; } catch (e) {}
+  document.documentElement.classList.toggle('dys', dys);
+  var ds = document.createElement('style');
+  ds.textContent = ['greek', 'latin'].map(function (s) { return [400, 700].map(function (w) {
+    var n = 'opendyslexic-' + s + '-' + w + '.woff2';
+    return '@font-face{font-family:OpenDyslexic;font-weight:' + w + ';font-display:swap;size-adjust:85%;src:url("' + (packed && packed[n] || 'fonts/' + n) + '") format("woff2");unicode-range:' + (s === 'greek' ? 'U+370-392,U+395-39D,U+39F,U+3A1,U+3A4-3A7,U+3A9-3AC,U+3AE-3B4,U+3B6-3C1,U+3C3-3C5,U+3C7-3FF' : 'U+0-36F,U+2000-22FF') + '}';
+  }).join(''); }).join('') + 'html.dys body,html.dys body :not(svg):not(svg *){font-family:OpenDyslexic,Verdana,"DejaVu Sans",sans-serif!important}';
+  document.head.appendChild(ds);
   var dk = document.createElement('style');  // η υψηλή αντίθεση (hc) έχει το πάνω χέρι
   dk.textContent = 'D body{background:#0b0e14!important}'
     + 'D #ttext,D #tele{background:#1b2130;color:#e8ecf5}';

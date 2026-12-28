@@ -133,6 +133,9 @@ def main():
     home = home.replace('href="favicon.svg"', f'href="{data_uri(ROOT / "favicon.svg")}"')
     # η φωνή της αρχικής (F/J) παίζει από τον φάκελο voices/home δίπλα στο αρχείο
     home = inline_scripts(home)
+    fonts = {p.name: 'data:font/woff2;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((ROOT / 'fonts').glob('*.woff2'))}
+    assert len(fonts) == 4
+    home = home.replace('<head>', '<head><script>var FONTS=' + json.dumps(fonts) + '</script>', 1)  # icons.js: μία φορά στο μενού, τα παιχνίδια τα παίρνουν από εκεί
     home = re.sub(r'src="(thumbs/[^"]+)"', lambda m: f'src="{data_uri(ROOT / m.group(1))}"', home)
     pages = {}
     todo = [h for h in LOCAL.findall(home) if h not in HOME]

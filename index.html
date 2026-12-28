@@ -145,10 +145,13 @@
   #switches button::before { content: ''; position: absolute; left: 2px; top: 2px; width: 42px; height: 42px; border-radius: 50%; background: #ffb347; transition: left .2s; }
   #switches button[aria-checked="true"]::before { left: 46px; }
   #switches img { position: relative; width: 30px; height: 30px; margin: 0 3px; opacity: .45; }
-  #switches button[aria-checked="false"] img:first-child, #switches button[aria-checked="true"] img:last-child { opacity: 1; }
+  #switches button[aria-checked="false"] :first-child, #switches button[aria-checked="true"] :last-child { opacity: 1; }
+  #switches span { position: relative; width: 36px; text-align: center; font-size: 21px; font-weight: 700; color: #fff; opacity: .6; }
+  #switches button[aria-checked="false"] span:first-child, #switches button[aria-checked="true"] span:last-child { color: #1e3c72; }
   #darkSwitch[aria-checked="false"] { background: #4aa3e0; }
   html.hc #switches button { background: #000; } html.hc #switches button::before { background: #ffff00; }
   @media (max-width: 1150px) { body { padding-top: 72px; } }
+  @media (max-width: 440px) { #switches { zoom: .8; right: 85px; } }
   html.dark:not(.hc) .card, html.dark:not(.hc) .intro { background: rgba(22,27,38,.94); }
   html.dark:not(.hc) .catcard { filter: brightness(.78); }
   /* Υψηλή αντίθεση (κύκλος «Υψηλή αντίθεση» κάτω κάτω ή F/J): μαύρο φόντο, λευκά γράμματα, κίτρινοι τίτλοι, χωρίς κίνηση και διαφάνειες */
@@ -197,6 +200,7 @@ console.assert(newHome({ hostname: 'kalotrapezis.github.io', pathname: '/abc/', 
 </script>
 <h1>🎮 Διαδραστικά Παιχνίδια</h1>
 <div id="switches">
+  <button id="dysSwitch" data-say="Γράμματα για δυσλεξία" role="switch" title="Γράμματα: συνηθισμένα ή για δυσλεξία (OpenDyslexic)" aria-label="Γράμματα για δυσλεξία"><span style="font-family:Arial,sans-serif!important">αβ</span><span style="font-family:OpenDyslexic!important">αβ</span></button>
   <button id="emojiSwitch" data-say="Εικόνες: σχέδια ή εμότζι" role="switch" title="Εικόνες: 🎨 σχέδια ή 😀 emoji (πιο ελαφριά, για παλιούς υπολογιστές)" aria-label="Ελαφριά emoji αντί για σχέδια"><img src="emoji/1f3a8.webp" alt=""><img src="emoji/1f600.webp" alt=""></button>
   <button id="darkSwitch" data-say="Μέρα ή νύχτα" role="switch" title="Μέρα ή νύχτα" aria-label="Νύχτα"><img src="emoji/2600.webp" alt=""><img src="emoji/1f319.webp" alt=""></button>
 </div>
@@ -1500,13 +1504,13 @@ function fromHash() {
   announce(c, sec);
 }
 // διακόπτες: μένουν στο localStorage· ισχύουν σε όλες τις σελίδες (icons.js, emoji.js)
-[['emojiSwitch', 'emoji-style', 'win11', 'svg'], ['darkSwitch', 'dark', '1', '0']].forEach(([id, key, on, off]) => {  // emoji: ανοιχτό αν δεν έχει διαλέξει κανείς
-  const b = document.getElementById(id), get = () => { try { return (localStorage.getItem(key) || (key === 'dark' ? off : on)) === on; } catch (e) { return key !== 'dark'; } };
+[['emojiSwitch', 'emoji-style', 'win11', 'svg'], ['darkSwitch', 'dark', '1', '0'], ['dysSwitch', 'dyslexic', '1', '0']].forEach(([id, key, on, off]) => {  // emoji: ανοιχτό αν δεν έχει διαλέξει κανείς
+  const b = document.getElementById(id), get = () => { try { return (localStorage.getItem(key) || (id === 'emojiSwitch' ? on : off)) === on; } catch (e) { return id === 'emojiSwitch'; } };
   b.setAttribute('aria-checked', get());
   b.onclick = () => {
     try { localStorage.setItem(key, get() ? off : on); } catch (e) {}
     if (id === 'emojiSwitch') return location.reload();  // οι εικόνες μπαίνουν όταν φορτώνει η σελίδα
-    b.setAttribute('aria-checked', get()); document.documentElement.classList.toggle('dark', get()); Theme.refresh();
+    b.setAttribute('aria-checked', get()); document.documentElement.classList.toggle(id === 'darkSwitch' ? 'dark' : 'dys', get()); Theme.refresh();
   };
 });
 Theme.circles();  // κύκλοι θεμάτων στο κάτω μέρος (seasons.js)
