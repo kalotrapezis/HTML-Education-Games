@@ -10,18 +10,20 @@
 <style>
   .im { font-size: 76px; line-height: 1.15; display: block; }
   #kOpts { gap: 18px; align-items: stretch; }
-  #kOpts button { min-width: 120px; max-width: 330px; padding: 10px 14px; font-size: 22px; background: #fff; border-color: #1565c0; }
+  #kOpts button { min-width: 120px; max-width: 330px; padding: 10px 14px; font-size: 22px; background: #fff; }
   .slot .tx { display: none; } .slot .im { font-size: 56px; } .slot { min-width: 84px; min-height: 76px; line-height: 1.2; } #kBody { line-height: 1.2; }
   .withtx .im { font-size: 46px; } .withtx .slot .im { font-size: 44px; } .withtx .slot { min-width: 68px; min-height: 60px; }
-  #story { width: 100%; max-width: 980px; background: #fff; border: 4px solid #1e3c72; border-radius: 22px; padding: 22px; text-align: center; }
+  #story { width: 100%; max-width: 980px; background: linear-gradient(160deg, #2a5298, #6b2a8a); color: #fff; border: 4px solid #ffb347; border-radius: 24px; padding: 22px; text-align: center; }
   #story .em { font-size: 110px; line-height: 1.15; } #story .hint { font-size: 24px; margin: 10px 0 18px; }
-  #story button { font-size: 26px; font-weight: bold; padding: 14px 26px; margin: 6px; border-radius: 16px; border: 4px solid #0d3c75; background: #1565c0; color: #fff; }
-  #story button.go { background: #2e7d32; border-color: #124d16; } #story button.txt { background: #fff; color: #1b2b4b; border-color: #90a4ae; font-size: 20px; }
-  #sText { text-align: left; font-size: 24px; line-height: 1.5; background: #fffdf3; border: 3px solid #e0a100; border-radius: 14px; padding: 14px 20px; margin: 14px 0 0; } #sText p { margin: 6px 0; }
+  #story button { font-size: 26px; font-weight: bold; padding: 14px 26px; margin: 6px; border-radius: 16px; border: 0; background: #ffb347; color: #1e3c72; box-shadow: 0 5px 0 #c47f1c; }
+  #story button.go { background: #ff9500; color: #1b1b2f; box-shadow: 0 5px 0 #c46c00; } #story button.txt { background: #1c2d63; color: #fff; box-shadow: none; font-size: 20px; }
+  #sText { text-align: left; font-size: 24px; line-height: 1.5; color: #1b2b4b; background: #fffdf3; border: 3px solid #e0a100; border-radius: 14px; padding: 14px 20px; margin: 14px 0 0; } #sText p { margin: 6px 0; }
 </style>
 <script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
+<script>var THEME_SCREEN = 'body';  // το θέμα της αρχικής (seasons.js) σε όλο το παιχνίδι: ήρεμο, χωρίς κίνηση</script>
+<script src="seasons.js"></script>
 </head>
 <body>
 <script src="sounds.js"></script>

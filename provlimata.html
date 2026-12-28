@@ -10,10 +10,16 @@
 <style>
   #kBody table { border-collapse: collapse; margin: 0 auto 8px; } #kBody td { border: 3px solid #8fb0dd; padding: 4px 18px; font-size: 30px; line-height: 1.6; } #kBody td:first-child { background: #eef4ff; text-align: left; }
   #kQ { font-size: 28px; }
+  #kBody table.st td { background: none; text-align: center; } #kBody table.st tr:first-child td { background: #eef4ff; }
+  #triwn { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  #triwn button { font-size: 20px; line-height: 1.5; padding: 12px 22px; color: #fff; background: #0f1a3a; border: 3px solid #5c78b8; border-radius: 14px; }
+  #triwn button[aria-pressed="true"] { border-color: #ffb347; background: #3a2f4d; } #triwn b { color: #ffb347; font-size: 22px; } #triwn button[aria-pressed="true"] b::before { content: '✔ '; }
 </style>
 <script src="icons.js"></script>
 <script src="emoji.js"></script>
 <script src="keys.js"></script>
+<script>var THEME_SCREEN = 'body';  // το θέμα της αρχικής (seasons.js) σε όλο το παιχνίδι: ήρεμο, χωρίς κίνηση</script>
+<script src="seasons.js"></script>
 </head>
 <body>
 <script src="sounds.js"></script>
@@ -21,7 +27,7 @@
 <script src="voices/askisi/index.js"></script>
 <script src="askisi.js"></script>
 <script>
-const { rnd, pick, cell, num, fixed } = Askisi;
+const { rnd, pick, cell, later, num, fixed } = Askisi;
 // ---- μέθοδος των τριών, με τα βήματα του βιβλίου ΣΤ΄ (κεφ. 38): Κατάταξη → Σύγκριση → Λύση
 // ανάλογα: [τι μετράω, το άλλο ποσό, φράση με a και b, ερώτηση με c, μονάδα του άλλου ποσού]
 const DIR = [
@@ -42,13 +48,26 @@ const direct = () => { const t = pick(DIR), a = rnd(2, 6); let c; do c = rnd(2, 
 const inverse = () => { const t = pick(INV); for (;;) { const a = rnd(2, 8), b = rnd(2, 12), c = rnd(2, 12); if (c !== a && a * b % c === 0 && a * b / c > 1) return { t, a, b, c, all: a * b, x: a * b / c, inv: true }; } };
 const text = p => `${p.t[2](p.a, p.b)}<br>${p.t[3](p.c)}`;
 const table = (p, f) => `<table><tr><td>${p.t[0]}</td><td>${f(1, p.a)}</td><td>${f(2, p.c)}</td></tr><tr><td>${p.t[1]}</td><td>${f(3, p.b)}</td><td>x</td></tr></table>`;
-const place = () => { const p = Math.random() < .6 ? direct() : inverse(); return { q: text(p), html: table(p, (n, v) => cell(n, v, true)), hints: { 1: `Στην ίδια γραμμή μπαίνουν τα ίδια πράγματα. Εδώ: ${p.t[0].toLowerCase()}, αυτά που ξέρουμε από την αρχή.`, 2: 'Εδώ μπαίνει ο αριθμός που έχει η ερώτηση.', 3: `Πόσα είναι εδώ: ${p.t[1].toLowerCase()};` }, full: 'Το x είναι αυτό που ψάχνω.' }; };
+// άλλος τρόπος, από τις ρυθμίσεις: κάθε ποσό σε στήλη, με τη σειρά που τα λέει το πρόβλημα, και πρώτα πολλαπλασιασμός, μετά διαίρεση
+let cols = false; try { cols = localStorage.getItem('triwn') === 'cols'; } catch (e) {}
+const way = make => () => { const x = make(); return cols ? { ...x, ...x.cols } : x; };  // κάθε άσκηση έχει μέσα και τους δύο τρόπους
+const bFirst = p => { const s = p.t[2]('#', '@'); return s.indexOf('@') < s.indexOf('#'); };
+const columns = (p, f) => { const row = l => `<tr>${(bFirst(p) ? l.reverse() : l).map(v => `<td>${v}</td>`).join('')}</tr>`, [i, j] = bFirst(p) ? [2, 1] : [1, 2]; return `<table class="st">${row([p.t[0], p.t[1]])}${row([f(i, p.a), f(j, p.b)])}${row([f(3, p.c), 'x'])}</table>`; };
+const place = () => { const p = Math.random() < .6 ? direct() : inverse(); return { q: text(p), html: table(p, (n, v) => cell(n, v, true)), hints: { 1: `Στην ίδια γραμμή μπαίνουν τα ίδια πράγματα. Εδώ: ${p.t[0].toLowerCase()}, αυτά που ξέρουμε από την αρχή.`, 2: 'Εδώ μπαίνει ο αριθμός που έχει η ερώτηση.', 3: `Πόσα είναι εδώ: ${p.t[1].toLowerCase()};` }, full: 'Το x είναι αυτό που ψάχνω.',
+  cols: { html: columns(p, (n, v) => cell(n, v, true)), hints: { 1: `Στην πρώτη γραμμή μπαίνουν αυτά που ξέρουμε από την αρχή. Εδώ: ${p.t[bFirst(p) ? 1 : 0].toLowerCase()}.`, 2: `Δίπλα, στην ίδια γραμμή: ${p.t[bFirst(p) ? 0 : 1].toLowerCase()}.`, 3: `Εδώ μπαίνει ο αριθμός που έχει η ερώτηση: ${p.t[0].toLowerCase()} κάτω από ${p.t[0].toLowerCase()}.` } } }; };
 const YES = 'Ανάλογα: μεγαλώνουν μαζί', NO = 'Αντιστρόφως ανάλογα: το ένα μεγαλώνει, το άλλο μικραίνει';
 const kind = () => { const p = Math.random() < .5 ? direct() : inverse(); return { q: text(p), opts: [YES, NO], a: p.inv ? NO : YES, why: `Σκέψου: αν γίνουν πιο πολλά «${p.t[0].toLowerCase()}», το άλλο ποσό μεγαλώνει ή μικραίνει;`, full: p.t[p.inv ? 4 : 5] }; };
-const three = gen => () => { const p = gen(), V = (n, v) => num(v); return { q: text(p), html: table(p, V) + (p.inv ? `${p.a} × ${p.b} = ${cell(1, p.all, true)}<br>x = ${num(p.all)} : ${cell(2, p.c, true)} = ${cell(3, p.x, true)}` : `Για το 1: ${num(p.b)} : ${cell(1, p.a, true)} = ${cell(2, p.u, true)}<br>x = ${num(p.u)} × ${p.c} = ${cell(3, p.x, true)}`),
-  hints: p.inv ? { 1: 'Αντιστρόφως ανάλογα: το γινόμενο μένει πάντα το ίδιο. Βρες το πρώτα.', 2: `Τώρα το μοιράζω στα ${p.c}.`, 3: `${p.all} : ${p.c}` } : { 1: `Για να βρω το ένα, διαιρώ με το ${p.a}.`, 2: `${p.b} : ${p.a}`, 3: `Ξέρω το ένα (${p.u}). Θέλω ${p.c} τέτοια.` }, full: p.t[p.inv ? 4 : 5] }; };
+const three = gen => () => { const p = gen(), V = (n, v) => num(v); return { q: text(p), html: table(p, V) + (p.inv ? `${p.a} × ${p.b} = ${cell(1, p.all, true)}<br>x = ${later(1, num(p.all))} : ${cell(2, p.c, true)} = ${cell(3, p.x, true)}` : `Για το 1: ${num(p.b)} : ${cell(1, p.a, true)} = ${cell(2, p.u, true)}<br>x = ${later(2, num(p.u))} × ${p.c} = ${cell(3, p.x, true)}`),
+  hints: p.inv ? { 1: 'Αντιστρόφως ανάλογα: το γινόμενο μένει πάντα το ίδιο. Βρες το πρώτα.', 2: `Τώρα το μοιράζω στα ${p.c}.`, 3: `${p.all} : ${p.c}` } : { 1: `Για να βρω το ένα, διαιρώ με το ${p.a}.`, 2: `${p.b} : ${p.a}`, 3: `Ξέρω το ένα (${p.u}). Θέλω ${p.c} τέτοια.` }, full: p.t[p.inv ? 4 : 5],
+  cols: { html: columns(p, V) + (p.inv ? `${p.a} × ${p.b}` : `${num(p.b)} × ${p.c}`) + ` = ${cell(1, p.inv ? p.all : p.b * p.c, true)}<br>x = ${later(1, num(p.inv ? p.all : p.b * p.c))} : ${cell(2, p.inv ? p.c : p.a, true)} = ${cell(3, p.x, true)}`,
+    hints: p.inv ? { 1: 'Αντιστρόφως ανάλογα: πολλαπλασιάζω τους δύο αριθμούς της ίδιας γραμμής.', 2: `Διαιρώ με το ${p.c}, που είναι δίπλα στο x.`, 3: `${p.all} : ${p.c}` } : { 1: `Ανάλογα: πολλαπλασιάζω χιαστί, ${num(p.b)} × ${p.c}.`, 2: `Διαιρώ με το ${p.a}, τον αριθμό που έμεινε.`, 3: `${num(p.b * p.c)} : ${p.a}` } } }; };
 
-const DIRECT = fixed(40, three(direct)), INVERSE = fixed(40, three(inverse));
+const DIRECT = way(fixed(40, three(direct))), INVERSE = way(fixed(40, three(inverse)));
+function chooseWay(box) {
+  box.innerHTML = '<h2>Μέθοδος των τριών: πώς τη στήνουμε</h2><div id="triwn"><button data-w=""><b>Όπως στο βιβλίο</b><br>κάθε ποσό σε γραμμή<br>πρώτα βρίσκω το 1</button><button data-w="cols"><b>Σε στήλες</b><br>κάθε ποσό σε στήλη<br>πρώτα × και μετά :</button></div>';
+  const all = [...box.querySelectorAll('button')], show = () => all.forEach(b => b.setAttribute('aria-pressed', (b.dataset.w === 'cols') === cols));
+  all.forEach(b => b.onclick = () => { cols = b.dataset.w === 'cols'; try { localStorage.setItem('triwn', b.dataset.w); } catch (e) {} show(); }); show();
+}
 
 // ---- ποσοστά (ΣΤ΄, κεφ. 40–44)
 const THING = ['ένα παιχνίδι', 'ένα ποδήλατο', 'ένα ζευγάρι παπούτσια', 'μια τσάντα', 'ένα επιτραπέζιο'];
@@ -76,14 +95,14 @@ const two = () => { const k = pick(KIDS), a = rnd(2, 6), p = rnd(2, 9), t = a * 
   { q: `${a} φίλοι μαζεύουν από ${p} €. Αγοράζουν ένα δώρο ${t - 1 > b ? b : 1} €. Πόσα τους μένουν;`, html: `${a} × ${p} = ${cell(1, t, true)}<br>μένουν: ${cell(2, t - (t - 1 > b ? b : 1), true)}`, hints: { 1: 'Πρώτα βρίσκω πόσα μάζεψαν όλοι μαζί.', 2: 'Μετά βγάζω την τιμή του δώρου.' }, full: `Μένουν ${t - (t - 1 > b ? b : 1)} €` },
 ]); };
 
-Askisi.start({ title: 'Προβλήματα', icon: '🤔', intro: 'Πρώτα σκέφτεσαι τι γίνεται στην ιστορία. Μετά διαλέγεις την πράξη και λύνεις βήμα βήμα.',
+Askisi.start({ title: 'Προβλήματα', icon: '🤔', intro: 'Πρώτα σκέφτεσαι τι γίνεται στην ιστορία. Μετά διαλέγεις την πράξη και λύνεις βήμα βήμα.', extra: chooseWay,
   topics: [
     { name: 'Ποια πράξη;', icon: '❓', rungs: [{ name: 'Πρόσθεση ή αφαίρεση;', make: fixed(40, which(15, ['+', '−'])) }, { name: 'Λύνω: πρόσθεση, αφαίρεση', make: fixed(40, calc(20, ['+', '−'])) }, { name: 'Και οι τέσσερις: ποια είναι;', make: fixed(40, which(60, ['+', '−', '×', ':'])) }, { name: 'Λύνω: και οι τέσσερις', make: fixed(40, calc(90, ['+', '−', '×', ':'])) }, { name: 'Προβλήματα με δύο πράξεις', make: fixed(40, two) }] },
-    { name: 'Μέθοδος των τριών', icon: '📋', rungs: [{ name: 'Βάζω τους αριθμούς στη θέση τους', make: fixed(40, place) }, { name: 'Είναι ανάλογα;', make: fixed(40, kind) }, { name: 'Λύνω: ανάλογα', make: DIRECT }, { name: 'Λύνω: αντιστρόφως ανάλογα', make: INVERSE }, { name: 'Ανάμεικτα', make: () => pick([DIRECT, INVERSE])() }] },
+    { name: 'Μέθοδος των τριών', icon: '📋', rungs: [{ name: 'Βάζω τους αριθμούς στη θέση τους', make: way(fixed(40, place)) }, { name: 'Είναι ανάλογα;', make: fixed(40, kind) }, { name: 'Λύνω: ανάλογα', make: DIRECT }, { name: 'Λύνω: αντιστρόφως ανάλογα', make: INVERSE }, { name: 'Ανάμεικτα', make: () => pick([DIRECT, INVERSE])() }] },
     { name: 'Ποσοστά', icon: '💯', rungs: [{ name: 'Πόσο είναι το 20%;', make: partOf }, { name: 'Εκπτώσεις', make: fixed(40, discount) }] },
   ],
   grades: [{ name: 'Α΄', path: [[0, 0, 0, 1]] }, { name: 'Β΄', path: [[0, 0, 0, 3]] }, { name: 'Γ΄', path: [[0, 0, 1, 4]] }, { name: 'Δ΄', path: [[0, 1, 2, 4]] }, { name: 'Ε΄', path: [[0, 2, 3, 4], [2, 0, 0, 1]] }, { name: 'ΣΤ΄', path: [[1, 0, 0, 4], [2, 0, 0, 1], [0, 3, 4, 4]] }] });
-for (let i = 0; i < 300; i++) { const p = direct(), v = inverse(); console.assert(p.b / p.a === p.x / p.c, 'ανάλογα'); console.assert(v.a * v.b === v.c * v.x, 'αντιστρόφως'); }
+for (let i = 0; i < 300; i++) { const p = direct(), v = inverse(); console.assert(p.b / p.a === p.x / p.c && p.b * p.c / p.a === p.x, 'ανάλογα'); console.assert(v.a * v.b === v.c * v.x, 'αντιστρόφως'); }
 </script>
 </body>
 </html>
